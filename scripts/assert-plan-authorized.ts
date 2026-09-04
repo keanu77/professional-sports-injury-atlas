@@ -1,5 +1,7 @@
 /**
- * `plan:assert-authorized <plan-path>` — the post-bind execution gate.
+ * `plan:assert-authorized <plan-path>` or
+ * `plan:assert-authorized --plan <plan-path> --scope <scope>` — the post-bind
+ * execution gate.
  *
  * Requires the plan's binding entry to be active with status `authorized` and a
  * bound decision path/digest. Every invocation re-parses the binding and
@@ -99,13 +101,55 @@ export function assertPlanAuthorized(
 
 export function runAssertCli(argv: string[], root: string): number {
   try {
-    if (argv.length !== 1) {
-      console.error("usage: assert-plan-authorized.ts <plan-path>");
-      return 2;
+    const usage =
+      "usage: assert-plan-authorized.ts <plan-path> | " +
+      "--plan <plan-path> --scope <execution-scope-id>";
+    let planPath: string;
+    let requestedScope: string | undefined;
+
+    if (argv.length === 1 && !argv[0]?.startsWith("--")) {
+      planPath = argv[0] as string;
+    } else {
+      if (argv.length !== 4) {
+        console.error(usage);
+        return 2;
+      }
+      const options = new Map<string, string>();
+      for (let index = 0; index < argv.length; index += 2) {
+        const key = argv[index] as string;
+        const value = argv[index + 1];
+        if (
+          (key !== "--plan" && key !== "--scope") ||
+          value === undefined ||
+          value.startsWith("--") ||
+          options.has(key)
+        ) {
+          console.error(usage);
+          return 2;
+        }
+        options.set(key, value);
+      }
+      const flaggedPlan = options.get("--plan");
+      requestedScope = options.get("--scope");
+      if (flaggedPlan === undefined || requestedScope === undefined) {
+        console.error(usage);
+        return 2;
+      }
+      planPath = flaggedPlan;
     }
-    const entry = assertPlanAuthorized(root, argv[0] as string);
+
+    const entry = assertPlanAuthorized(root, planPath);
     const authorization =
       entry.executionAuthorization as ExecutionAuthorization;
+    if (
+      requestedScope !== undefined &&
+      requestedScope !== authorization.executionScopeId
+    ) {
+      fail(
+        `plan ${entry.path} is authorized for scope ${authorization.executionScopeId}, ` +
+          `not requested scope ${requestedScope}`,
+      );
+    }
     console.log(
       `plan ${entry.path} is authorized for role ${authorization.role} ` +
         `(scope ${authorization.executionScopeId}) by decision ${authorization.decisionPath}`,

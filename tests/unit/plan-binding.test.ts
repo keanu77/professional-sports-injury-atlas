@@ -16,7 +16,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { assertPlanAuthorized } from "../../scripts/assert-plan-authorized.ts";
+import {
+  assertPlanAuthorized,
+  runAssertCli,
+} from "../../scripts/assert-plan-authorized.ts";
 import {
   authorizePlan,
   bindNonPlanDocument,
@@ -750,6 +753,42 @@ describe("bind-authority-document", () => {
 });
 
 describe("assert-plan-authorized", () => {
+  it("accepts the scoped flag form while preserving the legacy positional form", () => {
+    const root = boundRepo();
+    writeNbaDecision(root);
+    authorizePlan(root, NBA_PLAN_PATH, NBA_DECISION_PATH, { now: T0 });
+
+    expect(
+      runAssertCli(["--plan", NBA_PLAN_PATH, "--scope", NBA_SCOPE], root),
+    ).toBe(0);
+    expect(runAssertCli([NBA_PLAN_PATH], root)).toBe(0);
+  });
+
+  it("rejects a supplied scope that differs from the bound execution scope", () => {
+    const root = boundRepo();
+    writeNbaDecision(root);
+    authorizePlan(root, NBA_PLAN_PATH, NBA_DECISION_PATH, { now: T0 });
+
+    expect(
+      runAssertCli(["--plan", NBA_PLAN_PATH, "--scope", "wrong-scope"], root),
+    ).toBe(1);
+  });
+
+  it("rejects incomplete, duplicate, and unknown flag arguments", () => {
+    const root = boundRepo();
+
+    expect(runAssertCli(["--plan", NBA_PLAN_PATH], root)).toBe(2);
+    expect(
+      runAssertCli(
+        ["--plan", NBA_PLAN_PATH, "--scope", NBA_SCOPE, "--scope", NBA_SCOPE],
+        root,
+      ),
+    ).toBe(2);
+    expect(
+      runAssertCli(["--plan", NBA_PLAN_PATH, "--unknown", NBA_SCOPE], root),
+    ).toBe(2);
+  });
+
   it("rejects an unauthorized plan", () => {
     const root = boundRepo();
     expect(() => assertPlanAuthorized(root, NBA_PLAN_PATH)).toThrow(
