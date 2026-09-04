@@ -13,6 +13,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { assertPlanAuthorized } from "../../scripts/assert-plan-authorized.ts";
@@ -47,6 +48,18 @@ const NBA_DECISION_PATH =
   "docs/decisions/2026-08-06-nba-source-discovery-authorization.v1.json";
 const NBA_ROLE = "nba-injury-case-source-discovery";
 const NBA_SCOPE = "nba-source-discovery-only";
+const PUBLIC_LAUNCH_PLAN_PATH =
+  "docs/superpowers/plans/2026-09-05-atlas-26-case-public-launch.md";
+const PUBLIC_LAUNCH_DECISION_PATH =
+  "docs/decisions/2026-09-05-atlas-26-case-public-launch-authorization.v1.json";
+const PUBLIC_LAUNCH_PLAN_SHA256 =
+  "59a4ae11dc1f560326193c580eae77308160757fd5951c96f3cb8d68d7812e00";
+const PUBLIC_LAUNCH_CLOSED_SCOPES = [
+  "medical-content-authoring",
+  "nba-source-discovery",
+  "private-hosting",
+  "remote-repository-mutation",
+];
 const NBA_CLOSED_SCOPES_DECLARED = [
   "medical-content-authoring",
   "private-hosting",
@@ -375,6 +388,23 @@ describe("bootstrap markdown decision validation", () => {
 });
 
 describe("PlanExecutionDecisionV1 validation", () => {
+  it("binds the checked-in public launch decision to the exact plan and preserves closed scopes", () => {
+    const root = fileURLToPath(new URL("../..", import.meta.url));
+    const result = validatePlanExecutionDecision(
+      root,
+      PUBLIC_LAUNCH_DECISION_PATH,
+      PUBLIC_LAUNCH_PLAN_PATH,
+    );
+    const decision = parseStrictJson(result.bytes.toString("utf8")) as Record<
+      string,
+      unknown
+    >;
+
+    expect(decision["planPath"]).toBe(PUBLIC_LAUNCH_PLAN_PATH);
+    expect(decision["planSha256"]).toBe(PUBLIC_LAUNCH_PLAN_SHA256);
+    expect(decision["closedScopeIds"]).toEqual(PUBLIC_LAUNCH_CLOSED_SCOPES);
+  });
+
   it("accepts a valid decision and returns the measured digest", () => {
     const root = boundRepo();
     writeNbaDecision(root);
