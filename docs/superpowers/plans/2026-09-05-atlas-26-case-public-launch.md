@@ -10,6 +10,12 @@
 
 ---
 
+## Scope and authority
+
+- Execution role: `atlas-26-case-public-launch`; execution scope ID: `atlas-26-case-public-launch-v1`; required closed scope IDs: `medical-content-authoring`, `nba-source-discovery`, `private-hosting`, `remote-repository-mutation`.
+
+This launch opens only the governance, public-rights recording, medical-review recording, static public-site, Cloudflare Pages deployment, publication, and indexing work named below. It does not authorize new or altered clinical content, new source discovery, private-host changes, or any remote repository mutation.
+
 ## Execution boundaries
 
 - Work only in branch `feat/atlas-26-case-public-launch` and this worktree.
