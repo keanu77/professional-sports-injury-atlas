@@ -142,10 +142,10 @@ test.describe("Decision 17 follow-up reports", () => {
   });
 });
 
-test.describe("public follow-up and course isolation", () => {
+test.describe("public follow-up isolation and generic course gating", () => {
   test.skip(buildMode !== "public", "public-mode exclusion only");
 
-  test("omits review-only follow-ups, metadata, source data, and pending course cards", async ({
+  test("omits review-only follow-ups and preserves generic pending course gating without an active launch policy", async ({
     page,
   }) => {
     await page.goto("/");
@@ -155,14 +155,15 @@ test.describe("public follow-up and course isolation", () => {
     await expect(page.locator("[data-review-badge]")).toHaveCount(0);
     await expect(page.locator("[data-review-digests]")).toHaveCount(0);
     await expect(page.locator("[data-follow-up-draft-digest]")).toHaveCount(0);
-    await expect(page.locator("[data-course-link-pending]")).toHaveCount(0);
+    await expect(page.locator("[data-course-link-pending]")).toHaveCount(3);
     expect(html).not.toContain("pending-owner-signoff");
     expect(html).not.toContain("fictional-treatment-unverified-001");
     expect(html).not.toContain("新增後續消息：待醫師簽核");
-    expect(html).not.toContain("回場復健課程對應（唯讀）");
+    expect(html).not.toContain("前往課程（外部連結）");
 
     await page.goto("/injuries/acl/");
-    await expect(page.locator("[data-course-link-pending]")).toHaveCount(0);
-    await expect(page.getByText("對應回場課程範圍")).toHaveCount(0);
+    await expect(page.locator("[data-course-link-pending]")).toHaveCount(1);
+    await expect(page.getByText("對應回場課程範圍")).toHaveCount(1);
+    await expect(page.getByText("前往課程（外部連結）")).toHaveCount(0);
   });
 });
