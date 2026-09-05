@@ -39,7 +39,9 @@ test.describe("Decision 17 follow-up reports", () => {
       "待醫師簽核",
       "待醫師簽核",
     ]);
-    await expect(page.locator("[data-review-badge]")).toBeVisible();
+    await expect(
+      page.locator('[data-atlas-view="case-detail"] > [data-review-badge]'),
+    ).toBeVisible();
     await expect(page.locator("[data-review-digests]")).toBeVisible();
     await expect(page.locator("[data-follow-up-draft-digest]")).toBeVisible();
 

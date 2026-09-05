@@ -207,6 +207,21 @@ export interface ParsedPublicLaunchPolicy {
   issues: ValidationIssue[];
 }
 
+export interface PublicLaunchPolicyGovernanceBinding {
+  publicLaunchPolicyPath: string | null;
+  publicLaunchPolicyDigest: string | null;
+}
+
+export interface LoadedPublicLaunchPolicy {
+  path: string;
+  bytes: Uint8Array | string;
+}
+
+export interface ActivePublicLaunchPolicy {
+  policy: PublicLaunchPolicy;
+  policyDigest: string;
+}
+
 /** Strict duplicate-key-detected canonical parse of atlas-public-launch-v1. */
 export function parsePublicLaunchPolicyBytes(
   bytes: Uint8Array | string,
@@ -307,4 +322,34 @@ export function parsePublicLaunchPolicyBytes(
 
   if (issues.length > 0) return { policy: null, policyDigest, issues };
   return { policy, policyDigest, issues };
+}
+
+/**
+ * Resolves v1 only when governance activates its canonical path and exact
+ * byte digest. Consumers receive null for absent, stale, copied, or invalid
+ * policy data and therefore retain their generic fail-closed behavior.
+ */
+export function resolveActivePublicLaunchPolicy(
+  governance: PublicLaunchPolicyGovernanceBinding,
+  loaded: LoadedPublicLaunchPolicy | null,
+): ActivePublicLaunchPolicy | null {
+  if (
+    loaded === null ||
+    loaded.path !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH ||
+    governance.publicLaunchPolicyPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH
+  ) {
+    return null;
+  }
+
+  const parsed = parsePublicLaunchPolicyBytes(loaded.bytes);
+  if (
+    parsed.policy === null ||
+    parsed.issues.length > 0 ||
+    governance.publicLaunchPolicyDigest === null ||
+    governance.publicLaunchPolicyDigest !== parsed.policyDigest
+  ) {
+    return null;
+  }
+
+  return { policy: parsed.policy, policyDigest: parsed.policyDigest };
 }

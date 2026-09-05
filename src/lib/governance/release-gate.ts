@@ -42,6 +42,7 @@ import type { InjuryOverview } from "../contracts/injury-overview";
 import {
   ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
   parsePublicLaunchPolicyBytes,
+  resolveActivePublicLaunchPolicy,
   type PublicLaunchPolicy,
 } from "../contracts/public-launch-policy";
 import {
@@ -946,8 +947,9 @@ function resolvePublicLaunchPolicy(
     );
   }
 
-  if (!bindingValid || parsed.policy === null) return null;
-  return { policy: parsed.policy, policyDigest: parsed.policyDigest };
+  const activePolicy = resolveActivePublicLaunchPolicy(governance, loaded);
+  if (!bindingValid || activePolicy === null) return null;
+  return activePolicy;
 }
 
 function checkExactPublicLaunchPolicy(

@@ -19,7 +19,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { computeInjuryOverviewDigest } from "../../lib/cases/injury-overview-digest";
 import courseLinksData from "../../data/professional-course-links.v1.json";
 import courseSummariesData from "../../data/generated/rtp-course-summaries.v1.json";
-import launchPolicyData from "../../data/governance/atlas-public-launch-v1.json";
+import governance from "../../data/site-governance.v1.json";
+import launchPolicyBytes from "../../data/governance/atlas-public-launch-v1.json?raw";
 import { findInjury } from "../../lib/contracts/taxonomy";
 import {
   LISTING_PAGE_SIZE,
@@ -30,7 +31,10 @@ import {
   groupCasesByInjury,
   selectCourseLinksForMode,
 } from "../../lib/cases/selectors";
-import { publicLaunchPolicySchema } from "../../lib/contracts/public-launch-policy";
+import {
+  ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
+  resolveActivePublicLaunchPolicy,
+} from "../../lib/contracts/public-launch-policy";
 import { resolveBuildMode } from "../../lib/governance/build-mode";
 import {
   computeRenderedSetDigest,
@@ -67,7 +71,11 @@ const listingPages = injuryListingPages(buildMode, caseRecords, injuryCode);
 const currentPage = listingPages[0];
 
 const courseLinks = professionalCourseLinksSchema.parse(courseLinksData);
-const launchPolicy = publicLaunchPolicySchema.parse(launchPolicyData);
+const launchPolicy =
+  resolveActivePublicLaunchPolicy(governance, {
+    path: ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
+    bytes: launchPolicyBytes,
+  })?.policy ?? null;
 const visibleCourseLinks = selectCourseLinksForMode(
   buildMode,
   courseLinks.links,
