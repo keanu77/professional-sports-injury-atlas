@@ -16,6 +16,7 @@ import {
 import type { InjuryCase } from "../contracts/case";
 import type { BuildMode } from "../governance/build-mode";
 import { deriveVideoSourceToken, type VideoSourceToken } from "./video-source";
+import { isCaseDisplayExcluded } from "./display-exclusions";
 
 export const LISTING_PAGE_SIZE = 12;
 export const INDEX_SHARD_SIZE = 100;
@@ -73,9 +74,9 @@ export function permittedCasesForMode(
   mode: BuildMode,
   records: InjuryCase[],
 ): InjuryCase[] {
-  return mode === "review"
-    ? selectReviewCases(records)
-    : selectPublicCases(records);
+  const permitted =
+    mode === "review" ? selectReviewCases(records) : selectPublicCases(records);
+  return permitted.filter((record) => !isCaseDisplayExcluded(record));
 }
 
 /**

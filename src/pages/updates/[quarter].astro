@@ -11,6 +11,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { computeQuarterlyUpdateDigest } from "../../lib/cases/update-digest";
 import { resolveBuildMode } from "../../lib/governance/build-mode";
 import { updateRouteParams } from "../../lib/routes/static-paths";
+import { projectUpdateForDisplay } from "../../lib/cases/display-exclusions";
 
 export async function getStaticPaths(): Promise<
   Array<{ params: { quarter: string } }>
@@ -27,11 +28,22 @@ const buildMode = resolveBuildMode(process.env.ATLAS_BUILD_MODE);
 const updateRecords = (await getCollection("updates")).map(
   (entry) => entry.data,
 );
-const update = updateRecords.find((candidate) => candidate.id === quarter);
-if (update === undefined) {
+const originalUpdate = updateRecords.find(
+  (candidate) => candidate.id === quarter,
+);
+if (originalUpdate === undefined) {
   throw new Error(`update route for unknown update ${String(quarter)}`);
 }
-const updateDigest = computeQuarterlyUpdateDigest(update);
+const updateDigest = computeQuarterlyUpdateDigest(originalUpdate);
+const update = projectUpdateForDisplay(
+  originalUpdate,
+  (await getCollection("cases")).map((entry) => entry.data),
+);
+const hasHiddenEntries =
+  update.addedCases.length !== originalUpdate.addedCases.length ||
+  update.updatedCases.length !== originalUpdate.updatedCases.length ||
+  update.retiredCases.length !== originalUpdate.retiredCases.length ||
+  update.unavailableCases.length !== originalUpdate.unavailableCases.length;
 const updateCaseIds = [
   ...new Set([
     ...update.addedCases.map((entry) => entry.caseId),
@@ -61,7 +73,20 @@ const STATUS_LABELS: Record<string, string> = {
       期間：{update.period.startDate} 至 {update.period.endDate}｜狀態：
       {STATUS_LABELS[update.status] ?? update.status}
     </p>
-    <p>{update.summary}</p>
+    <p>
+      {
+        hasHiddenEntries
+          ? `原始更新摘要（歷史紀錄）：${update.summary}`
+          : update.summary
+      }
+    </p>
+    {
+      hasHiddenEntries && (
+        <p>
+          以下清單已排除確認無法嵌入的案例；原始更新紀錄完整保留，歷史數量不代表目前網站顯示數量。
+        </p>
+      )
+    }
 
     <section aria-labelledby="added-heading">
       <h2 id="added-heading">新增案例（{update.addedCases.length}）</h2>
@@ -131,7 +156,7 @@ const STATUS_LABELS: Record<string, string> = {
         <section aria-labelledby="update-digest-heading" data-review-digests>
           <h2 id="update-digest-heading">審查識別與 digest</h2>
           <label class="digest-label">
-            更新內容 digest（可複製）
+            原始更新內容 digest（可複製）
             <input
               class="digest-field"
               type="text"

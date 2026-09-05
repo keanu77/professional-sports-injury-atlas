@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "purpose": "User-requested removal of confirmed nonembeddable sources from visitor-facing pages; original clinical and research records remain intact.",
+  "exclusions": [
+    {
+      "caseId": "CASE-NBAANKLE-2023-001",
+      "provider": "youtube",
+      "canonicalUrl": "https://www.youtube.com/watch?v=V9mtX4mE8wQ",
+      "reason": "confirmed-taiwan-playback-restriction",
+      "checkedOn": "2026-09-06",
+      "evidencePath": "docs/reviews/2026-09-06-existing-case-embed-audit.md"
+    }
+  ]
+}

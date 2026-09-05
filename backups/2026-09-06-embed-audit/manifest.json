@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2f8d604",
+  "archivePath": "backups/2026-09-06-embed-audit/original-cases.tar.gz",
+  "archiveSha256": "9822e65236755e8d2e1b18ca9080db647d282f0ea8d1a15108c75a476f717d7b",
+  "entries": [
+    {
+      "path": "src/content/cases/anfernee-simons-ankle-sprain-2023.json",
+      "sha256": "ad0867eb761b1022349b672611cba9bff2591a670a441851b46baeb376fd655c",
+      "caseId": "CASE-NBAANKLE-2023-004",
+      "slug": "anfernee-simons-ankle-sprain-2023",
+      "canonicalUrl": "https://www.youtube.com/watch?v=8TIJGIRP634",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/anthony-edwards-ankle-sprain-2023.json",
+      "sha256": "c3658572ab987ba166550afe54b76cf916bcaac9228c7eb08a4b86a962662623",
+      "caseId": "CASE-NBAANKLE-2023-001",
+      "slug": "anthony-edwards-ankle-sprain-2023",
+      "canonicalUrl": "https://www.youtube.com/watch?v=V9mtX4mE8wQ",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/anthony-edwards-ankle-sprain-2025.json",
+      "sha256": "d9bd03d8ec6c74c4c8c2a6a802156051ca3a5c999ef87e9cc5f09036d3fe20ed",
+      "caseId": "CASE-NBAANKLE-2025-001",
+      "slug": "anthony-edwards-ankle-sprain-2025",
+      "canonicalUrl": "https://www.nba.com/watch/video/anthony-edwards-ankle-injury-scare-heads-to-locker-room",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/brandon-clarke-achilles-rupture-2023.json",
+      "sha256": "c06df42c4470b2e13a517b2aab82d1cbe91aec9b487318c6c6f6419150e46168",
+      "caseId": "CASE-NBAACHILLES-2023-010",
+      "slug": "brandon-clarke-achilles-rupture-2023",
+      "canonicalUrl": "https://www.nba.com/watch/video/brandon-clarke-leaves-the-game-due-to-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/cj-mccollum-ankle-sprain-2020.json",
+      "sha256": "1ecae81a15f6134cfb6f7bc7e8a8a1d79f193126d20196042f8d2bd6d9c409b6",
+      "caseId": "CASE-NBAANKLE-2020-002",
+      "slug": "cj-mccollum-ankle-sprain-2020",
+      "canonicalUrl": "https://www.nba.com/watch/video/cj-mccollum-exits-after-an-ankle-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/damian-lillard-achilles-rupture-2025.json",
+      "sha256": "8ce887e115f8dba7225f541cf10b5c7bbccb72d17f55bb8fdae2165c6053d805",
+      "caseId": "CASE-NBAACHILLES-2025-015",
+      "slug": "damian-lillard-achilles-rupture-2025",
+      "canonicalUrl": "https://www.nba.com/watch/video/damian-lillard-lower-left-leg-injury-exits-1st-quarter-game-4-pacers",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/danny-green-acl-2022.json",
+      "sha256": "7b30db5ab896ab00c6f81efdda1a835aba2111eed78d97e20089628a81d5a9f9",
+      "caseId": "CASE-NBAACL-2022-017",
+      "slug": "danny-green-acl-2022",
+      "canonicalUrl": "https://www.nba.com/watch/video/danny-green-leaves-the-game-due-to-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/dejounte-murray-achilles-rupture-2025.json",
+      "sha256": "745ec2361c8e3d5a23160628ed1a01a0b5a5706ba0dc208aa6c72bea0df5a7a5",
+      "caseId": "CASE-NBAACHILLES-2025-014",
+      "slug": "dejounte-murray-achilles-rupture-2025",
+      "canonicalUrl": "https://www.nba.com/watch/video/dejounte-murray-right-leg-injury-pelicans-celtics-jan-31",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/dwight-powell-achilles-rupture-2020.json",
+      "sha256": "347d8e149e499eee9f3f627efa079fd6d1e0c0392973dc98052a510d67539996",
+      "caseId": "CASE-NBAACHILLES-2020-008",
+      "slug": "dwight-powell-achilles-rupture-2020",
+      "canonicalUrl": "https://www.nba.com/watch/video/dwight-powell-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/ja-morant-ankle-sprain-2020.json",
+      "sha256": "72f3679b0f5ba91fb65a30b63194e916b65640a6abdbfb04b5a701d43f17742c",
+      "caseId": "CASE-NBAANKLE-2020-001",
+      "slug": "ja-morant-ankle-sprain-2020",
+      "canonicalUrl": "https://www.nba.com/watch/video/morant-injures-ankle-exits-in-wheelchair",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/jayson-tatum-achilles-rupture-2025.json",
+      "sha256": "92f41beb8e9819f97319c273e6899140c9453957a1ede8c63f456772d6a55c47",
+      "caseId": "CASE-NBAACHILLES-2025-016",
+      "slug": "jayson-tatum-achilles-rupture-2025",
+      "canonicalUrl": "https://www.youtube.com/watch?v=xSUKd03LJwE",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/joe-ingles-acl-2022.json",
+      "sha256": "298dc63f859030836e163fe1343e6b9efab1637b4bcd506159ecde0a9b020383",
+      "caseId": "CASE-NBAACL-2022-016",
+      "slug": "joe-ingles-acl-2022",
+      "canonicalUrl": "https://www.nba.com/watch/video/20220130joeinglesinjury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/kevin-durant-achilles-rupture-2019.json",
+      "sha256": "85fad7db7ee71658e74833a9f6220c6c614d3024f0bc6c24f11c6a84cd0d7824",
+      "caseId": "CASE-NBAACHILLES-2019-005",
+      "slug": "kevin-durant-achilles-rupture-2019",
+      "canonicalUrl": "https://www.youtube.com/watch?v=YcSOLHMsJYw",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/kevin-durant-ankle-sprain-2024.json",
+      "sha256": "2403c1427a7796f6c2c1f506ffb7930d657a93b7baeab73b9fcd2854f961f05e",
+      "caseId": "CASE-NBAANKLE-2024-001",
+      "slug": "kevin-durant-ankle-sprain-2024",
+      "canonicalUrl": "https://www.nba.com/watch/video/kevin-durant-left-ankle-sprain-injury-suns-spurs-dec-3",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/kyrie-irving-acl-2025.json",
+      "sha256": "d67fd06108d8994d7d923e1c0de9bd4e2522bda29da3e59b32c7452d39fe868d",
+      "caseId": "CASE-NBAACL-2025-021",
+      "slug": "kyrie-irving-acl-2025",
+      "canonicalUrl": "https://www.nba.com/watch/video/kyrie-irving-left-knee-sprain-injury-kings-mavericks-march-3",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/kyrie-irving-ankle-sprain-2021.json",
+      "sha256": "0589174cf2b6235cb16c15c6cee0f56da92bc1f60f06ca5b4df4ad09680344e6",
+      "caseId": "CASE-NBAANKLE-2021-002",
+      "slug": "kyrie-irving-ankle-sprain-2021",
+      "canonicalUrl": "https://www.youtube.com/watch?v=FQAPZASQyX0",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/lamelo-ball-ankle-sprain-2022.json",
+      "sha256": "c40c4dfc1c663f4477491731ea2b9af885f4a4070ba4d67aefb3823a22aee9d5",
+      "caseId": "CASE-NBAANKLE-2022-001",
+      "slug": "lamelo-ball-ankle-sprain-2022",
+      "canonicalUrl": "https://www.nba.com/watch/video/lamelo-ball-leaves-game-with-left-ankle-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/lamelo-ball-ankle-sprain-2023.json",
+      "sha256": "0b594716f6eab358a0d9fc297655c8274ee409bebad4d4ec34d9b43deaf1744d",
+      "caseId": "CASE-NBAANKLE-2023-008",
+      "slug": "lamelo-ball-ankle-sprain-2023",
+      "canonicalUrl": "https://www.youtube.com/watch?v=RDDGpqOvSdg",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/lamelo-ball-ankle-sprain-2025.json",
+      "sha256": "9f787d71fb6b06e14eb14e9d1bf1fea8025fe5ab9720f9f3717533e1de8a75f6",
+      "caseId": "CASE-NBAANKLE-2025-002",
+      "slug": "lamelo-ball-ankle-sprain-2025",
+      "canonicalUrl": "https://www.youtube.com/watch?v=zZdndTqOexc",
+      "provider": "youtube"
+    },
+    {
+      "path": "src/content/cases/lebron-james-ankle-sprain-2021.json",
+      "sha256": "e8316dd3bb58ababfaa6fe19c05d75aaac7934918deb5fc82118d86cff62e2ac",
+      "caseId": "CASE-NBAANKLE-2021-003",
+      "slug": "lebron-james-ankle-sprain-2021",
+      "canonicalUrl": "https://www.nba.com/news/lebron-james-leaves-lakers-game-with-right-ankle-injury-will-not-return",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/markelle-fultz-acl-2021.json",
+      "sha256": "d210dec9e1a0fd59d36a58648e0c3dcb7dc1f8df9ceaf119951e2abf05d762f0",
+      "caseId": "CASE-NBAACL-2021-009",
+      "slug": "markelle-fultz-acl-2021",
+      "canonicalUrl": "https://www.nba.com/watch/video/markelle-fultz-goes-down-with-leg-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/moritz-wagner-acl-2024.json",
+      "sha256": "43f58a0b7f3965a0da031be9ef9275ba0c89713c35543e000a9071a8ed34f12b",
+      "caseId": "CASE-NBAACL-2024-023",
+      "slug": "moritz-wagner-acl-2024",
+      "canonicalUrl": "https://www.nba.com/watch/video/moritz-wagner-left-knee-injury-heat-magic-dec-21",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/ricky-rubio-acl-2021.json",
+      "sha256": "270e2589d16d757d515dd4285dd9d6ea0688d0e7291e039e462bc0c0dba5cc7d",
+      "caseId": "CASE-NBAACL-2021-015",
+      "slug": "ricky-rubio-acl-2021",
+      "canonicalUrl": "https://www.nba.com/watch/video/20211228rubioinjury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/thomas-bryant-acl-2021.json",
+      "sha256": "a0e6b53e0ca73cbb5e0f116693b889aaa9d7d3e84730116a10d67dc57bb3fb72",
+      "caseId": "CASE-NBAACL-2021-010",
+      "slug": "thomas-bryant-acl-2021",
+      "canonicalUrl": "https://www.nba.com/watch/video/thomas-bryant-leaves-with-leg-injury",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/trae-young-ankle-sprain-2021.json",
+      "sha256": "831f40ca5cf659e98b0d2d44bf1a24cda5c56cd4dedb7e37f72d6209cb9e63bf",
+      "caseId": "CASE-NBAANKLE-2021-001",
+      "slug": "trae-young-ankle-sprain-2021",
+      "canonicalUrl": "https://www.nba.com/watch/video/traeinjuryvsknicks",
+      "provider": "nba"
+    },
+    {
+      "path": "src/content/cases/tyrese-haliburton-achilles-rupture-2025.json",
+      "sha256": "f56deb443ed9456e0a7afa655d349f827815b5fe677012da6fcc4cc5357873cb",
+      "caseId": "CASE-NBAACHILLES-2025-017",
+      "slug": "tyrese-haliburton-achilles-rupture-2025",
+      "canonicalUrl": "https://www.youtube.com/watch?v=azQpbyDBktk",
+      "provider": "youtube"
+    }
+  ]
+}

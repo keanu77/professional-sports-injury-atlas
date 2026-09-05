@@ -1,6 +1,6 @@
 /**
- * Atlas navigation spec against the authorized 26-case review build. Covers
- * the exact 7/12/7 home counts, injury routes with reviewed overviews and
+ * Atlas navigation spec against the 25 visitor-visible case review build. Covers
+ * the exact 7/11/7 home counts after the source-bound removal, injury routes with reviewed overviews and
  * cases, the NBA route and absence of MLB/football routes, the
  * exact pending course-link label without a guessed URL, and the review-only
  * markers on lab/fixture routes.
@@ -12,7 +12,7 @@ import { expectNoAxeViolations } from "./helpers/a11y";
 const INJURY_CODES = ["acl", "ankle-sprain", "achilles-rupture"];
 const REVIEW_COUNTS: Record<string, number> = {
   acl: 7,
-  "ankle-sprain": 12,
+  "ankle-sprain": 11,
   "achilles-rupture": 7,
 };
 
@@ -46,7 +46,7 @@ test.describe("atlas navigation", () => {
     await expect(page).toHaveURL("/");
   });
 
-  test("home shows the exact authorized case distribution", async ({
+  test("home shows the exact visitor-visible case distribution", async ({
     page,
   }) => {
     await page.goto("/");
@@ -60,7 +60,7 @@ test.describe("atlas navigation", () => {
       ).toContainText(`${REVIEW_COUNTS[code]} reviewed cases`);
     }
     await expect(page.locator("[data-total-reviewed-count]")).toContainText(
-      "26",
+      "25",
     );
     await expect(page.locator("[data-total-reviewed-count]")).toContainText(
       "reviewed cases",

@@ -12,6 +12,7 @@ import type { CaseStatus, InjuryCase } from "../contracts/case";
 import type { PublicLaunchPolicy } from "../contracts/public-launch-policy";
 import { findVideoProvider } from "../contracts/taxonomy";
 import type { BuildMode } from "../governance/build-mode";
+import { isCaseDisplayExcluded } from "./display-exclusions";
 
 const REVIEW_VISIBLE_STATUSES: readonly CaseStatus[] = [
   "draft",
@@ -103,6 +104,7 @@ export function selectPublicCases(records: InjuryCase[]): InjuryCase[] {
   return sortCases(
     records.filter(
       (record) =>
+        !isCaseDisplayExcluded(record) &&
         validateCaseForApproval(record).length === 0 &&
         hasMatchingPublicRightsClearance(record) &&
         (record.video.embedStatus === "verified" ||

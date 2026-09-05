@@ -558,7 +558,7 @@ test.describe("governed case facades", () => {
     expect(log.unmocked).toEqual([]);
   });
 
-  test("the Taiwan-blocked Anthony Edwards video has a local cover and external link without a player or request", async ({
+  test("the confirmed Taiwan-blocked Anthony Edwards case is removed from visitor routes", async ({
     page,
   }) => {
     const log = await stubYouTubeRoutes(page);
@@ -569,30 +569,13 @@ test.describe("governed case facades", () => {
       }
     });
 
-    await page.goto(`/cases/${REGION_BLOCKED_YOUTUBE_CASE.slug}/`);
-    const card = page.locator(
-      '[data-video-external][data-video-region-blocked="TW"]',
+    const response = await page.goto(
+      `/cases/${REGION_BLOCKED_YOUTUBE_CASE.slug}/`,
     );
-    await expect(card).toHaveCount(1);
-    await expect(card.locator("[data-video-region-fallback]")).toContainText(
-      "台灣地區站內播放器已停用",
-    );
-    await expect(card.locator("[data-case-cover] img")).toBeVisible();
-    await expect(card.locator("[data-video-region-warning]")).toContainText(
-      "目前未對台灣提供播放",
-    );
-    await expect(card.locator("[data-video-source-link]")).toHaveAttribute(
-      "href",
-      `https://www.youtube.com/watch?v=${REGION_BLOCKED_YOUTUBE_CASE.videoId}`,
-    );
-    await expect(card.locator("[data-case-cover]")).toHaveCount(1);
-    await expect(card.locator("[data-video-facade]")).toHaveCount(0);
-    await expect(card.locator("[data-video-load]")).toHaveCount(0);
-    await expect(card.locator("[data-video-stage]")).toHaveCount(0);
-    await expect(card.locator("iframe")).toHaveCount(0);
-    await expect(card.locator("[data-review-state]")).toContainText(
-      "embedStatus=external-link-only",
-    );
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.locator("[data-video-embed], [data-video-external], iframe"),
+    ).toHaveCount(0);
     expect(log.youtubeRequests).toEqual([]);
     expect(thirdPartyRequests).toEqual([]);
   });
