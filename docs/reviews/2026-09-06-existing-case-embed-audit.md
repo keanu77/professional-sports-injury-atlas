@@ -83,9 +83,25 @@ labels its original summary as historical and filters displayed case entries and
 artifact record IDs, so the historical 26-record count is not presented as the
 current visitor-visible count.
 
-Initial focused verification: 28 unit tests passed across display exclusions,
-case selectors and pagination; TypeScript `tsc --noEmit` passed. Browser verification
-follows a clean local checkpoint because the existing review loader requires it.
+Final verification:
+
+- 30 focused unit tests passed across display exclusions, original authoring,
+  case selectors and pagination. TypeScript `tsc --noEmit` passed.
+- 46 desktop/mobile Chromium browser checks passed for navigation, removal,
+  video-first reading and existing player behavior against a clean review build
+  from `67cb21a`. Player regression tests use deterministic provider stubs; the
+  independent live audit described above is the real playback evidence.
+- Full unit suite from `b3eaffe`: 1498 passed, 6 failed, 1504 total. The six
+  existing failures are four missing historical `embed-hunt-round2.json` checks
+  and two stale pending public review-set binding checks. An earlier sandboxed
+  run had local-socket failures; the final permitted run retains only those six
+  known release blockers. This is not a passing public release gate.
+- Local review preview at `http://127.0.0.1:4321/` (session `35151`) returned
+  homepage 200, removed case 404, and search manifest `totalEntries: 25`
+  (ACL 7, ankle 11, Achilles 7). Backup and raw source URLs returned 404 in E2E.
+- No differences from pre-change `2f8d604` exist under `src/content`, `research`,
+  `review`, or the site-governance source. The exact archive and all 26 source
+  hashes are verified by the focused tests.
 
 All 26 original JSON files remain in `src/content/cases/`. A separate archive
 `backups/2026-09-06-embed-audit/original-cases.tar.gz` and SHA-256 manifest provide

@@ -4,6 +4,33 @@ User objective: a launchable, video-first website with concise injury explanatio
 
 ## Current implementation
 
+### 2026-09-06 display-removal update (supersedes the counts and preview below)
+
+The user explicitly requested auditing existing 26 cases, removing confirmed
+nonembeddable cases from website display, and backing up originals. `67cb21a`
+removes only Anthony Edwards 2023 from visitor routes, listings, related cases,
+quarterly update entries and search; 25 cases remain visible. Seven existing
+YouTube sources passed a separate real iframe playback audit. Eighteen NBA
+sources returned inconclusive access-denied responses and remain pending, not
+certified playable or automatically removed. All 26 original JSON files remain
+unchanged and have a hash-verified private tar backup.
+
+See `docs/reviews/2026-09-06-existing-case-embed-audit.md` for the complete matrix
+and restoration details. Focused units: 30 passed; desktop/mobile browser checks:
+46 passed. Full suite at `b3eaffe`: 1498 passed, 6 existing failures (missing
+historical evidence and stale pending review-set binding). Local preview now
+serves the `67cb21a` review build at `http://127.0.0.1:4321/`, session `35151`:
+homepage 200, removed route 404, search count 25. Subsequent source change is a
+test-only alignment in `b3eaffe`.
+
+This display removal is not a public deployment or medical/rights approval.
+The older exact-26 release contract and pending review snapshots below are
+historical and must be deliberately revised/rebound for the new candidate;
+they have not been silently rewritten. The 12 newly investigated videos are
+not added by this removal change.
+
+### Earlier launch preparation
+
 Latest continuation: 2026-09-06, source through `6e1c777`. No public deployment.
 
 - Task 10 implementation is complete in `8c0ad93`: strict public artifact manifest, bounded static audit, exclusive evidence writes, read-only manifest recheck, and HTTPS served-release receipt verification. Filesystem and real localhost HTTP fixtures cover unsafe files, decoded gzip, custom 404 versus SPA fallback, redirect rejection, and oversized-header rejection. Independent specification and quality reviews completed; no actual release manifest, live receipt, or authorization was generated. See `docs/operations/public-release-verification.md`.
