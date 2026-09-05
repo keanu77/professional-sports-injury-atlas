@@ -77,6 +77,13 @@ import {
 } from "../rtp/course-links";
 import { NOINDEX_ROBOTS_META } from "./build-mode";
 import { parseMedicalReviewDecisionBytes } from "./medical-review-decision";
+import {
+  buildPublicMedicalReviewBundle,
+  parseMedicalReviewDecisionV2Bytes,
+  validateAppliedMedicalReviewDecisionV2,
+  PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH,
+  PUBLIC_MEDICAL_REVIEW_DECISION_V2_PATH,
+} from "./medical-review-decision-v2";
 import { isNbaUrl } from "../rights/nba-link-policy";
 import {
   validateAppliedMedicalReviewDecision,
@@ -694,6 +701,8 @@ export interface PublicReleaseGateInput {
   launchPolicy?: LoadedDecisionBytes | null;
   /** Exact public-only review bundle used whenever the v1 launch policy is bound. */
   publicLaunchReviewSet?: LoadedDecisionBytes | null;
+  publicMedicalReviewBundle?: LoadedDecisionBytes | null;
+  publicMedicalReviewDecision?: LoadedDecisionBytes | null;
   /** Current digest inputs for the bundle's governed local photo bindings. */
   publicLaunchReviewSetPhotoInputs?: PublicLaunchReviewSetPhotoInputs | null;
   loadVideoRightsDecision: (caseId: string) => LoadedDecisionBytes | null;
@@ -1675,6 +1684,137 @@ function checkPublicLaunchReviewSet(
   }
 }
 
+function checkPublicMedicalDecision(
+  input: PublicReleaseGateInput,
+  governance: SiteGovernanceRecord,
+  resolved: ResolvedPublicContent,
+  issues: ValidationIssue[],
+): void {
+  const decisionInput = input.publicMedicalReviewDecision ?? null;
+  const bundleInput = input.publicMedicalReviewBundle ?? null;
+  if (decisionInput === null) {
+    issues.push(
+      issue(
+        "gate-public-medical-decision-v2-required",
+        "medicalReviewDecisionDigest",
+        "the public launch requires a v2 medical decision bound to the public-only review bundle",
+      ),
+    );
+    return;
+  }
+  if (
+    decisionInput.path !== PUBLIC_MEDICAL_REVIEW_DECISION_V2_PATH ||
+    bundleInput?.path !== PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH
+  ) {
+    issues.push(
+      issue(
+        "gate-public-medical-path",
+        "medicalReviewDecisionDigest",
+        "medical decision and review material require their exact fixed paths",
+      ),
+    );
+    return;
+  }
+  const parsed = parseMedicalReviewDecisionV2Bytes(decisionInput.bytes);
+  if (parsed.decision === null) {
+    issues.push(...parsed.issues);
+    return;
+  }
+  if (parsed.decisionDigest !== governance.medicalReviewDecisionDigest) {
+    issues.push(
+      issue(
+        "gate-medical-decision-digest",
+        "medicalReviewDecisionDigest",
+        "governance must bind the exact v2 decision bytes",
+      ),
+    );
+  }
+  if (Date.parse(parsed.decision.reviewedAt) > Date.parse(input.now)) {
+    issues.push(
+      issue(
+        "gate-public-medical-time",
+        "reviewedAt",
+        "medical review cannot be future-dated",
+      ),
+    );
+  }
+  const launch = resolved.launchPolicy;
+  const reviewSet = input.publicLaunchReviewSet;
+  const photoInputs = input.publicLaunchReviewSetPhotoInputs;
+  const updates =
+    launch === null
+      ? []
+      : input.updates.filter(
+          (record) => record.id === launch.policy.currentUpdateId,
+        );
+  if (
+    !launch ||
+    !reviewSet ||
+    !photoInputs ||
+    !input.build.rendererTreeDigest ||
+    updates.length !== 1
+  ) {
+    issues.push(
+      issue(
+        "gate-public-medical-inputs",
+        PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH,
+        "current review-set source inputs are required",
+      ),
+    );
+    return;
+  }
+  let expectedBundleBytes: string;
+  try {
+    expectedBundleBytes = canonicalJson(
+      buildPublicMedicalReviewBundle(
+        {
+          policy: launch.policy,
+          policyDigest: launch.policyDigest,
+          cases: input.cases,
+          overviews: input.overviews,
+          currentUpdate: updates[0]!,
+          rendererTreeDigest: input.build.rendererTreeDigest,
+          registry: input.registry,
+          ...photoInputs,
+        },
+        reviewSet.bytes,
+      ),
+    );
+  } catch (error) {
+    issues.push(
+      issue(
+        "gate-public-medical-bundle",
+        PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH,
+        String(error),
+      ),
+    );
+    return;
+  }
+  const bundleText =
+    typeof bundleInput.bytes === "string"
+      ? bundleInput.bytes
+      : Buffer.from(bundleInput.bytes).toString("utf8");
+  if (bundleText !== expectedBundleBytes) {
+    issues.push(
+      issue(
+        "gate-public-medical-bundle-stale",
+        PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH,
+        "review material differs from current content and source bytes",
+      ),
+    );
+  }
+  issues.push(
+    ...validateAppliedMedicalReviewDecisionV2(parsed.decision, {
+      reviewSetBytes: reviewSet.bytes,
+      launchPolicyDigest: launch.policyDigest,
+      reviewBundleDigest: sha256Hex(expectedBundleBytes),
+      cases: input.cases,
+      overviews: input.overviews,
+      currentUpdate: updates[0]!,
+    }),
+  );
+}
+
 function checkReviewSetAndMedicalDecision(
   input: PublicReleaseGateInput,
   governance: SiteGovernanceRecord,
@@ -1683,16 +1823,7 @@ function checkReviewSetAndMedicalDecision(
 ): void {
   if (resolved.launchPolicy !== null) {
     checkPublicLaunchReviewSet(input, governance, resolved, issues);
-    // Task 5 replaces this sentinel with the strict bundle-bound v2 parser.
-    // Until then, the launch-policy path cannot become releasable by falling
-    // back to the Decision 18 review set or its v1 site decision.
-    issues.push(
-      issue(
-        "gate-public-medical-decision-v2-required",
-        "medicalReviewDecisionDigest",
-        "the public launch requires a v2 medical decision bound to the public-only review bundle",
-      ),
-    );
+    checkPublicMedicalDecision(input, governance, resolved, issues);
     return;
   }
   if (input.reviewSetBytes === null) {

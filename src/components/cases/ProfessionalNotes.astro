@@ -1,36 +1,73 @@
 ---
-/** Single professional case-note view with no client-side state or controls. */
+/** Complete professional notes, optionally collapsed with native disclosure. */
 import type { CaseProfessional } from "../../lib/contracts/case";
 
 interface Props {
   professional: CaseProfessional;
+  compact?: boolean;
 }
 
-const { professional } = Astro.props;
+const { professional, compact = false } = Astro.props;
 ---
 
-<section
-  class="professional-notes"
-  data-professional-notes
-  aria-label="專業案例筆記"
->
-  <h3>專業筆記</h3>
-  <h4>機轉分析（觀察性）</h4>
-  <p>{professional.mechanismAnalysis}</p>
-  <h4>臨床限制</h4>
-  <p>{professional.clinicalLimitations}</p>
-  <h4>鑑別脈絡</h4>
-  <p>{professional.differentialContext}</p>
-  <h4>治療與回場意涵</h4>
-  <p>{professional.treatmentAndRtpMeaning}</p>
-</section>
+<details class="notes-disclosure" open={!compact}>
+  <summary>
+    <span>傷勢解析</span>
+    <span class="notes-disclosure-hint">機轉、限制與回場意涵</span>
+  </summary>
+  <section
+    class="professional-notes"
+    data-professional-notes
+    aria-label="專業案例筆記"
+  >
+    <h3>專業筆記</h3>
+    <h4>機轉分析（觀察性）</h4>
+    <p>{professional.mechanismAnalysis}</p>
+    <h4>臨床限制</h4>
+    <p>{professional.clinicalLimitations}</p>
+    <h4>鑑別脈絡</h4>
+    <p>{professional.differentialContext}</p>
+    <h4>治療與回場意涵</h4>
+    <p>{professional.treatmentAndRtpMeaning}</p>
+  </section>
+</details>
 
 <style>
-  .professional-notes {
-    padding: 1rem;
+  .notes-disclosure {
     border: 1px solid var(--hairline);
     border-radius: 0;
     background: var(--color-surface-raised);
+  }
+
+  .notes-disclosure summary {
+    padding: 1rem;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .notes-disclosure summary::marker {
+    color: var(--color-brand-primary);
+  }
+
+  .notes-disclosure summary:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 3px;
+  }
+
+  .notes-disclosure-hint {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--color-ink-muted);
+    font: 400 var(--text-meta) / 1.5 var(--font-meta);
+  }
+
+  .notes-disclosure[open] summary {
+    border-block-end: 1px solid var(--hairline);
+  }
+
+  .professional-notes {
+    padding: 1rem;
   }
 
   .professional-notes h3 {
@@ -46,5 +83,9 @@ const { professional } = Astro.props;
   .professional-notes p {
     margin-top: 0;
     white-space: pre-line;
+  }
+
+  .professional-notes p:last-child {
+    margin-bottom: 0;
   }
 </style>

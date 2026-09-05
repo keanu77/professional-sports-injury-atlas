@@ -1,0 +1,97 @@
+---
+import type { InjuryCase } from "../../lib/contracts/case";
+import ExternalSourceCitation from "../citations/ExternalSourceCitation.astro";
+
+interface Props {
+  record: InjuryCase;
+}
+
+const { record } = Astro.props;
+// Display the existing reviewed update and its own supporting reports. The
+// separate follow-up research corpus is not an input to this public view.
+const reports = record.sources
+  .filter((source) => source.supports.includes("general.confirmedUpdate"))
+  .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+if (reports.length === 0) {
+  throw new Error(`Missing source for the reported update: ${record.id}`);
+}
+const headingId = `reported-update-${record.slug}`;
+---
+
+<section
+  class="reported-update"
+  aria-labelledby={headingId}
+  data-reported-update
+>
+  <div class="update-heading">
+    <h2 id={headingId}>傷後報導</h2>
+    <span
+      >{reports[0]!.publisher} · <time datetime={reports[0]!.publishedAt}
+        >{reports[0]!.publishedAt}</time
+      ></span
+    >
+  </div>
+  <p class="update-summary">{record.general.confirmedUpdate}</p>
+  <details class="update-sources">
+    <summary>報導來源</summary>
+    <ul>
+      {
+        reports.map((source) => (
+          <li>
+            <ExternalSourceCitation
+              context="source-list"
+              sourceId={source.id}
+              {...source}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</section>
+
+<style>
+  .reported-update {
+    margin-block: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--hairline);
+    border-inline-start: 3px solid var(--accent, currentColor);
+    background: var(--color-surface-raised);
+  }
+  .update-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+  }
+  .update-heading > span {
+    font-size: 0.8rem;
+  }
+  .update-summary {
+    margin-block: 0.75rem;
+    line-height: 1.75;
+  }
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ul {
+    padding-inline-start: 1.25rem;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  li + li {
+    margin-block-start: 0.75rem;
+  }
+</style>

@@ -83,7 +83,7 @@ describe("Decision 13 medical-notice route matrix", () => {
 
   it("makes the compact block the opening child of each clinical template", () => {
     expect(read(compactTemplates[0]!)).toMatch(
-      /<article[\s\S]*?>\s*<MedicalNotice variant="compact" \/>\s*<EditorialHero/u,
+      /<article[\s\S]*?>\s*<MedicalNotice variant="compact" \/>\s*<header class="case-header">/u,
     );
     expect(read(compactTemplates[1]!)).toMatch(
       /<div class="injury-page"[^>]*>\s*<MedicalNotice variant="compact" \/>\s*<EditorialHero/u,

@@ -10,8 +10,8 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import CaseCard from "../../components/atlas/CaseCard.astro";
-import EditorialHero from "../../components/atlas/EditorialHero.astro";
 import CaseVideo from "../../components/cases/CaseVideo.astro";
+import CaseReportedUpdate from "../../components/cases/CaseReportedUpdate.astro";
 import FollowUpReports from "../../components/cases/FollowUpReports.astro";
 import ReviewDigestDisclosure from "../../components/cases/ReviewDigestDisclosure.astro";
 import ExternalSourceCitation from "../../components/citations/ExternalSourceCitation.astro";
@@ -34,7 +34,6 @@ import {
   computeRenderedSetDigest,
   confirmationStatusLabel,
 } from "../../lib/routes/static-paths";
-import { caseImageFor } from "../../lib/ui/editorial-images";
 import { loadDecision18TransitionalFollowUpCorpus } from "../../lib/cases/decision-18-follow-up-corpus";
 import { FOLLOW_UP_SOURCE_POLICY_V10_BINDING } from "../../lib/contracts/case-follow-up";
 
@@ -93,11 +92,6 @@ if (buildMode === "review" && followUpEntry === undefined) {
   throw new Error(`missing transitional follow-up sidecar for ${record.id}`);
 }
 const reviewData = selectCaseReviewDataForMode(buildMode, record);
-const heroSelection = caseImageFor(
-  record.injury.code,
-  record.id,
-  record.athlete.name,
-);
 const videoSource = record.sources.find(
   (source) =>
     source.type === "video-original" &&
@@ -113,9 +107,6 @@ if (videoSource === undefined) {
   description={`${record.athlete.name} 的 ${injuryLabel} 教學案例：可見過程觀察與外部確認診斷。`}
   artifactRecordIds={[record.id]}
   artifactDigest={contentDigest}
-  heroImage={heroSelection.image}
-  heroImageMode="case"
-  heroImageSizes="(min-width: 48rem) 48rem, calc(100vw - 2rem)"
 >
   <article
     data-atlas-view="case-detail"
@@ -123,53 +114,18 @@ if (videoSource === undefined) {
     data-injury-theme={record.injury.code}
   >
     <MedicalNotice variant="compact" />
-    <EditorialHero
-      variant="case"
-      injuryCode={record.injury.code}
-      injuryLabel={injuryLabel}
-      recordId={record.id}
-      athleteName={record.athlete.name}
-      imageAlt={`${injuryLabel}匿名運動員運動醫學攝影意象；面孔不可見，不代表${record.athlete.name}或任何特定球員，也不是實際受傷畫面。`}
-    >
-      <span slot="eyebrow">
-        <span class="injury-name">{injuryLabel}</span><span>·</span><span
-          >{leagueLabel}</span
-        >
-      </span>
-      <h1 slot="title">{record.athlete.name}｜{injuryLabel}</h1>
-      <p slot="meta" class="case-facts">
+    <header class="case-header">
+      <p class="case-category eyebrow">{leagueLabel} · {injuryLabel}</p>
+      <h1>{record.athlete.name}｜{injuryLabel}</h1>
+      <p class="case-facts meta-row">
         {leagueLabel}｜{record.season} 球季｜{record.eventDate}｜
         {record.teamAtEvent.name} 對 {record.opponent.name}
       </p>
-    </EditorialHero>
-
-    <p
-      class="case-confirmation meta-row"
-      data-confirmation-status={record.injury.confirmationStatus}
-    >
-      診斷確認狀態（外部來源）：
-      <strong
-        >{confirmationStatusLabel(record.injury.confirmationStatus)}</strong
-      >
-      ｜外部確認診斷：{record.injury.confirmedDiagnosis}
-    </p>
-    {
-      record.isClassic && (
-        <p class="case-classic meta-row" data-classic-label>
-          <strong>{CLASSIC_CASE_LABEL}</strong>
-          {record.classicReason !== null && <>：{record.classicReason}</>}
-        </p>
-      )
-    }
+    </header>
     {reviewData !== null && <ReviewBadge record={reviewData} />}
-    <p class="mechanism-tags meta-row">
-      可見機轉標籤（觀察分類，非診斷）：{
-        record.observedMechanismTags.join("、")
-      }
-    </p>
 
     <section aria-labelledby="case-analysis-heading">
-      <h2 class="section-title" id="case-analysis-heading">
+      <h2 class="case-analysis-heading" id="case-analysis-heading">
         案例影片與專業筆記
       </h2>
       <div class="case-detail-grid">
@@ -194,10 +150,39 @@ if (videoSource === undefined) {
           />
         </div>
         <div class="case-notes-column">
-          <ProfessionalNotes professional={record.professional} />
+          <p
+            class="case-confirmation meta-row"
+            data-confirmation-status={record.injury.confirmationStatus}
+          >
+            診斷確認狀態（外部來源）：
+            <strong
+              >{
+                confirmationStatusLabel(record.injury.confirmationStatus)
+              }</strong
+            >
+            <span class="case-diagnosis"
+              >外部確認診斷：{record.injury.confirmedDiagnosis}</span
+            >
+          </p>
+          {
+            record.isClassic && (
+              <p class="case-classic meta-row" data-classic-label>
+                <strong>{CLASSIC_CASE_LABEL}</strong>
+                {record.classicReason !== null && <>：{record.classicReason}</>}
+              </p>
+            )
+          }
+          <p class="mechanism-tags meta-row">
+            可見機轉標籤（觀察分類，非診斷）：{
+              record.observedMechanismTags.join("、")
+            }
+          </p>
+          <ProfessionalNotes professional={record.professional} compact />
         </div>
       </div>
     </section>
+
+    <CaseReportedUpdate record={record} />
 
     {
       followUpEntry !== undefined && (
@@ -259,16 +244,45 @@ if (videoSource === undefined) {
 </BaseLayout>
 
 <style>
+  .case-header {
+    margin-block-end: 1rem;
+  }
+
+  .case-category {
+    margin: 0 0 0.375rem;
+    color: var(--color-brand-primary);
+  }
+
+  .case-header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .case-facts {
+    margin: 0.5rem 0 0;
+  }
+
+  .case-analysis-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .case-detail-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
-    margin: var(--space-block) 0 0;
+    align-items: start;
+    margin: 1rem 0 0;
   }
 
   @media (min-width: 64rem) {
     .case-detail-grid {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 8fr) minmax(15rem, 3fr);
     }
   }
 
@@ -277,11 +291,17 @@ if (videoSource === undefined) {
   }
 
   .case-confirmation {
-    display: inline-block;
-    margin: 0.75rem 0 0;
+    margin: 0;
     border: 1px solid var(--hairline);
     border-radius: 2px;
-    padding: 2px 10px;
+    padding: 0.75rem;
+    background: var(--color-surface-muted);
+  }
+
+  .case-diagnosis {
+    display: block;
+    margin-block-start: 0.375rem;
+    color: var(--color-ink);
   }
 
   .case-confirmation[data-confirmation-status="confirmed"] {
@@ -294,7 +314,7 @@ if (videoSource === undefined) {
   }
 
   .mechanism-tags {
-    margin-block-start: 1rem;
+    margin-block: 1rem;
   }
 
   .case-section {

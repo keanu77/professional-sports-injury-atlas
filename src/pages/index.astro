@@ -7,7 +7,7 @@
  * ever renders here.
  */
 import { getCollection } from "astro:content";
-import EditorialHero from "../components/atlas/EditorialHero.astro";
+import CaseCard from "../components/atlas/CaseCard.astro";
 import InjuryCard from "../components/atlas/InjuryCard.astro";
 import EmptyState from "../components/atlas/EmptyState.astro";
 import RtpCourseLink from "../components/cases/RtpCourseLink.astro";
@@ -19,6 +19,7 @@ import launchPolicyBytes from "../data/governance/atlas-public-launch-v1.json?ra
 import { INJURIES } from "../data/taxonomy/injuries";
 import { permittedCasesForMode } from "../lib/cases/pagination";
 import {
+  effectiveVideoRendering,
   groupCasesByInjury,
   selectCourseLinksForMode,
 } from "../lib/cases/selectors";
@@ -31,7 +32,6 @@ import {
   computeRenderedSetDigest,
   latestUpdateRef,
 } from "../lib/routes/static-paths";
-import { homeEditorialImage } from "../lib/ui/editorial-images";
 import {
   professionalCourseLinksSchema,
   rtpCourseSummariesSchema,
@@ -46,6 +46,9 @@ const updateRecords = (await getCollection("updates")).map(
 );
 
 const permitted = permittedCasesForMode(buildMode, caseRecords);
+const featuredVideos = permitted
+  .filter((record) => effectiveVideoRendering(record) === "embed")
+  .slice(0, 5);
 const grouped = groupCasesByInjury(permitted);
 const latestUpdate = latestUpdateRef(
   buildMode,
@@ -75,24 +78,36 @@ const courseBySlug = new Map(
   description="以公開影片觀察為基礎的職業運動傷害教學圖鑑：三大傷種、專業筆記與已審查案例。"
   artifactRecordIds={permitted.map((record) => record.id)}
   artifactDigest={computeRenderedSetDigest(permitted)}
-  heroImage={homeEditorialImage}
-  heroImageSizes="(min-width: 72rem) 72rem, 100vw"
 >
-  <EditorialHero
-    variant="home"
-    imageAlt="匿名運動員的膝、踝與跟腱運動醫學攝影意象；面孔不可見，不代表任何特定球員或真實受傷事件。"
-  >
-    <span slot="eyebrow">職業運動傷害教學圖鑑</span>
-    <h1 slot="title">{title}</h1>
-    <p slot="meta">
-      {permitted.length} 筆已審查案例｜{INJURIES.length} 大傷種｜全部經醫療核准
-    </p>
-  </EditorialHero>
+  <header class="home-masthead">
+    <h1>{title}</h1>
+    <p class="home-intro">看比賽影片，讀傷後報導，了解傷勢。</p>
+    <p class="meta-row">影片呈現可見過程；診斷依外部具名來源。</p>
+  </header>
 
-  <p class="home-intro">
-    本站以公開比賽影片的觀察為基礎，整理職業運動常見傷害的教學案例。畫面只能
-    呈現可見的受傷過程，不能證明診斷；所有診斷資訊都來自外部具名來源。
-  </p>
+  <section
+    class="home-video-section"
+    aria-labelledby="featured-videos-heading"
+    data-featured-videos
+  >
+    <h2 class="section-title" id="featured-videos-heading">先看影片</h2>
+    {
+      featuredVideos.length === 0 ? (
+        <p class="meta-row">目前沒有可在站內播放的案例影片。</p>
+      ) : (
+        <ol class="home-video-grid">
+          {featuredVideos.map((record) => (
+            <li>
+              <CaseCard
+                record={record}
+                showWorkflowBadge={buildMode === "review"}
+              />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </section>
 
   <div class="home-grid">
     <div class="home-primary">
@@ -141,10 +156,7 @@ const courseBySlug = new Map(
           <h2 class="section-title" id="search-entry-heading">
             搜尋與篩選入口
           </h2>
-          <p>
-            每個傷種頁提供球員／球隊關鍵字、年份、球季、聯盟、可見機轉標籤、影片來源與經典案例
-            等複合篩選：
-          </p>
+          <p>依傷種找影片，再篩選球員、球隊與年份。</p>
           <ul class="home-search-links">
             {
               INJURIES.map((injury) => (
@@ -198,8 +210,39 @@ const courseBySlug = new Map(
 </BaseLayout>
 
 <style>
+  .home-masthead {
+    border-block-end: 1px solid var(--hairline);
+    padding-block-end: 1.25rem;
+  }
+
+  .home-masthead h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    line-height: 1.2;
+  }
+
   .home-intro {
-    margin: 1.5rem 0 0;
+    margin: 0.75rem 0 0;
+  }
+
+  .home-masthead .meta-row {
+    margin: 0.375rem 0 0;
+  }
+
+  .home-video-section {
+    margin-block-start: 1.5rem;
+  }
+
+  .home-video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-video-grid li {
+    min-width: 0;
   }
 
   .home-grid {

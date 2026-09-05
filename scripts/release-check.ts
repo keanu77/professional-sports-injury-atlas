@@ -18,6 +18,10 @@ import type { ReleaseArtifactLoader } from "../src/lib/contracts/release-history
 import { resolveBuildMode } from "../src/lib/governance/build-mode";
 import { PUBLIC_LAUNCH_REVIEW_SET_PATH } from "../src/lib/governance/public-launch-review-set";
 import {
+  PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH,
+  PUBLIC_MEDICAL_REVIEW_DECISION_V2_PATH,
+} from "../src/lib/governance/medical-review-decision-v2";
+import {
   evaluatePublicReleaseGate,
   type LoadedDecisionBytes,
   type PublicReleaseGateInput,
@@ -180,6 +184,12 @@ export function buildGateInput(
     servedReviewReceiptBytes: readOptional(root, SERVED_REVIEW_RECEIPT_PATH),
     launchPolicy: loadPublicLaunchPolicyBinding(root, launchPolicyPath),
     publicLaunchReviewSet: reviewSetBindings.publicLaunchReviewSet,
+    publicMedicalReviewBundle: usesPublicLaunchReviewSet
+      ? loadDecision(root, PUBLIC_MEDICAL_REVIEW_BUNDLE_PATH)
+      : null,
+    publicMedicalReviewDecision: usesPublicLaunchReviewSet
+      ? loadDecision(root, PUBLIC_MEDICAL_REVIEW_DECISION_V2_PATH)
+      : null,
     publicLaunchReviewSetPhotoInputs: usesPublicLaunchReviewSet
       ? repositoryPublicLaunchReviewSetPhotoInputs(root)
       : null,
