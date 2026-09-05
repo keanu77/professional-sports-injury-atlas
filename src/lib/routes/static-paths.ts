@@ -168,14 +168,13 @@ export function latestUpdateRef(
 /** The review-only fixture routes, rendered with production view components. */
 export const REVIEW_FIXTURE_NAMES = [
   "case-detail",
-  "case-detail-public-selection",
   "injury-overview",
   "league-listing",
   "latest-update",
 ] as const;
 export type ReviewFixtureName = (typeof REVIEW_FIXTURE_NAMES)[number];
 
-/** Review mode exposes the fixture routes; public mode exposes zero. */
+/** Review mode exposes the four fixture routes; public mode exposes zero. */
 export function reviewFixtureParams(
   mode: BuildMode,
 ): Array<{ fixture: ReviewFixtureName }> {

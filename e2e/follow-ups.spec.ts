@@ -120,18 +120,20 @@ test.describe("Decision 17 follow-up reports", () => {
   test("exercises public selection non-vacuously without exposing a public fixture route", async ({
     page,
   }) => {
-    await page.goto("/review/fixtures/case-detail-public-selection/");
-    await expect(page.locator('[data-atlas-view="case-detail"]')).toBeVisible();
-    await expect(page.locator("[data-review-only-marker]")).toBeVisible();
-    await expect(page.locator("[data-follow-up-block]")).toHaveCount(0);
-    await expect(page.locator("[data-follow-up-pending]")).toHaveCount(0);
+    await page.goto("/review/fixtures/case-detail/");
+    const harness = page.locator("[data-public-selection-fixture]");
+    await expect(harness).toBeVisible();
+    await expect(harness.locator("[data-follow-up-block]")).toHaveCount(0);
+    await expect(harness.locator("[data-follow-up-pending]")).toHaveCount(0);
     await expect(
-      page.locator('[data-citation-context="follow-up"]'),
+      harness.locator('[data-citation-context="follow-up"]'),
     ).toHaveCount(0);
-    await expect(page.locator("[data-review-badge]")).toHaveCount(0);
-    await expect(page.locator("[data-review-digests]")).toHaveCount(0);
-    await expect(page.locator("[data-follow-up-draft-digest]")).toHaveCount(0);
-    const html = await page.content();
+    await expect(harness.locator("[data-review-badge]")).toHaveCount(0);
+    await expect(harness.locator("[data-review-digests]")).toHaveCount(0);
+    await expect(harness.locator("[data-follow-up-draft-digest]")).toHaveCount(
+      0,
+    );
+    const html = await harness.innerHTML();
     expect(html).not.toContain("pending-owner-signoff");
     expect(html).not.toContain("fictional-treatment-unverified-001");
     expect(html).not.toContain("新增後續消息：待醫師簽核");
