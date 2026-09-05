@@ -226,10 +226,16 @@ describe("authorized real NBA case authoring", () => {
     }
 
     expect(validateCaseCollection(records)).toEqual([]);
+    // Preserve the exact authored corpus; the later user-requested display
+    // removal does not revoke or rewrite its historical source bindings.
+    expect(records).toHaveLength(26);
+    const displayedRecords = records.filter(
+      (record) => record.slug !== "anthony-edwards-ankle-sprain-2023",
+    );
     const routes = caseRouteParams("review", records);
-    expect(routes).toHaveLength(records.length);
+    expect(routes).toHaveLength(25);
     expect(new Set(routes.map((route) => route.slug))).toEqual(
-      new Set(records.map((record) => record.slug)),
+      new Set(displayedRecords.map((record) => record.slug)),
     );
   });
 
