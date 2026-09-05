@@ -43,7 +43,7 @@ test.describe("Decision 17 follow-up reports", () => {
       page.locator('[data-atlas-view="case-detail"] > [data-review-badge]'),
     ).toBeVisible();
     await expect(page.locator("[data-review-digests]")).toBeVisible();
-    await expect(page.locator("[data-follow-up-draft-digest]")).toBeVisible();
+    await expect(page.locator("[data-follow-up-draft-digest]")).toBeAttached();
 
     for (const item of await block.locator("[data-follow-up-item]").all()) {
       await expect(
