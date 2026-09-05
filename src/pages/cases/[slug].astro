@@ -124,7 +124,7 @@ if (videoSource === undefined) {
     </header>
     {reviewData !== null && <ReviewBadge record={reviewData} />}
 
-    <section aria-labelledby="case-analysis-heading">
+    <section class="case-analysis" aria-labelledby="case-analysis-heading">
       <h2 class="case-analysis-heading" id="case-analysis-heading">
         案例影片與專業筆記
       </h2>
@@ -270,6 +270,10 @@ if (videoSource === undefined) {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  .case-analysis {
+    margin-block-start: 1rem;
   }
 
   .case-detail-grid {

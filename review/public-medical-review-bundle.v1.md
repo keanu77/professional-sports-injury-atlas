@@ -4,11 +4,11 @@
 
 請對下列三篇傷害總覽與 2026-q3 季度更新提出核准、修正或拒絕；核准記錄須另載明醫師姓名、資格及審閱時間。26 個案例保留既有審閱欄位與內容 digest。
 
-Canonical JSON SHA-256: `6cf016664a749c07f6fcc90b8680deb76155978d32bc8c7cdab1f4895c69ed52`
+Canonical JSON SHA-256: `cfa9b4d8e09f79854d798ba217abbdedc36e5b548ec471443e4817cb2ff4287f`
 
 JSON: `review/public-medical-review-bundle.v1.json`
 
-Public launch review-set SHA-256: `af44a1944115c65278096f04c1140481fb40d5c49e8f69385edc20217e9f0e82`
+Public launch review-set SHA-256: `a09cfa523e9d4c93c23dcd3e139f61aef9ebb62db9f759b4773279954c559470`
 
 Launch policy SHA-256: `47c0c1104e5ddc93e4c64586122df6c00412180e546bb1f33b545ac2f0a532f1`
 
