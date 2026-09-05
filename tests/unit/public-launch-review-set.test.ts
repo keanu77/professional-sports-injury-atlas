@@ -1,6 +1,14 @@
-import { readFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import {
   canonicalJson,
@@ -20,9 +28,44 @@ import {
   generatePublicLaunchReviewSetBytes,
   repositoryPublicLaunchReviewSetInputs,
 } from "../../scripts/generate-public-launch-review-set";
+import { registryArtifactLoader } from "../../scripts/check-content";
 import { buildGateInput } from "../../scripts/release-check";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+const cleanupRoots: string[] = [];
+
+afterEach(() => {
+  for (const root of cleanupRoots.splice(0)) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+function isolatedRegistryLoader(
+  input: ReturnType<typeof repositoryPublicLaunchReviewSetInputs>,
+  omittedPath: string | null = null,
+) {
+  const root = mkdtempSync(join(tmpdir(), "atlas-public-launch-sources-"));
+  cleanupRoots.push(root);
+  for (const entry of input.registry.entries) {
+    for (const path of [entry.manifestPath, entry.sourceReviewDecisionPath]) {
+      if (path === omittedPath) continue;
+      const target = join(root, path);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, readFileSync(join(ROOT, path)));
+    }
+  }
+  return registryArtifactLoader(root);
+}
+
+function thrownMessage(action: () => unknown): string {
+  try {
+    action();
+  } catch (error) {
+    if (error instanceof Error) return error.message;
+    return String(error);
+  }
+  throw new Error("expected action to throw");
+}
 
 function committedBytes(): string {
   return readFileSync(
@@ -43,7 +86,7 @@ function publicLaunchGateInput() {
   const policyBytes = readFileSync(
     new URL(`../../${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`, import.meta.url),
   );
-  const bytes = generatePublicLaunchReviewSetBytes(source);
+  const bytes = committedBytes();
   const input = buildGateInput(ROOT) as any;
   input.governance = structuredClone(input.governance);
   input.governance.publicLaunchPolicyPath = ATLAS_PUBLIC_LAUNCH_POLICY_PATH;
@@ -125,14 +168,64 @@ describe("public-launch review-set v1", () => {
   });
 
   it("regenerates byte-identically from current source bytes", () => {
+    const firstInput = repositoryPublicLaunchReviewSetInputs(ROOT);
+    const secondInput = repositoryPublicLaunchReviewSetInputs(ROOT);
     const first = generatePublicLaunchReviewSetBytes(
-      repositoryPublicLaunchReviewSetInputs(ROOT),
+      firstInput,
+      registryArtifactLoader(ROOT),
     );
     const second = generatePublicLaunchReviewSetBytes(
-      repositoryPublicLaunchReviewSetInputs(ROOT),
+      secondInput,
+      registryArtifactLoader(ROOT),
     );
     expect(second).toBe(first);
     expect(first).toBe(committedBytes());
+  });
+
+  it("aborts before emitting bytes when a launch case candidate ID is stale", () => {
+    const input = structuredClone(repositoryPublicLaunchReviewSetInputs(ROOT));
+    const target = input.cases[0]!;
+    target.sourceManifestBinding.candidateId = "CAND-NOT-IN-MANIFEST";
+    const loadArtifact = isolatedRegistryLoader(input);
+
+    const first = thrownMessage(() =>
+      generatePublicLaunchReviewSetBytes(input, loadArtifact),
+    );
+    const second = thrownMessage(() =>
+      generatePublicLaunchReviewSetBytes(input, loadArtifact),
+    );
+    expect(second).toBe(first);
+    expect(first).toContain(
+      `[binding-entry-missing] ${target.id}.sourceManifestBinding.candidateId`,
+    );
+  });
+
+  it("aborts before emitting bytes when a launch case entry digest is stale", () => {
+    const input = structuredClone(repositoryPublicLaunchReviewSetInputs(ROOT));
+    const target = input.cases[0]!;
+    target.sourceManifestBinding.entryDigest = "0".repeat(64);
+    const loadArtifact = isolatedRegistryLoader(input);
+
+    const first = thrownMessage(() =>
+      generatePublicLaunchReviewSetBytes(input, loadArtifact),
+    );
+    const second = thrownMessage(() =>
+      generatePublicLaunchReviewSetBytes(input, loadArtifact),
+    );
+    expect(second).toBe(first);
+    expect(first).toContain(
+      `[binding-entry-digest] ${target.id}.sourceManifestBinding.entryDigest`,
+    );
+  });
+
+  it("aborts before emitting bytes when a registered artifact is missing", () => {
+    const input = repositoryPublicLaunchReviewSetInputs(ROOT);
+    const missingPath = input.registry.entries[0]!.manifestPath;
+    const loadArtifact = isolatedRegistryLoader(input, missingPath);
+
+    expect(() =>
+      generatePublicLaunchReviewSetBytes(input, loadArtifact),
+    ).toThrow(`[artifact-missing] ${missingPath}`);
   });
 
   it("rejects follow-up digests, pending-signoff strings, and review-only routes", () => {

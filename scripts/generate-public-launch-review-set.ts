@@ -4,8 +4,15 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { parseStrictJson, sha256Hex } from "../src/lib/contracts/canonical";
 import {
+  issue,
+  parseStrictJson,
+  sha256Hex,
+  type ValidationIssue,
+} from "../src/lib/contracts/canonical";
+import { validateCaseSourceBinding } from "../src/lib/contracts/cross-validation";
+import {
+  ATLAS_PUBLIC_LAUNCH_CASE_IDS,
   ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
   parsePublicLaunchPolicyBytes,
 } from "../src/lib/contracts/public-launch-policy";
@@ -14,6 +21,10 @@ import {
   PLAYER_PHOTO_REGISTRY_V8_SHA256,
   type PlayerPhotoRegistryV8,
 } from "../src/lib/contracts/player-photo-registry-v8";
+import {
+  validateSourceManifestRegistryArtifacts,
+  type RegistryArtifactLoader,
+} from "../src/lib/contracts/source-manifest-registry";
 import {
   buildPublicLaunchReviewSet,
   canonicalPublicLaunchReviewSetBytes,
@@ -24,20 +35,21 @@ import {
 import {
   loadContentCollections,
   loadRealRegistry,
+  registryArtifactLoader,
   REPO_ROOT,
 } from "./check-content";
 import { currentRendererTreeDigest } from "./generate-review-set";
 
 const REQUIRED_NODE_VERSION = "v24.14.0";
 
-function requireRegularFile(root: string, path: string): Buffer {
+function readRequiredFile(root: string, path: string): Buffer {
   const absolutePath = join(root, path);
   if (!existsSync(absolutePath))
     throw new Error(`missing required file ${path}`);
   return readFileSync(absolutePath);
 }
 
-function requireAuthorizedPhotoFile(
+function readAuthorizedPhotoFile(
   root: string,
   path: string,
   authorizedPaths: ReadonlySet<string>,
@@ -45,7 +57,7 @@ function requireAuthorizedPhotoFile(
   if (!authorizedPaths.has(path)) {
     throw new Error(`unauthorized public launch photo path ${path}`);
   }
-  return requireRegularFile(root, path);
+  return readRequiredFile(root, path);
 }
 
 /**
@@ -56,7 +68,7 @@ function requireAuthorizedPhotoFile(
 export function repositoryPublicLaunchReviewSetPhotoInputs(
   root: string = REPO_ROOT,
 ): PublicLaunchReviewSetPhotoInputs {
-  const photoRegistryBytes = requireRegularFile(
+  const photoRegistryBytes = readRequiredFile(
     root,
     PLAYER_PHOTO_REGISTRY_V8_PATH,
   );
@@ -89,7 +101,7 @@ export function repositoryPublicLaunchReviewSetPhotoInputs(
   for (const path of authorizedPaths) {
     localPhotoDigests.set(
       path,
-      sha256Hex(requireAuthorizedPhotoFile(root, path, authorizedPaths)),
+      sha256Hex(readAuthorizedPhotoFile(root, path, authorizedPaths)),
     );
   }
   return {
@@ -103,7 +115,7 @@ export function repositoryPublicLaunchReviewSetPhotoInputs(
 export function repositoryPublicLaunchReviewSetInputs(
   root: string = REPO_ROOT,
 ): PublicLaunchReviewSetBuildInput {
-  const policyBytes = requireRegularFile(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH);
+  const policyBytes = readRequiredFile(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH);
   const parsedPolicy = parsePublicLaunchPolicyBytes(policyBytes);
   if (parsedPolicy.policy === null) {
     throw new Error(
@@ -151,8 +163,61 @@ export function repositoryPublicLaunchReviewSetInputs(
 
 export function generatePublicLaunchReviewSetBytes(
   input: PublicLaunchReviewSetBuildInput,
+  loadRegistryArtifact: RegistryArtifactLoader,
 ): string {
+  assertPublicLaunchSourcePreflight(input, loadRegistryArtifact);
   return canonicalPublicLaunchReviewSetBytes(buildPublicLaunchReviewSet(input));
+}
+
+function sourcePreflightError(issues: readonly ValidationIssue[]): Error {
+  return new Error(
+    [
+      "public launch source preflight failed",
+      ...issues.map(
+        (entry) => `[${entry.code}] ${entry.path}: ${entry.message}`,
+      ),
+    ].join("\n"),
+  );
+}
+
+/** Validate the immutable registry artifacts and every exact launch binding. */
+export function assertPublicLaunchSourcePreflight(
+  input: PublicLaunchReviewSetBuildInput,
+  loadRegistryArtifact: RegistryArtifactLoader,
+): void {
+  const artifactIssues = validateSourceManifestRegistryArtifacts(
+    input.registry,
+    loadRegistryArtifact,
+  );
+  if (artifactIssues.length > 0) throw sourcePreflightError(artifactIssues);
+
+  const sourceBindingIssues: ValidationIssue[] = [];
+  for (const caseId of ATLAS_PUBLIC_LAUNCH_CASE_IDS) {
+    const matches = input.cases.filter((record) => record.id === caseId);
+    if (matches.length !== 1) {
+      sourceBindingIssues.push(
+        issue(
+          "public-launch-source-case-count",
+          caseId,
+          `expected exactly one launch case, found ${matches.length}`,
+        ),
+      );
+      continue;
+    }
+    sourceBindingIssues.push(
+      ...validateCaseSourceBinding(
+        matches[0]!,
+        input.registry,
+        loadRegistryArtifact,
+      ).map((entry) => ({
+        ...entry,
+        path: `${caseId}.${entry.path}`,
+      })),
+    );
+  }
+  if (sourceBindingIssues.length > 0) {
+    throw sourcePreflightError(sourceBindingIssues);
+  }
 }
 
 export function runPublicLaunchReviewSetGenerator(
@@ -166,6 +231,7 @@ export function runPublicLaunchReviewSetGenerator(
   }
   const bytes = generatePublicLaunchReviewSetBytes(
     repositoryPublicLaunchReviewSetInputs(root),
+    registryArtifactLoader(root),
   );
   const digest = sha256Hex(bytes);
   const target = join(root, PUBLIC_LAUNCH_REVIEW_SET_PATH);
