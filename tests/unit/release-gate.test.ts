@@ -1030,6 +1030,75 @@ describe("public release gate: exact atlas-public-launch-v1 corpus", () => {
     },
   );
 
+  it.each([
+    {
+      label: "wrong path",
+      expectedPolicyIssue: "gate-launch-policy-path",
+      mutate: (fx: Fixture) => {
+        fx.launchPolicy = null;
+        fx.governance.publicLaunchPolicyPath =
+          "src/data/governance/copied-launch-policy.json";
+      },
+    },
+    {
+      label: "traversal path",
+      expectedPolicyIssue: "gate-launch-policy-path",
+      mutate: (fx: Fixture) => {
+        fx.launchPolicy = null;
+        fx.governance.publicLaunchPolicyPath =
+          "../../outside-launch-policy.json";
+      },
+    },
+    {
+      label: "bytes loaded from a wrong path",
+      expectedPolicyIssue: "gate-launch-policy-path",
+      mutate: (fx: Fixture) => {
+        fx.launchPolicy!.path = "src/data/governance/copied-launch-policy.json";
+      },
+    },
+    {
+      label: "missing bytes",
+      expectedPolicyIssue: "gate-launch-policy-missing",
+      mutate: (fx: Fixture) => {
+        fx.launchPolicy = null;
+      },
+    },
+    {
+      label: "stale digest",
+      expectedPolicyIssue: "gate-launch-policy-digest",
+      mutate: (fx: Fixture) => {
+        fx.governance.publicLaunchPolicyDigest = "0".repeat(64);
+      },
+    },
+  ])(
+    "keeps the legacy review path when the launch policy has $label",
+    ({ expectedPolicyIssue, mutate }) => {
+      const fx = buildExactLaunchFixture();
+      mutate(fx);
+
+      const firstIssues = evaluatePublicReleaseGate(gateInput(fx));
+      expect(evaluatePublicReleaseGate(gateInput(fx))).toEqual(firstIssues);
+      const observed = codes(firstIssues);
+      expect(observed).toContain(expectedPolicyIssue);
+      expect(observed).toContain("gate-review-set-public-release-closed");
+      expect(observed).toContain("medical-decision-review-set-version");
+      expect(observed).not.toContain("gate-public-launch-review-set-missing");
+      expect(observed).not.toContain(
+        "gate-public-medical-decision-v2-required",
+      );
+    },
+  );
+
+  it("selects the public review path only after the exact policy resolves", () => {
+    const fx = buildExactLaunchFixture();
+    const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));
+
+    expect(observed).toContain("gate-public-launch-review-set-missing");
+    expect(observed).toContain("gate-public-medical-decision-v2-required");
+    expect(observed).not.toContain("gate-review-set-public-release-closed");
+    expect(observed).not.toContain("medical-decision-review-set-version");
+  });
+
   it("rejects overview and update bindings that differ from the policy", () => {
     const fx = buildExactLaunchFixture();
     fx.governance.currentUpdateId = "other-update";

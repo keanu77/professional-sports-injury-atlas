@@ -1675,7 +1675,7 @@ function checkReviewSetAndMedicalDecision(
   resolved: ResolvedPublicContent,
   issues: ValidationIssue[],
 ): void {
-  if (governance.publicLaunchPolicyPath !== null) {
+  if (resolved.launchPolicy !== null) {
     checkPublicLaunchReviewSet(input, governance, resolved, issues);
     // Task 5 replaces this sentinel with the strict bundle-bound v2 parser.
     // Until then, the launch-policy path cannot become releasable by falling

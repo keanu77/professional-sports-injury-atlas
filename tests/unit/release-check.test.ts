@@ -10,9 +10,11 @@ import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ATLAS_PUBLIC_LAUNCH_POLICY_PATH } from "../../src/lib/contracts/public-launch-policy";
 import { PUBLIC_LAUNCH_REVIEW_SET_PATH } from "../../src/lib/governance/public-launch-review-set";
+import { REVIEW_SET_V2_MANIFEST_PATH } from "../../src/lib/governance/review-set";
 import {
   loadPublicLaunchPolicyBinding,
   loadPublicLaunchReviewSetBinding,
+  loadReviewSetBindings,
 } from "../../scripts/release-check";
 
 const cleanupRoots: string[] = [];
@@ -93,6 +95,43 @@ describe("release-check public launch review-set loader", () => {
       writeFileSync(outside, "outside");
 
       expect(loadPublicLaunchReviewSetBinding(root, path)).toBeNull();
+    },
+  );
+
+  it("retains the fixed legacy review bytes until the exact launch policy is validated", () => {
+    const { root } = fixtureRoot();
+    const legacyPath = join(root, REVIEW_SET_V2_MANIFEST_PATH);
+    const publicPath = join(root, PUBLIC_LAUNCH_REVIEW_SET_PATH);
+    mkdirSync(dirname(legacyPath), { recursive: true });
+    writeFileSync(legacyPath, "legacy-review-set-bytes");
+    writeFileSync(publicPath, "public-review-set-bytes");
+
+    expect(
+      loadReviewSetBindings(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH),
+    ).toEqual({
+      reviewSetBytes: readFileSync(legacyPath),
+      publicLaunchReviewSet: {
+        bytes: readFileSync(publicPath),
+        path: PUBLIC_LAUNCH_REVIEW_SET_PATH,
+      },
+    });
+  });
+
+  it.each([
+    "src/data/governance/copied-launch-policy.json",
+    "../../outside-launch-policy.json",
+  ])(
+    "retains fixed legacy bytes without reading a public bundle for %s",
+    (declaredPath) => {
+      const { root } = fixtureRoot();
+      const legacyPath = join(root, REVIEW_SET_V2_MANIFEST_PATH);
+      mkdirSync(dirname(legacyPath), { recursive: true });
+      writeFileSync(legacyPath, "legacy-review-set-bytes");
+
+      expect(loadReviewSetBindings(root, declaredPath)).toEqual({
+        reviewSetBytes: readFileSync(legacyPath),
+        publicLaunchReviewSet: null,
+      });
     },
   );
 });

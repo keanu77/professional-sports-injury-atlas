@@ -93,6 +93,26 @@ export function loadPublicLaunchReviewSetBinding(
   return loadDecision(root, PUBLIC_LAUNCH_REVIEW_SET_PATH);
 }
 
+/**
+ * Load both fixed review candidates without deciding which contract applies.
+ * The gate selects the public bundle only after the launch policy has fully
+ * parsed and digest-bound; an unresolved policy therefore retains the legacy
+ * review input. The declared path can authorize only the one fixed public
+ * bundle path and is never joined to the repository root.
+ */
+export function loadReviewSetBindings(
+  root: string,
+  declaredPolicyPath: string | null,
+): Pick<PublicReleaseGateInput, "reviewSetBytes" | "publicLaunchReviewSet"> {
+  return {
+    reviewSetBytes: readOptional(root, REVIEW_SET_V2_MANIFEST_PATH),
+    publicLaunchReviewSet: loadPublicLaunchReviewSetBinding(
+      root,
+      declaredPolicyPath,
+    ),
+  };
+}
+
 /** Read-only immutable artifact loader from a finalized release commit. */
 function releaseCommitLoader(root: string): ReleaseArtifactLoader {
   return (buildCommit: string, path: string): Uint8Array =>
@@ -131,6 +151,7 @@ export function buildGateInput(
   const launchPolicyPath = governanceRecord.publicLaunchPolicyPath ?? null;
   const usesPublicLaunchReviewSet =
     launchPolicyPath === ATLAS_PUBLIC_LAUNCH_POLICY_PATH;
+  const reviewSetBindings = loadReviewSetBindings(root, launchPolicyPath);
   const externalVerificationBytes = readOptional(
     root,
     EXTERNAL_VERIFICATION_PATH,
@@ -148,12 +169,9 @@ export function buildGateInput(
     loadRegistryArtifact: registryArtifactLoader(root),
     releaseHistoryBytes: readFileSync(join(root, RELEASE_HISTORY_PATH)),
     loadReleaseArtifact: releaseCommitLoader(root),
-    // Generic releases consume only active strict v2 bytes. The exact v1
-    // launch-policy path switches to the separate public-only bundle; the
-    // Decision 18 set is never retained as a fallback for that release.
-    reviewSetBytes: usesPublicLaunchReviewSet
-      ? null
-      : readOptional(root, REVIEW_SET_V2_MANIFEST_PATH),
+    // Both candidates are fixed-path inputs. The gate consumes exactly one:
+    // the public bundle only after the policy resolves, otherwise legacy v2.
+    reviewSetBytes: reviewSetBindings.reviewSetBytes,
     medicalReviewDecisionBytes: readOptional(
       root,
       MEDICAL_REVIEW_DECISION_PATH,
@@ -161,10 +179,7 @@ export function buildGateInput(
     reviewArtifactManifestBytes: readOptional(root, PRIVATE_DIST_MANIFEST_PATH),
     servedReviewReceiptBytes: readOptional(root, SERVED_REVIEW_RECEIPT_PATH),
     launchPolicy: loadPublicLaunchPolicyBinding(root, launchPolicyPath),
-    publicLaunchReviewSet: loadPublicLaunchReviewSetBinding(
-      root,
-      launchPolicyPath,
-    ),
+    publicLaunchReviewSet: reviewSetBindings.publicLaunchReviewSet,
     publicLaunchReviewSetPhotoInputs: usesPublicLaunchReviewSet
       ? repositoryPublicLaunchReviewSetPhotoInputs(root)
       : null,
