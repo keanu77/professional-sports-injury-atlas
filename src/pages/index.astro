@@ -82,6 +82,16 @@ const courseBySlug = new Map(
   <header class="home-masthead">
     <h1>{title}</h1>
     <p class="home-intro">看比賽影片，讀傷後報導，了解傷勢。</p>
+    {
+      permitted.length > 0 && (
+        <p class="meta-row" data-launch-distribution>
+          {permitted.length} 個 NBA 案例 · 踝扭傷{" "}
+          {grouped.get("ankle-sprain")?.length ?? 0} · 前十字韌帶{" "}
+          {grouped.get("acl")?.length ?? 0} · 阿基里斯腱{" "}
+          {grouped.get("achilles-rupture")?.length ?? 0}
+        </p>
+      )
+    }
     <p class="meta-row">影片呈現可見過程；診斷依外部具名來源。</p>
   </header>
 

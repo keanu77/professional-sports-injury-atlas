@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   ALLOW_ALL_ROBOTS_TXT,
   BuildModeError,
+  canonicalUrlForMode,
   DISALLOW_ALL_ROBOTS_TXT,
   NOINDEX_ROBOTS_META,
   resolveBuildMode,
+  requirePublicSiteUrl,
   REVIEW_X_ROBOTS_TAG,
   robotsMetaContent,
   robotsTxtBody,
@@ -79,9 +81,31 @@ describe("robots.txt policy", () => {
       robotsTxtBody("public", {
         siteStatus: "public-approved",
         allowIndexing: true,
+        publicSiteUrl: "https://atlas.example.org/",
         indexingAuthorization: { status: "authorized" },
       }),
-    ).toBe(ALLOW_ALL_ROBOTS_TXT);
+    ).toBe(
+      `${ALLOW_ALL_ROBOTS_TXT}Sitemap: https://atlas.example.org/sitemap.xml\n`,
+    );
+  });
+
+  it("fails closed for every incomplete gate or invalid public origin", () => {
+    const authorized = {
+      siteStatus: "public-approved",
+      allowIndexing: true,
+      publicSiteUrl: "https://atlas.example.org/",
+      indexingAuthorization: { status: "authorized" },
+    };
+    for (const incomplete of [
+      { ...authorized, siteStatus: "private-approved" },
+      { ...authorized, allowIndexing: false },
+      { ...authorized, indexingAuthorization: { status: "revoked" } },
+      { ...authorized, publicSiteUrl: null },
+      { ...authorized, publicSiteUrl: "http://atlas.example.org/" },
+    ]) {
+      expect(robotsTxtBody("public", incomplete)).toBe(DISALLOW_ALL_ROBOTS_TXT);
+    }
+    expect(robotsTxtBody("review", authorized)).toBe(DISALLOW_ALL_ROBOTS_TXT);
   });
 
   it("the ops header policy declares the exact review X-Robots-Tag", () => {
@@ -115,6 +139,68 @@ describe("robots.txt policy", () => {
     });
     expect(policy.requiredHeaders["X-Robots-Tag"]).toBe(REVIEW_X_ROBOTS_TAG);
     expect(policy).not.toHaveProperty("verified");
+  });
+});
+
+describe("canonical public origin", () => {
+  it("keeps review local and without a canonical even with public governance", () => {
+    expect(canonicalUrlForMode("review", null, undefined, "/")).toBeNull();
+    expect(
+      canonicalUrlForMode(
+        "review",
+        "https://atlas.example.org/",
+        undefined,
+        "/",
+      ),
+    ).toBeNull();
+  });
+
+  it.each([
+    null,
+    undefined,
+    "",
+    "http://atlas.example.org/",
+    "https://atlas.example.org/path/",
+    "https://atlas.example.org/?x=1",
+    "https://atlas.example.org/#x",
+    "https://user:pass@atlas.example.org/",
+    "https://localhost/",
+    "https://127.0.0.1/",
+    " https://atlas.example.org/",
+    "https://ATLAS.example.org/",
+  ])("rejects a missing or inexact public origin: %s", (origin) => {
+    expect(() => requirePublicSiteUrl(origin)).toThrow(BuildModeError);
+  });
+
+  it("requires configured site to match and keeps canonical pagination and error paths", () => {
+    const origin = "https://atlas.example.org/";
+    expect(() => canonicalUrlForMode("public", origin, undefined, "/")).toThrow(
+      /does not match/,
+    );
+    expect(() =>
+      canonicalUrlForMode(
+        "public",
+        origin,
+        new URL("https://preview.example.org/"),
+        "/",
+      ),
+    ).toThrow(/does not match/);
+    for (const path of ["/", "/leagues/nba/page/2/", "/404.html"]) {
+      expect(canonicalUrlForMode("public", origin, new URL(origin), path)).toBe(
+        new URL(path, origin).href,
+      );
+    }
+    for (const path of [
+      "//elsewhere.example.org/",
+      "/\\elsewhere.example.org/",
+      "/?x=1",
+      "/#x",
+      "relative",
+    ]) {
+      expect(() =>
+        canonicalUrlForMode("public", origin, new URL(origin), path),
+      ).toThrow(BuildModeError);
+    }
   });
 });
 

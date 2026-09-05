@@ -197,6 +197,9 @@ function writeHtmlFixtureRoutes(
     ["about/index.html", "/about/"],
     ["credits-notices/index.html", "/credits-notices/"],
     ["source-policy/index.html", "/source-policy/"],
+    ["privacy/index.html", "/privacy/"],
+    ["rights/index.html", "/rights/"],
+    ["404.html", "/404.html"],
     ["review/component-lab/index.html", "/review/component-lab/"],
   ] as const) {
     writeRoute(path, identity(pageId, [], null));

@@ -1256,7 +1256,14 @@ function buildExpectedHtmlRoutes(
     recordIds: allCaseIds,
     digest: renderedSubsetDigest(allCaseIds, clinicalDigestById),
   });
-  for (const path of ["/about/", "/credits-notices/", "/source-policy/"]) {
+  for (const path of [
+    "/about/",
+    "/credits-notices/",
+    "/source-policy/",
+    "/privacy/",
+    "/rights/",
+    "/404.html",
+  ]) {
     add(path, { kind: "static", recordIds: [], digest: null });
   }
   for (const { lab } of componentLabStaticParams("review")) {
@@ -1716,10 +1723,14 @@ export function currentPrivateDistSourceState(
       `strict source bindings are invalid: ${sourceBindingIssues.join("; ")}`,
     );
   }
-  const followUpCorpus = loadDecision18TransitionalFollowUpCorpus(root, medicallyApprovedCases, {
-    expectedPolicyBinding: FOLLOW_UP_SOURCE_POLICY_V10_BINDING,
-    expectedCaseCount: 26,
-  });
+  const followUpCorpus = loadDecision18TransitionalFollowUpCorpus(
+    root,
+    medicallyApprovedCases,
+    {
+      expectedPolicyBinding: FOLLOW_UP_SOURCE_POLICY_V10_BINDING,
+      expectedCaseCount: 26,
+    },
+  );
   if (
     followUpCorpus.issues.length > 0 ||
     followUpCorpus.entries.length !== medicallyApprovedCases.length

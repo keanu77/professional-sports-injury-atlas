@@ -17,6 +17,29 @@ const REVIEW_COUNTS: Record<string, number> = {
 };
 
 test.describe("atlas navigation", () => {
+  test("policy pages are reachable and unknown URLs offer a useful 404", async ({
+    page,
+  }) => {
+    for (const [path, heading] of [
+      ["/privacy/", "隱私說明"],
+      ["/rights/", "內容與素材使用說明"],
+    ]) {
+      await page.goto("/");
+      await page.locator(`footer a[href="${path}"]`).click();
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading }),
+      ).toBeVisible();
+      await expectNoAxeViolations(page);
+    }
+    const response = await page.goto("/this-case-does-not-exist/");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: "這個頁面不在場上" }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "回首頁看影片" }).click();
+    await expect(page).toHaveURL("/");
+  });
+
   test("home shows the exact authorized case distribution", async ({
     page,
   }) => {

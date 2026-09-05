@@ -9,6 +9,12 @@ import FontScaleControl from "./FontScaleControl.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const currentPath = Astro.url.pathname;
+const navigation = [
+  { href: "/", label: "首頁" },
+  { href: "/injuries/ankle-sprain/", label: "踝扭傷" },
+  { href: "/injuries/acl/", label: "前十字韌帶" },
+  { href: "/injuries/achilles-rupture/", label: "阿基里斯腱" },
+];
 ---
 
 <header class="site-header">
@@ -33,15 +39,19 @@ const currentPath = Astro.url.pathname;
       aria-label="主導覽"
     >
       <ul class="site-nav-list">
-        <li>
-          <a
-            class="site-nav-link"
-            href="/"
-            aria-current={currentPath === "/" ? "page" : undefined}
-          >
-            首頁
-          </a>
-        </li>
+        {
+          navigation.map(({ href, label }) => (
+            <li>
+              <a
+                class="site-nav-link"
+                href={href}
+                aria-current={currentPath === href ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
     <div class="site-controls">

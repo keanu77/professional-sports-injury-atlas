@@ -24,6 +24,7 @@ import SiteFooter from "../components/layout/SiteFooter.astro";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import governance from "../data/site-governance.v1.json";
 import {
+  canonicalUrlForMode,
   resolveBuildMode,
   robotsMetaContent,
 } from "../lib/governance/build-mode";
@@ -78,12 +79,12 @@ const artifactIdentity =
       })
     : null;
 
-const publicSiteUrl: string | null = governance.publicSiteUrl;
-const canonicalUrl =
-  publicSiteUrl !== null &&
-  governance.indexingAuthorization.status === "authorized"
-    ? new URL(Astro.url.pathname, publicSiteUrl).href
-    : null;
+const canonicalUrl = canonicalUrlForMode(
+  buildMode,
+  governance.publicSiteUrl,
+  Astro.site,
+  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname,
+);
 
 const bandPreloadWidths = [480, 720, 768, 840, 960, 1280, 1600, 2400];
 const casePreloadWidths =

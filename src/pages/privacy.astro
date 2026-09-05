@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="隱私說明｜職業運動傷害影片圖鑑"
+  description="瀏覽偏好、影片載入與第三方連線的說明。"
+>
+  <h1>隱私說明</h1>
+  <p>
+    本站是靜態教學網站，不提供帳號、投稿表單或應用程式資料庫，也沒有加入本站自有的流量分析或廣告追蹤程式。
+  </p>
+
+  <section aria-labelledby="preferences-heading">
+    <h2 id="preferences-heading">瀏覽偏好留在您的裝置</h2>
+    <p>
+      深色模式與字級設定儲存在瀏覽器的
+      localStorage，讓下次開啟時沿用。您可以在瀏覽器設定中清除這些資料；停用儲存功能仍可閱讀本站。
+    </p>
+  </section>
+
+  <section aria-labelledby="youtube-heading">
+    <h2 id="youtube-heading">點擊後才載入 YouTube</h2>
+    <p>
+      案例頁初次開啟時使用本機圖片。點擊「載入 YouTube
+      播放器」後，瀏覽器才會連線至 YouTube
+      的播放器及官方播放器程式；這些連線會向第三方傳送連線所需的資訊，例如 IP
+      位址。
+    </p>
+    <p>
+      嵌入播放器使用
+      youtube-nocookie.com。這不代表完全沒有第三方資料處理；您也可以不載入播放器，直接閱讀本站文字。
+    </p>
+    <p>
+      <a
+        href="https://support.google.com/youtube/answer/171780"
+        rel="noopener noreferrer">YouTube 官方嵌入與隱私強化模式說明</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="hosting-heading">
+    <h2 id="hosting-heading">網站連線與外部來源</h2>
+    <p>
+      網站主機與網路服務仍可能為提供服務、安全防護或故障排除處理連線紀錄。離開本站開啟外部影片或文獻時，該網站的隱私規則適用。
+    </p>
+  </section>
+</BaseLayout>

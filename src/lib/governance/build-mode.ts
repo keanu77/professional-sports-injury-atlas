@@ -39,7 +39,62 @@ export function robotsMetaContent(mode: BuildMode): string | null {
 interface IndexingGovernanceView {
   siteStatus: string;
   allowIndexing: boolean;
+  publicSiteUrl?: string | null;
   indexingAuthorization: { status: string };
+}
+
+/** Public builds require an explicit, canonical HTTPS origin, never a preview host. */
+export function requirePublicSiteUrl(value: string | null | undefined): URL {
+  let url: URL;
+  try {
+    if (typeof value !== "string") throw new Error("missing URL");
+    url = new URL(value);
+  } catch {
+    throw new BuildModeError(
+      "public mode requires a valid HTTPS publicSiteUrl",
+    );
+  }
+  if (
+    url.protocol !== "https:" ||
+    url.username !== "" ||
+    url.password !== "" ||
+    url.pathname !== "/" ||
+    url.search !== "" ||
+    url.hash !== "" ||
+    (value !== url.origin && value !== `${url.origin}/`) ||
+    url.hostname === "localhost" ||
+    url.hostname.endsWith(".localhost") ||
+    url.hostname.endsWith(".local") ||
+    url.hostname === "127.0.0.1" ||
+    url.hostname === "[::1]"
+  ) {
+    throw new BuildModeError(
+      "publicSiteUrl must be an exact HTTPS public origin",
+    );
+  }
+  return url;
+}
+
+/** Review has no canonical; public output must match its configured site exactly. */
+export function canonicalUrlForMode(
+  mode: BuildMode,
+  publicSiteUrl: string | null | undefined,
+  configuredSite: URL | undefined,
+  pathname: string,
+): string | null {
+  if (mode === "review") return null;
+  const site = requirePublicSiteUrl(publicSiteUrl);
+  if (configuredSite?.href !== site.href) {
+    throw new BuildModeError("configured site does not match publicSiteUrl");
+  }
+  if (!pathname.startsWith("/") || pathname.startsWith("//")) {
+    throw new BuildModeError("canonical route must be an absolute site path");
+  }
+  const canonical = new URL(pathname, site);
+  if (canonical.origin !== site.origin || canonical.search || canonical.hash) {
+    throw new BuildModeError("canonical route must stay on publicSiteUrl");
+  }
+  return canonical.href;
 }
 
 /**
@@ -59,7 +114,12 @@ export function robotsTxtBody(
     governance.allowIndexing === true &&
     governance.indexingAuthorization.status === "authorized"
   ) {
-    return ALLOW_ALL_ROBOTS_TXT;
+    try {
+      const site = requirePublicSiteUrl(governance.publicSiteUrl);
+      return `${ALLOW_ALL_ROBOTS_TXT}Sitemap: ${new URL("/sitemap.xml", site).href}\n`;
+    } catch {
+      return DISALLOW_ALL_ROBOTS_TXT;
+    }
   }
   return DISALLOW_ALL_ROBOTS_TXT;
 }

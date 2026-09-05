@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="找不到這個頁面｜職業運動傷害影片圖鑑"
+  description="回到影片圖鑑，或依傷害部位尋找案例。"
+>
+  <div class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>這個頁面不在場上</h1>
+    <p>連結可能已變更。回到影片圖鑑，繼續找您想看的案例。</p>
+    <a class="home-link" href="/">回首頁看影片 →</a>
+    <nav aria-label="依傷害尋找案例">
+      <a href="/injuries/ankle-sprain/">踝關節扭傷</a>
+      <a href="/injuries/acl/">前十字韌帶損傷</a>
+      <a href="/injuries/achilles-rupture/">阿基里斯腱斷裂</a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 40rem;
+    margin: 3rem auto;
+  }
+  .home-link {
+    display: inline-block;
+    margin-block: 1rem 2rem;
+    font-weight: 600;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>
