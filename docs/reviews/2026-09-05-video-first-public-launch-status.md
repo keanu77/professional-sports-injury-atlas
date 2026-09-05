@@ -4,6 +4,26 @@ User objective: a launchable, video-first website with concise injury explanatio
 
 ## Current implementation
 
+Latest continuation: 2026-09-06, source through `22ffbff`. No public deployment.
+
+- Task 7 is implemented: concise About/privacy/rights pages, useful 404, navigation, public-only canonical/sitemap/route inventory, and complete indexing-evidence requirements. Public builds reject a missing real HTTPS origin.
+- Task 9 is implemented: exact Pages `_headers`, strict CSP/header parser and optional explicit live-URL verifier, external preference initializer, and disabled automatic Astro script inlining. Browser enforcement was exercised with the exact headers injected into local preview responses; actual CDN delivery and real YouTube playback remain unverified.
+- `7ad1833` contains security work and the 404 artifact identity fix. `22ffbff` repairs a URL-encoded workspace-path test bug, aligns the About/current-authority tests with the approved launch changes, and recognizes the pure public review-set photo metadata binder while retaining image-composition rejection.
+
+### Latest verification and remaining failures
+
+- 38 desktop/mobile Chromium tests passed: navigation, policy pages, 404 identity, accessibility/layout, video-first content, click-to-load under CSP, unexpected script/frame rejection, and persisted preferences. Provider responses were deterministic local stubs.
+- 110 focused routes/indexing/header/private-manifest tests passed; 57 post-fix brand/notice/review-set tests passed.
+- Full unit suite with local-socket permission: **1410 passed, 6 failed, 1416 total**. This is not a passing public preflight.
+- Four failures require the missing historical `embed-hunt-round2.json`, formerly at `/Users/ethanai/co-work/online_sportsinjury/.claude/external-leads/embed-hunt-round2.json`. Expected SHA-256: `9f743a5eeb7e669a3038287ee55608136f11fb2d3d44b608daf53442a2db8dd5`. No authoritative local copy was found; no replacement evidence or frozen-record edit was made.
+- Two failures correctly detect that the public launch review-set snapshot predates the final renderer changes. Both pending medical/video review packages below remain byte-identical. Preserve them as the submitted snapshot; bind the final candidate and its review decision deliberately, not by silently rewriting pending material.
+- Astro: 0 errors, 0 warnings, 16 existing hints. Content: 26 cases, 3 overviews, 1 update. All 39 plan bindings and the explicit launch-plan authorization verified.
+- Built `dist/_headers` passes its contract; no live URL was supplied. The successful browser build is **review output**, never upload it as public output.
+
+### Remaining launch work
+
+Restore the exact historical evidence; resolve the pending medical/video owner decisions; finish Task 8 public-mode exact-count E2E and Task 10 artifact/live receipt verification; then execute Tasks 11–15 using a real assigned origin, candidate-bound publication/indexing authorization, clean public release gate, exact artifact upload, and real Taiwan playback checks. The 148 follow-up research items remain outside this launch's public content.
+
 - Working branch: `feat/atlas-26-case-public-launch` in the isolated launch worktree.
 - Task 4 fixes are complete through `fb8f904`; prior important reviewer findings are resolved.
 - `ed50a70` introduces a video-first homepage/case view, expandable complete clinical notes, and the existing medically reviewed `general.confirmedUpdate` with its supporting reports.

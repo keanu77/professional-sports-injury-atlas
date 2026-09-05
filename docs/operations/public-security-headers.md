@@ -7,6 +7,11 @@ IFrame API from `https://www.youtube.com` and its player implementation from
 Scripts have no inline or eval allowance. The synchronous preference initializer
 must be an external same-origin script.
 
+Astro also inlines small processed module scripts by default. The launch config
+sets `vite.build.assetsInlineLimit: 0`, keeping video and navigation modules in
+local external files while `build.inlineStylesheets: "always"` remains explicit.
+The browser regression test requires zero inline scripts on the case page.
+
 The `style-src 'self' 'unsafe-inline'` allowance supports Astro's inlined
 stylesheets and existing display-preference style updates. It does not grant
 permission to execute inline scripts. Fonts and images remain local.
