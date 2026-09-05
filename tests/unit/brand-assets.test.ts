@@ -321,6 +321,19 @@ describe("ShareAlike composite guard", () => {
     ).toContain("brand-sharealike-composite-code");
   });
 
+  it("accepts launch review metadata binding but still rejects image composition in it", () => {
+    const root = makeRoot();
+    const path = "src/lib/governance/public-launch-review-set.ts";
+    const metadata =
+      'export const registryPath = "src/assets/players/player-photo-registry.v8.json";\n';
+    writeInto(root, path, metadata);
+    expect(scanShareAlikeCompositeRisks(root)).toEqual([]);
+    writeInto(root, path, metadata + "canvas.drawImage(registryPath);\n");
+    expect(
+      scanShareAlikeCompositeRisks(root).map((entry) => entry.code),
+    ).toContain("brand-sharealike-composite-code");
+  });
+
   it("rejects player-photo composition code and social metadata wiring", () => {
     const root = makeRoot();
     writeInto(

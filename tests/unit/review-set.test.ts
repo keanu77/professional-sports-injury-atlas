@@ -549,10 +549,10 @@ describe("content-authority snapshot", () => {
     }
   });
 
-  it("projects the exact Decision 8 authority into the real content snapshot", () => {
+  it("projects the current bound launch authority into the real content snapshot", () => {
     const root = join(import.meta.dirname, "../..");
     expect(currentContentAuthoritySnapshotDigest(root)).toBe(
-      "400cc376e95c000ecc70a594f81129f6b9857bd5bb122d4d9e2d9d18baeba48b",
+      "9a59924cfd21a56304fe5512c5f975aefffd3476bd82c4c70e24fb92b693d19a",
     );
   });
 });

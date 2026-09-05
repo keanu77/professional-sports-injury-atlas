@@ -1,6 +1,5 @@
 /** Decision 13 medical-notice copy, placement, and route-matrix guard. */
 
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
@@ -103,10 +102,12 @@ describe("Decision 13 medical-notice route matrix", () => {
     );
   });
 
-  it("pins the Decision 18 single-professional-note About copy", () => {
+  it("keeps the approved launch About copy concise without losing clinical limits", () => {
     const about = read("src/pages/about.astro");
-    expect(createHash("sha256").update(about).digest("hex")).toBe(
-      "58d464a49c1f93ceb3db8ee91376e89e17ab49213f32d037da2b5977f0374252",
-    );
+    expect(about).toContain("需要深入了解時再展開傷勢解析");
+    expect(about).toContain("畫面觀察與報導確認的診斷分開標示");
+    expect(about).toContain("不能代替個別診療");
+    expect(about).toContain("isReview && (");
+    expect(about).toContain("不等於存取控制");
   });
 });

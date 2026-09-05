@@ -113,6 +113,9 @@ const APPROVED_PLAYER_PHOTO_PRODUCTION_CONSUMERS = new Set([
   "src/lib/contracts/player-photo-registry-v8.ts",
   "src/lib/contracts/player-photo.ts",
   "src/lib/governance/site-digest.ts",
+  // Launch Task 3: pure metadata/digest binding of the existing v8 selections,
+  // not a new image surface. Pixel composition remains forbidden below.
+  "src/lib/governance/public-launch-review-set.ts",
   "src/lib/rights/photo-credits.ts",
   "src/lib/ui/editorial-images.ts",
   "src/pages/cases/[slug].astro",
