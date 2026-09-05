@@ -4,7 +4,11 @@ User objective: a launchable, video-first website with concise injury explanatio
 
 ## Current implementation
 
-Latest continuation: 2026-09-06, source through `22ffbff`. No public deployment.
+Latest continuation: 2026-09-06, source through `6e1c777`. No public deployment.
+
+- Task 10 implementation is complete in `8c0ad93`: strict public artifact manifest, bounded static audit, exclusive evidence writes, read-only manifest recheck, and HTTPS served-release receipt verification. Filesystem and real localhost HTTP fixtures cover unsafe files, decoded gzip, custom 404 versus SPA fallback, redirect rejection, and oversized-header rejection. Independent specification and quality reviews completed; no actual release manifest, live receipt, or authorization was generated. See `docs/operations/public-release-verification.md`.
+- Task 8 public-only E2E preparation is in `6e1c777`: 5 data-driven tests cover exact 26 identities and 5/3/18 presentation modes, initial provider silence, all five stubbed activations, external fallbacks, and NBA citations. Typecheck and desktop/mobile test collection passed (10 collected). Actual public-mode execution is still pending approval gates; these tests are not counted as passed public browser verification.
+- Anthony Edwards' region-blocked video now has its governed local photo cover and external link, without enabling a player. `991d8d0` aligns the older review E2E with the intended single-cover video-first layout. The gate mutation test now reads one repository snapshot and isolates three mutations, removing redundant expensive reads without relaxing assertions.
 
 - Task 7 is implemented: concise About/privacy/rights pages, useful 404, navigation, public-only canonical/sitemap/route inventory, and complete indexing-evidence requirements. Public builds reject a missing real HTTPS origin.
 - Task 9 is implemented: exact Pages `_headers`, strict CSP/header parser and optional explicit live-URL verifier, external preference initializer, and disabled automatic Astro script inlining. Browser enforcement was exercised with the exact headers injected into local preview responses; actual CDN delivery and real YouTube playback remain unverified.
@@ -12,9 +16,9 @@ Latest continuation: 2026-09-06, source through `22ffbff`. No public deployment.
 
 ### Latest verification and remaining failures
 
-- 38 desktop/mobile Chromium tests passed: navigation, policy pages, 404 identity, accessibility/layout, video-first content, click-to-load under CSP, unexpected script/frame rejection, and persisted preferences. Provider responses were deterministic local stubs.
-- 110 focused routes/indexing/header/private-manifest tests passed; 57 post-fix brand/notice/review-set tests passed.
-- Full unit suite with local-socket permission: **1410 passed, 6 failed, 1416 total**. This is not a passing public preflight.
+- Latest browser verification: **32 desktop/mobile Chromium tests passed** across `e2e/video-player.spec.ts`, `e2e/public-security.spec.ts`, and `e2e/video-first.spec.ts`, with four workers. This includes the region-blocked local cover, all seven review-mode embeds, initial provider silence, player recovery, video-first content, and strict CSP. Provider responses were deterministic local stubs; review's seven embeds do not establish public's five approved presentations.
+- **88 focused artifact/manifest/receipt/video-facade tests passed**. The previous 38 navigation/policy/accessibility/preferences browser checks and 110 + 57 focused unit checks remain prior-run evidence, not this continuation's rerun.
+- Full unit suite from clean `6e1c777`, with local-socket permission and four workers: **1489 passed, 6 failed, 1495 total**. This is not a passing public preflight. An earlier concurrent run hit a 5-second gate-test timeout; reading its fixture once resolved it, and the final full run retains only the six failures below.
 - Four failures require the missing historical `embed-hunt-round2.json`, formerly at `/Users/ethanai/co-work/online_sportsinjury/.claude/external-leads/embed-hunt-round2.json`. Expected SHA-256: `9f743a5eeb7e669a3038287ee55608136f11fb2d3d44b608daf53442a2db8dd5`. No authoritative local copy was found; no replacement evidence or frozen-record edit was made.
 - Two failures correctly detect that the public launch review-set snapshot predates the final renderer changes. Both pending medical/video review packages below remain byte-identical. Preserve them as the submitted snapshot; bind the final candidate and its review decision deliberately, not by silently rewriting pending material.
 - Astro: 0 errors, 0 warnings, 16 existing hints. Content: 26 cases, 3 overviews, 1 update. All 39 plan bindings and the explicit launch-plan authorization verified.
@@ -22,7 +26,7 @@ Latest continuation: 2026-09-06, source through `22ffbff`. No public deployment.
 
 ### Remaining launch work
 
-Restore the exact historical evidence; resolve the pending medical/video owner decisions; finish Task 8 public-mode exact-count E2E and Task 10 artifact/live receipt verification; then execute Tasks 11–15 using a real assigned origin, candidate-bound publication/indexing authorization, clean public release gate, exact artifact upload, and real Taiwan playback checks. The 148 follow-up research items remain outside this launch's public content.
+Restore the exact historical evidence; resolve the pending medical/video owner decisions; execute the prepared Task 8 public-mode exact-count E2E; then execute Tasks 11–15 using a real assigned origin, candidate-bound publication/indexing authorization, clean public release gate, actual Task 10 artifact/receipt generation, exact artifact upload, and real Taiwan playback checks. The 148 follow-up research items remain outside this launch's public content.
 
 - Working branch: `feat/atlas-26-case-public-launch` in the isolated launch worktree.
 - Task 4 fixes are complete through `fb8f904`; prior important reviewer findings are resolved.
@@ -57,7 +61,7 @@ The already-approved implementation plan explicitly requires owner decisions on 
 ## Next work
 
 1. Record owner medical and video decisions only after an explicit response to these exact packages; apply only the authorized review/rights fields.
-2. Finish remaining public pages, navigation/metadata, CSP, public artifact verification and deployment work from the approved 15-task plan. The current public selector still has zero cases because rights decisions remain unrequested.
+2. Run the prepared public E2E and release tooling only after the remaining owner decisions and candidate bindings are valid. Public pages, navigation/metadata, CSP, and Task 10 tooling are implemented. The current public selector still has zero cases because rights decisions remain unrequested.
 3. Address the user's richer follow-up reporting requirement explicitly: the 148 researched items remain pending and excluded from public output. The current public-safe summary contains the already-reviewed diagnostic update only; do not claim that full postoperative/rehabilitation/return reporting is published.
 4. Rebuild/reverify public output with real decision records, then deploy and verify actual routes/player behavior. Do not count a review preview, an iframe unit test or HTTP 200 alone as a completed public launch.
 
@@ -68,3 +72,5 @@ Use Node 24.14.0 through `mise`. For TypeScript scripts use `mise exec node@24.1
 The Decision 18 review loader enforces a clean worktree. Commit scoped source changes before a review build, without modifying frozen D18 receipts or sidecars. Stage newly added renderer files before regenerating the public review set because renderer identity includes tracked paths. Regenerate medical material after any renderer/review-set change.
 
 Playwright builds the selected mode and refuses to reuse an existing server on 4321. Run browser suites serially and stop the known preview process before testing. The current public suite title is `public follow-up isolation and generic course gating`, not its previous name.
+
+Local review preview was restarted at `http://127.0.0.1:4321/` (session `76144`), and its homepage returned HTTP 200. It serves the reviewed `991d8d0` browser build; subsequent changes are tests only. This localhost preview is not a public hosting URL and its output must not be uploaded.
