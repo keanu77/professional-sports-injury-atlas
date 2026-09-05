@@ -103,7 +103,11 @@
     "private:service": "tsx scripts/private-hosting/manage-private-review-service.ts",
     "private:verify": "tsx scripts/private-hosting/verify-private-review.ts",
     "verify:review-artifact": "tsx scripts/verify-review-artifact.ts",
-    "release:public": "ATLAS_BUILD_MODE=public tsx scripts/release-check.ts && ATLAS_BUILD_MODE=public astro build && ATLAS_BUILD_MODE=public tsx scripts/verify-public-artifact.ts",
+    "verify:public-artifact": "ATLAS_BUILD_MODE=public node --import tsx scripts/verify-public-artifact.ts",
+    "public:manifest": "ATLAS_BUILD_MODE=public node --import tsx scripts/generate-public-artifact-manifest.ts",
+    "public:manifest:check": "ATLAS_BUILD_MODE=public node --import tsx scripts/generate-public-artifact-manifest.ts --check",
+    "verify:served-public-release": "node --import tsx scripts/verify-served-public-release.ts",
+    "release:public": "npm run public:manifest && npm run public:manifest:check",
     "verify": "npm run plan:verify && npm run format:check && npm run check && npm run content:check && npm run test:coverage && npm run build:review && npm run test:e2e && npm run test:lighthouse && npm run brand:verify && npm run verify:review-artifact"
   },
   "dependencies": {

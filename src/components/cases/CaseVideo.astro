@@ -242,14 +242,24 @@ const coverIdPrefix = `video-cover-${scopeId}`;
             <strong>台灣地區站內播放器已停用</strong>
             <span>原始平台仍可能顯示地區限制。</span>
           </p>
-          <a
-            class="case-video-source-link"
-            data-video-source-link
-            href={video.canonicalUrl}
-            rel="noopener noreferrer"
+          <CaseCover
+            athleteName={athleteName}
+            injuryCode={injuryCode}
+            injuryLabel={injuryLabel}
+            idPrefix={coverIdPrefix}
+            recordId={recordId}
+            presentation="facade"
           >
-            開啟 ESPN 原始頁（外部連結）
-          </a>
+            <a
+              slot="media-action"
+              class="video-external-facade"
+              data-video-source-link
+              href={video.canonicalUrl}
+              rel="noopener noreferrer"
+            >
+              開啟 ESPN 原始頁（外部連結）
+            </a>
+          </CaseCover>
         </div>
       )
   }

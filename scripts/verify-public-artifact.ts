@@ -6,38 +6,60 @@
  * a hosting plan sends a real request.
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { issue, type ValidationIssue } from "../src/lib/contracts/canonical";
 import { selectPublicCases } from "../src/lib/cases/selectors";
-import { resolveBuildMode } from "../src/lib/governance/build-mode";
+import {
+  buildCaseIndexManifest,
+  buildCaseIndexShards,
+} from "../src/lib/cases/pagination";
+import { INJURIES } from "../src/data/taxonomy/injuries";
+import {
+  resolveBuildMode,
+  robotsTxtBody,
+} from "../src/lib/governance/build-mode";
+import { siteGovernanceRecordSchema } from "../src/lib/governance/site-digest";
+import { auditPublicArtifact } from "../src/lib/governance/public-artifact-audit";
+import { publicLaunchPresentationMode } from "../src/lib/governance/public-launch-review-set";
+import { buildPublicRouteInventory } from "../src/lib/routes/public-routes";
+import { assertPublicHeadersFile } from "../src/lib/security/public-header-contract";
 import { validatePublicOutput } from "../src/lib/governance/release-gate";
 import { loadContentCollections, REPO_ROOT } from "./check-content";
 import {
   checkNbaDeepLinkRedirectArtifacts,
   checkNbaPlainTextCitations,
+  checkReviewArtifactScanStability,
   loadBuiltOutput,
   readBoundedArtifactText,
+  scanReviewArtifactFiles,
 } from "./verify-review-artifact";
 
-function main(): void {
+export function verifyPublicArtifact(
+  root: string = REPO_ROOT,
+): ValidationIssue[] {
   const mode = resolveBuildMode();
   if (mode !== "public") {
-    console.error(
-      `verify:public-artifact FAILED — ATLAS_BUILD_MODE must be public, got ${mode}`,
-    );
-    process.exit(1);
+    return [
+      issue(
+        "public-artifact-mode",
+        "ATLAS_BUILD_MODE",
+        `Expected public build mode, got ${mode}`,
+      ),
+    ];
   }
-  const root = REPO_ROOT;
   const distDir = join(root, "dist");
   if (!existsSync(distDir)) {
-    console.error(
-      "verify:public-artifact FAILED — dist/ is missing; run the public build first",
-    );
-    process.exit(1);
+    return [
+      issue(
+        "public-artifact-missing",
+        "dist",
+        "Build public output before verification",
+      ),
+    ];
   }
-  const { pages, files, artifactFileFacts, artifactFileIssues } =
+  const { pages, files, artifactFileFacts, artifactFileIssues, artifactScan } =
     loadBuiltOutput(distDir);
   const loaded = loadContentCollections(root);
   const issues: ValidationIssue[] = [...loaded.issues, ...artifactFileIssues];
@@ -50,33 +72,101 @@ function main(): void {
   const nbaCitations = checkNbaPlainTextCitations(root, pages, publicCases);
   issues.push(...nbaCitations.issues);
 
-  const robotsFile = artifactFileFacts.find(
-    (file) => file.path === "robots.txt",
-  );
-  if (robotsFile === undefined) {
-    issues.push(
-      issue("public-robots-missing", "robots.txt", "robots.txt is missing"),
-    );
-  } else {
-    const read = readBoundedArtifactText(distDir, robotsFile);
-    issues.push(...read.issues);
-    if (read.text !== null && !read.text.startsWith("User-agent: *")) {
+  const readText = (path: string): string => {
+    const fact = artifactFileFacts.find((file) => file.path === path);
+    if (!fact) {
       issues.push(
         issue(
-          "public-robots-body",
-          "robots.txt",
-          "public robots.txt must declare an explicit User-agent policy",
+          "public-artifact-required-file",
+          path,
+          "Required public artifact is missing",
         ),
       );
+      return "";
     }
+    const read = readBoundedArtifactText(distDir, fact);
+    issues.push(...read.issues);
+    return read.text ?? "";
+  };
+  const expectedIndexDocuments = new Map<string, string>([
+    [
+      "case-index/manifest.json",
+      JSON.stringify(
+        buildCaseIndexManifest(
+          "public",
+          publicCases,
+          INJURIES.map((injury) => injury.code),
+        ),
+      ),
+    ],
+  ]);
+  for (const [injury, shards] of buildCaseIndexShards("public", publicCases)) {
+    shards.forEach((shard, index) =>
+      expectedIndexDocuments.set(
+        `case-index/${injury}/${index + 1}.json`,
+        JSON.stringify(shard),
+      ),
+    );
   }
+  for (const [path, expected] of expectedIndexDocuments) {
+    if (readText(path) !== expected)
+      issues.push(
+        issue(
+          "public-artifact-case-index",
+          path,
+          "Built case index must exactly match the public-only projection",
+        ),
+      );
+  }
+  try {
+    assertPublicHeadersFile(readText("_headers"));
+  } catch (error) {
+    issues.push(issue("public-artifact-headers", "_headers", String(error)));
+  }
+  try {
+    const governance = siteGovernanceRecordSchema.parse(
+      JSON.parse(
+        readFileSync(join(root, "src/data/site-governance.v1.json"), "utf8"),
+      ),
+    );
+    const routes = buildPublicRouteInventory(
+      publicCases,
+      loaded.updates.map((entry) => entry.record),
+    );
+    issues.push(
+      ...auditPublicArtifact({
+        pages,
+        files,
+        routes,
+        siteUrl: governance.publicSiteUrl ?? "",
+        sitemap: readText("sitemap.xml"),
+        robots: readText("robots.txt"),
+        expectedRobots: robotsTxtBody("public", governance),
+        cases: publicCases.map((record) => ({
+          id: record.id,
+          slug: record.slug,
+          videoUrl: record.video.canonicalUrl,
+          videoMode: publicLaunchPresentationMode(record),
+        })),
+        textAssets: files
+          .filter((path) => /\.(?:js|css|svg)$/.test(path))
+          .map((path) => ({ path, text: readText(path) })),
+      }),
+    );
+  } catch (error) {
+    issues.push(issue("public-artifact-input", "governance", String(error)));
+  }
+  issues.push(
+    ...checkReviewArtifactScanStability(
+      artifactScan,
+      scanReviewArtifactFiles(distDir),
+    ),
+  );
+  return issues;
+}
 
-  console.log(
-    `verify:public-artifact pages=${pages.length} publicCases=${publicCases.length}`,
-  );
-  console.log(
-    `Decision 11 NBA citations: videoSources=${nbaCitations.videoSources} sourceRows=${nbaCitations.sourceRows}`,
-  );
+function main(): void {
+  const issues = verifyPublicArtifact();
   if (issues.length > 0) {
     for (const entry of issues) {
       console.error(`[${entry.code}] ${entry.path}: ${entry.message}`);
