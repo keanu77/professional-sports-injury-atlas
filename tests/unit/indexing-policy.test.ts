@@ -54,6 +54,14 @@ describe("build mode", () => {
 });
 
 describe("robots.txt policy", () => {
+  const completeAuthorization = {
+    status: "authorized",
+    authorizedBy: "Fictional Publication Owner",
+    authorizedAt: "2026-09-05T12:00:00Z",
+    authorizedSiteDigest: "a".repeat(64),
+    decisionPath: "src/data/governance/publication-decisions/fictional.v1.json",
+    decisionDigest: "b".repeat(64),
+  };
   it("review mode always disallows everything", () => {
     expect(robotsTxtBody("review", initialGovernance)).toBe(
       DISALLOW_ALL_ROBOTS_TXT,
@@ -82,7 +90,7 @@ describe("robots.txt policy", () => {
         siteStatus: "public-approved",
         allowIndexing: true,
         publicSiteUrl: "https://atlas.example.org/",
-        indexingAuthorization: { status: "authorized" },
+        indexingAuthorization: completeAuthorization,
       }),
     ).toBe(
       `${ALLOW_ALL_ROBOTS_TXT}Sitemap: https://atlas.example.org/sitemap.xml\n`,
@@ -94,7 +102,7 @@ describe("robots.txt policy", () => {
       siteStatus: "public-approved",
       allowIndexing: true,
       publicSiteUrl: "https://atlas.example.org/",
-      indexingAuthorization: { status: "authorized" },
+      indexingAuthorization: completeAuthorization,
     };
     for (const incomplete of [
       { ...authorized, siteStatus: "private-approved" },
@@ -106,6 +114,75 @@ describe("robots.txt policy", () => {
       expect(robotsTxtBody("public", incomplete)).toBe(DISALLOW_ALL_ROBOTS_TXT);
     }
     expect(robotsTxtBody("review", authorized)).toBe(DISALLOW_ALL_ROBOTS_TXT);
+  });
+
+  it.each([
+    [
+      "authorizedBy",
+      [undefined, null, "", " ", " Fictional Owner", "Fictional Owner "],
+    ],
+    [
+      "authorizedAt",
+      [
+        undefined,
+        null,
+        "",
+        "2026-02-30T12:00:00Z",
+        "2026-09-05T12:00:00+00:00",
+        "2026-09-05",
+      ],
+    ],
+    [
+      "authorizedSiteDigest",
+      [undefined, null, "", "a".repeat(63), "A".repeat(64), "g".repeat(64)],
+    ],
+    [
+      "decisionPath",
+      [
+        undefined,
+        null,
+        "",
+        "/tmp/decision.json",
+        "../decision.json",
+        "src/../decision.json",
+        "src/./decision.json",
+        "src//decision.json",
+        "src\\decision.json",
+        "src/%2e%2e/decision.json",
+        "src/decision.json?x=1",
+        "src/decision.txt",
+      ],
+    ],
+    [
+      "decisionDigest",
+      [undefined, null, "", "b".repeat(63), "B".repeat(64), "g".repeat(64)],
+    ],
+  ] as const)(
+    "disallows crawling when authorization evidence %s is missing or malformed",
+    (field, invalidValues) => {
+      for (const value of invalidValues) {
+        expect(
+          robotsTxtBody("public", {
+            siteStatus: "public-approved",
+            allowIndexing: true,
+            publicSiteUrl: "https://atlas.example.org/",
+            indexingAuthorization: { ...completeAuthorization, [field]: value },
+          }),
+          `${field}=${String(value)}`,
+        ).toBe(DISALLOW_ALL_ROBOTS_TXT);
+      }
+    },
+  );
+
+  it("does not accept an authorized status without evidence", () => {
+    expect(
+      robotsTxtBody("public", {
+        siteStatus: "public-approved",
+        allowIndexing: true,
+        publicSiteUrl: "https://atlas.example.org/",
+        indexingAuthorization: { status: "authorized" },
+      }),
+    ).toBe(DISALLOW_ALL_ROBOTS_TXT);
   });
 
   it("the ops header policy declares the exact review X-Robots-Tag", () => {

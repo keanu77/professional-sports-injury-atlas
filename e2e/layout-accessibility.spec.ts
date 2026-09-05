@@ -188,11 +188,11 @@ test.describe("layout accessibility", () => {
     page,
   }) => {
     const targets = [
-      { path: "/", hero: "band" },
+      { path: "/", hero: "video-list" },
       { path: "/injuries/ankle-sprain/", hero: "band" },
       {
-        path: "/cases/anthony-edwards-ankle-sprain-2023/",
-        hero: "case",
+        path: "/cases/kevin-durant-achilles-rupture-2019/",
+        hero: "player",
       },
     ] as const;
 
@@ -213,14 +213,10 @@ test.describe("layout accessibility", () => {
           geometry.documentOverflow,
           `${width}px ${target.path}`,
         ).toBeLessThanOrEqual(1);
-        // The home hero is intentionally full-bleed beyond the 72rem main
-        // column on wide screens; the document itself must still never scroll.
-        if (!(target.path === "/" && width > 1152)) {
-          expect(
-            geometry.mainOverflow,
-            `${width}px ${target.path}`,
-          ).toBeLessThanOrEqual(1);
-        }
+        expect(
+          geometry.mainOverflow,
+          `${width}px ${target.path}`,
+        ).toBeLessThanOrEqual(1);
 
         if (target.hero === "band") {
           const picture = page.locator(".editorial-band-picture");
@@ -250,15 +246,22 @@ test.describe("layout accessibility", () => {
               stageBox!.y + stageBox!.height + 1,
             );
           }
+        } else if (target.hero === "video-list") {
+          await expect(page.locator(".home-masthead")).toBeVisible();
+          await expect(
+            page.locator("[data-featured-videos] [data-case-card]"),
+          ).toHaveCount(5);
+          await expect(page.locator(".editorial-band-picture")).toHaveCount(0);
         } else {
           const titleBox = await page.locator("h1").boundingBox();
-          const figureBox = await page
-            .locator(".editorial-case-figure")
+          const playerBox = await page
+            .locator("[data-video-stage]")
             .boundingBox();
           expect(titleBox).not.toBeNull();
-          expect(figureBox).not.toBeNull();
-          expect(figureBox!.y).toBeGreaterThan(titleBox!.y + titleBox!.height);
-          expect(figureBox!.width).toBeLessThanOrEqual(768);
+          expect(playerBox).not.toBeNull();
+          expect(playerBox!.y).toBeGreaterThan(titleBox!.y + titleBox!.height);
+          expect(playerBox!.width).toBeLessThanOrEqual(width);
+          await expect(page.locator(".editorial-case-figure")).toHaveCount(0);
         }
       }
     }

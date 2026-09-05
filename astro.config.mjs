@@ -22,6 +22,9 @@ export default defineConfig({
   site,
   output: "static",
   trailingSlash: "always",
+  // Astro also uses this limit for processed module scripts. Keep them local
+  // external assets so the strict script-src needs neither inline nor eval.
+  vite: { build: { assetsInlineLimit: 0 } },
   build: {
     // The complete editorial stylesheet is small; inlining it removes the
     // render-blocking round trip while local fonts continue to use swap.

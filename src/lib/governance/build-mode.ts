@@ -5,6 +5,8 @@
  * verification exists.
  */
 
+import { isValidUtcTimestamp, SHA256_RE } from "../contracts/canonical";
+
 export type BuildMode = "review" | "public";
 
 export class BuildModeError extends Error {}
@@ -40,7 +42,44 @@ interface IndexingGovernanceView {
   siteStatus: string;
   allowIndexing: boolean;
   publicSiteUrl?: string | null;
-  indexingAuthorization: { status: string };
+  indexingAuthorization: {
+    status: string;
+    authorizedBy?: string | null;
+    authorizedAt?: string | null;
+    authorizedSiteDigest?: string | null;
+    decisionPath?: string | null;
+    decisionDigest?: string | null;
+  };
+}
+
+/** Completeness only; the release gate verifies durable bytes and current site binding. */
+function hasCompleteIndexingAuthorization(
+  authorization: IndexingGovernanceView["indexingAuthorization"],
+): boolean {
+  const {
+    authorizedBy,
+    authorizedAt,
+    authorizedSiteDigest,
+    decisionPath,
+    decisionDigest,
+  } = authorization;
+  return (
+    authorization.status === "authorized" &&
+    typeof authorizedBy === "string" &&
+    authorizedBy.length > 0 &&
+    authorizedBy === authorizedBy.trim() &&
+    typeof authorizedAt === "string" &&
+    isValidUtcTimestamp(authorizedAt) &&
+    typeof authorizedSiteDigest === "string" &&
+    SHA256_RE.test(authorizedSiteDigest) &&
+    typeof decisionDigest === "string" &&
+    SHA256_RE.test(decisionDigest) &&
+    typeof decisionPath === "string" &&
+    /^[A-Za-z0-9._/-]+\.json$/.test(decisionPath) &&
+    decisionPath
+      .split("/")
+      .every((segment) => segment !== "" && segment !== "." && segment !== "..")
+  );
 }
 
 /** Public builds require an explicit, canonical HTTPS origin, never a preview host. */
@@ -100,8 +139,9 @@ export function canonicalUrlForMode(
 /**
  * robots.txt body. Review mode always disallows everything. Public mode
  * allows crawling only when the governance record is explicitly
- * public-approved with allowIndexing and an authorized indexing
- * authorization; anything else fails closed to Disallow.
+ * public-approved with allowIndexing and complete indexing authorization
+ * evidence; anything else fails closed to Disallow. Durable decision bytes
+ * and the current site digest are verified by the public release gate.
  */
 export function robotsTxtBody(
   mode: BuildMode,
@@ -112,7 +152,7 @@ export function robotsTxtBody(
     governance !== null &&
     governance.siteStatus === "public-approved" &&
     governance.allowIndexing === true &&
-    governance.indexingAuthorization.status === "authorized"
+    hasCompleteIndexingAuthorization(governance.indexingAuthorization)
   ) {
     try {
       const site = requirePublicSiteUrl(governance.publicSiteUrl);

@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "check": "astro check --minimumFailingSeverity warning",
     "content:check": "tsx scripts/check-content.ts",
+    "headers:check": "tsx scripts/verify-public-headers.ts",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage",
     "build:review": "ATLAS_BUILD_MODE=review astro build",

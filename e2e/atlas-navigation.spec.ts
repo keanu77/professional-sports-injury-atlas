@@ -33,6 +33,12 @@ test.describe("atlas navigation", () => {
     }
     const response = await page.goto("/this-case-does-not-exist/");
     expect(response?.status()).toBe(404);
+    const identity = await page
+      .locator('meta[name="atlas-artifact-identity-v1"]')
+      .getAttribute("content");
+    expect(
+      JSON.parse(Buffer.from(identity!, "base64url").toString("utf8")).pageIds,
+    ).toEqual(["/404.html"]);
     await expect(
       page.getByRole("heading", { name: "這個頁面不在場上" }),
     ).toBeVisible();
