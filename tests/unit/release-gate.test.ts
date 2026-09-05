@@ -14,6 +14,7 @@ import { computeInjuryOverviewDigest } from "../../src/lib/cases/injury-overview
 import { computeQuarterlyUpdateDigest } from "../../src/lib/cases/update-digest";
 import { INJURY_CODES } from "../../src/lib/contracts/case";
 import {
+  ATLAS_PUBLIC_LAUNCH_CASE_TUPLES,
   ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
   parsePublicLaunchPolicyBytes,
 } from "../../src/lib/contracts/public-launch-policy";
@@ -832,15 +833,15 @@ const launchPolicyBytes = readFileSync(
 function buildExactLaunchFixture(): Fixture {
   const fx = buildAuthorizedFixture();
   const selected = fx.cases.slice(0, 26);
-  const injuryCodes = [
-    ...Array.from({ length: 7 }, () => "achilles-rupture"),
-    ...Array.from({ length: 7 }, () => "acl"),
-    ...Array.from({ length: 12 }, () => "ankle-sprain"),
-  ];
   for (const [index, record] of selected.entries()) {
-    const injuryCode = injuryCodes[index]!;
-    record.injury.code = injuryCode;
-    record.injury.confirmedDiagnosis = DIAGNOSES[injuryCode]!;
+    const policyTuple = ATLAS_PUBLIC_LAUNCH_CASE_TUPLES[index]!;
+    record.id = policyTuple.caseId;
+    record.injury.code = policyTuple.injuryCode;
+    record.injury.confirmedDiagnosis = DIAGNOSES[policyTuple.injuryCode]!;
+    record.video.sourceProvenanceVerification.reviewedVideoIdentityDigest =
+      computeVideoIdentityDigest(record);
+    record.video.publicRightsReview.reviewedVideoDigest =
+      computeVideoSourceDigest(record);
     record.review.reviewedContentDigest = computeCaseContentDigest(record);
   }
   for (const record of fx.cases.slice(26)) {
@@ -849,13 +850,7 @@ function buildExactLaunchFixture(): Fixture {
   const parsed = parsePublicLaunchPolicyBytes(launchPolicyBytes);
   if (parsed.policy === null)
     throw new Error("launch policy fixture is invalid");
-  const policy = structuredClone(parsed.policy) as any;
-  policy.cases = selected.map((record) => ({
-    caseId: record.id,
-    injuryCode: record.injury.code,
-    leagueCode: record.league.code,
-  }));
-  const bytes = canonicalJson(policy);
+  const bytes = launchPolicyBytes;
   fx.launchPolicy = { bytes, path: ATLAS_PUBLIC_LAUNCH_POLICY_PATH };
   fx.governance.publicLaunchPolicyPath = ATLAS_PUBLIC_LAUNCH_POLICY_PATH;
   fx.governance.publicLaunchPolicyDigest = sha256Hex(bytes);
@@ -993,6 +988,18 @@ describe("public release gate: exact atlas-public-launch-v1 corpus", () => {
     expect(codes(evaluatePublicReleaseGate(gateInput(fx)))).toContain(
       "gate-launch-policy-digest",
     );
+  });
+
+  it("rejects altered v1 membership even when governance is rebound to its digest", () => {
+    const fx = buildExactLaunchFixture();
+    const parsed = parsePublicLaunchPolicyBytes(fx.launchPolicy!.bytes);
+    const altered = structuredClone(parsed.policy) as any;
+    altered.cases[0].caseId = "CASE-NBAACHILLES-2018-001";
+    const bytes = canonicalJson(altered);
+    fx.launchPolicy!.bytes = bytes;
+    fx.governance.publicLaunchPolicyDigest = sha256Hex(bytes);
+    const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));
+    expect(observed).toContain("gate-launch-policy-invalid");
   });
 
   it("rejects policy bytes loaded from any path other than the v1 path", () => {

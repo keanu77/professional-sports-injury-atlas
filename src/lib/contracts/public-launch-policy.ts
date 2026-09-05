@@ -34,8 +34,146 @@ export const ATLAS_PUBLIC_LAUNCH_DISTRIBUTION = {
   "ankle-sprain": 12,
 } as const;
 
+/** Exact immutable case tuples authorized for atlas-public-launch-v1. */
+export const ATLAS_PUBLIC_LAUNCH_CASE_TUPLES = Object.freeze([
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2019-005",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2020-008",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2023-010",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2025-014",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2025-015",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2025-016",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACHILLES-2025-017",
+    injuryCode: "achilles-rupture",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2021-009",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2021-010",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2021-015",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2022-016",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2022-017",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2024-023",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAACL-2025-021",
+    injuryCode: "acl",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2020-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2020-002",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2021-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2021-002",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2021-003",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2022-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2023-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2023-004",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2023-008",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2024-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2025-001",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+  Object.freeze({
+    caseId: "CASE-NBAANKLE-2025-002",
+    injuryCode: "ankle-sprain",
+    leagueCode: "nba",
+  }),
+] as const);
+
+export const ATLAS_PUBLIC_LAUNCH_CASE_IDS = Object.freeze(
+  ATLAS_PUBLIC_LAUNCH_CASE_TUPLES.map((entry) => entry.caseId),
+);
+
 const policyCaseSchema = z.strictObject({
-  caseId: z.string().regex(/^CASE-[A-Z0-9]+-[0-9]{4}-[0-9]{3}$/),
+  caseId: z.string().regex(/^CASE-NBA[A-Z]+-[0-9]{4}-[0-9]{3}$/),
   injuryCode: z.enum(["achilles-rupture", "acl", "ankle-sprain"]),
   leagueCode: z.literal("nba"),
 });
@@ -127,6 +265,21 @@ export function parsePublicLaunchPolicyBytes(
   };
   for (const [index, entry] of policy.cases.entries()) {
     observedCounts[entry.injuryCode] += 1;
+    const expected = ATLAS_PUBLIC_LAUNCH_CASE_TUPLES[index];
+    if (
+      expected === undefined ||
+      entry.caseId !== expected.caseId ||
+      entry.injuryCode !== expected.injuryCode ||
+      entry.leagueCode !== expected.leagueCode
+    ) {
+      issues.push(
+        issue(
+          "public-launch-policy-case-identity",
+          `cases[${index}]`,
+          "case tuple must exactly match the immutable atlas-public-launch-v1 corpus",
+        ),
+      );
+    }
     if (
       index > 0 &&
       compareCodePoints(policy.cases[index - 1]!.caseId, entry.caseId) >= 0

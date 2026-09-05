@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ATLAS_PUBLIC_LAUNCH_BASELINE_COMMIT,
+  ATLAS_PUBLIC_LAUNCH_CASE_IDS,
+  ATLAS_PUBLIC_LAUNCH_CASE_TUPLES,
   ATLAS_PUBLIC_LAUNCH_POLICY_ID,
   ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
   parsePublicLaunchPolicyBytes,
@@ -49,6 +51,11 @@ describe("atlas-public-launch-v1 policy", () => {
     expect(new Set(caseIds).size).toBe(26);
     expect(caseIds).toEqual([...caseIds].sort());
     expect(caseIds).toEqual(reviewSet.cases.map((entry) => entry.caseId));
+    expect(policy.cases).toEqual(ATLAS_PUBLIC_LAUNCH_CASE_TUPLES);
+    expect(caseIds).toEqual(ATLAS_PUBLIC_LAUNCH_CASE_IDS);
+    expect(Object.isFrozen(ATLAS_PUBLIC_LAUNCH_CASE_TUPLES)).toBe(true);
+    expect(ATLAS_PUBLIC_LAUNCH_CASE_TUPLES.every(Object.isFrozen)).toBe(true);
+    expect(Object.isFrozen(ATLAS_PUBLIC_LAUNCH_CASE_IDS)).toBe(true);
   });
 
   it("binds NBA-only cases and the exact 12/7/7 injury distribution", () => {
@@ -132,6 +139,37 @@ describe("atlas-public-launch-v1 policy", () => {
     expect(result.policy).toBeNull();
     expect(result.issues.map((entry) => entry.code)).toContain(
       "public-launch-policy-not-canonical",
+    );
+  });
+
+  it("rejects replacing one exact v1 case ID even when bytes stay canonical and sorted", () => {
+    const altered = structuredClone(parsedPolicy()) as any;
+    altered.cases[0].caseId = "CASE-NBAACHILLES-2018-001";
+    const result = parsePublicLaunchPolicyBytes(canonicalJson(altered));
+    expect(result.policy).toBeNull();
+    expect(result.issues.map((entry) => entry.code)).toContain(
+      "public-launch-policy-case-identity",
+    );
+  });
+
+  it("rejects swapped injury buckets even when exact IDs and 12/7/7 counts remain", () => {
+    const altered = structuredClone(parsedPolicy()) as any;
+    altered.cases[0].injuryCode = "acl";
+    altered.cases[7].injuryCode = "achilles-rupture";
+    const result = parsePublicLaunchPolicyBytes(canonicalJson(altered));
+    expect(result.policy).toBeNull();
+    expect(result.issues.map((entry) => entry.code)).toContain(
+      "public-launch-policy-case-identity",
+    );
+  });
+
+  it("rejects any non-NBA league tuple", () => {
+    const altered = structuredClone(parsedPolicy()) as any;
+    altered.cases[0].leagueCode = "wnba";
+    const result = parsePublicLaunchPolicyBytes(canonicalJson(altered));
+    expect(result.policy).toBeNull();
+    expect(result.issues.map((entry) => entry.code)).toContain(
+      "public-launch-policy-schema",
     );
   });
 });
