@@ -85,6 +85,13 @@ import { parseArtifactManifestBytes } from "./artifact-manifest";
 import { parseServedArtifactReceiptBytes } from "./served-artifact-receipt";
 import { parseReviewSetManifestV2Bytes } from "./review-set";
 import {
+  buildPublicLaunchReviewSet,
+  canonicalPublicLaunchReviewSetBytes,
+  parsePublicLaunchReviewSetBytes,
+  PUBLIC_LAUNCH_REVIEW_SET_PATH,
+  type PublicLaunchReviewSetPhotoInputs,
+} from "./public-launch-review-set";
+import {
   computeSiteDigest,
   validateSiteGovernanceRecord,
   siteGovernanceRecordSchema,
@@ -684,6 +691,10 @@ export interface PublicReleaseGateInput {
   servedReviewReceiptBytes: Uint8Array | string | null;
   /** Optional exact versioned launch policy. Absence preserves generic 30/10. */
   launchPolicy?: LoadedDecisionBytes | null;
+  /** Exact public-only review bundle used whenever the v1 launch policy is bound. */
+  publicLaunchReviewSet?: LoadedDecisionBytes | null;
+  /** Current digest inputs for the bundle's governed local photo bindings. */
+  publicLaunchReviewSetPhotoInputs?: PublicLaunchReviewSetPhotoInputs | null;
   loadVideoRightsDecision: (caseId: string) => LoadedDecisionBytes | null;
   externalVerification: unknown | null;
   courseLinks: unknown;
@@ -707,11 +718,17 @@ function daysBetween(earlier: string, later: string): number {
 }
 
 interface ResolvedPublicContent {
+  launchPolicy: ResolvedPublicLaunchPolicy | null;
   publicCases: InjuryCase[];
   publicCaseTuples: SitePublicCaseTuple[];
   sourceBatchTuples: SiteSourceBatchTuple[];
   overviewTuples: { injuryCode: string; overviewDigest: string }[];
   currentUpdate: QuarterlyUpdate | null;
+}
+
+interface ResolvedPublicLaunchPolicy {
+  policy: PublicLaunchPolicy;
+  policyDigest: string;
 }
 
 function resolveApprovedOverviews(
@@ -860,7 +877,7 @@ function resolvePublicLaunchPolicy(
   input: PublicReleaseGateInput,
   governance: SiteGovernanceRecord,
   issues: ValidationIssue[],
-): PublicLaunchPolicy | null {
+): ResolvedPublicLaunchPolicy | null {
   const loaded = input.launchPolicy ?? null;
   if (loaded === null) {
     if (
@@ -930,7 +947,7 @@ function resolvePublicLaunchPolicy(
   }
 
   if (!bindingValid || parsed.policy === null) return null;
-  return parsed.policy;
+  return { policy: parsed.policy, policyDigest: parsed.policyDigest };
 }
 
 function checkExactPublicLaunchPolicy(
@@ -1309,6 +1326,7 @@ function resolvePublicContent(
   const overviewTuples = resolveApprovedOverviews(input.overviews, issues);
   const currentUpdate = resolveCurrentUpdate(governance, input.updates, issues);
   const resolved = {
+    launchPolicy,
     publicCases,
     publicCaseTuples,
     sourceBatchTuples: [...batchTupleByKey.values()],
@@ -1316,7 +1334,13 @@ function resolvePublicContent(
     currentUpdate,
   };
   if (launchPolicy === null) checkCounts(publicCases, issues);
-  else checkExactPublicLaunchPolicy(launchPolicy, governance, resolved, issues);
+  else
+    checkExactPublicLaunchPolicy(
+      launchPolicy.policy,
+      governance,
+      resolved,
+      issues,
+    );
   checkExternalVerification(input, publicCases, issues);
 
   return resolved;
@@ -1529,12 +1553,142 @@ function checkUpdateAgainstRelease(
   }
 }
 
+function checkPublicLaunchReviewSet(
+  input: PublicReleaseGateInput,
+  governance: SiteGovernanceRecord,
+  resolved: ResolvedPublicContent,
+  issues: ValidationIssue[],
+): void {
+  const loaded = input.publicLaunchReviewSet ?? null;
+  if (loaded === null) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-missing",
+        PUBLIC_LAUNCH_REVIEW_SET_PATH,
+        "the exact public-launch review bundle is missing",
+      ),
+    );
+    return;
+  }
+  if (loaded.path !== PUBLIC_LAUNCH_REVIEW_SET_PATH) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-path",
+        loaded.path,
+        `the public-launch review bundle must be loaded only from ${PUBLIC_LAUNCH_REVIEW_SET_PATH}`,
+      ),
+    );
+    return;
+  }
+
+  const parsed = parsePublicLaunchReviewSetBytes(loaded.bytes);
+  if (parsed.manifest === null) {
+    issues.push(
+      ...parsed.issues.map((entry) => ({
+        ...entry,
+        code: "gate-public-launch-review-set-invalid",
+        path:
+          entry.path === ""
+            ? PUBLIC_LAUNCH_REVIEW_SET_PATH
+            : `${PUBLIC_LAUNCH_REVIEW_SET_PATH}.${entry.path}`,
+      })),
+    );
+    return;
+  }
+  if (governance.currentReviewSetDigest !== parsed.reviewSetDigest) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-digest",
+        "currentReviewSetDigest",
+        "site governance must bind the exact canonical public-launch review-set digest",
+      ),
+    );
+  }
+
+  const photoInputs = input.publicLaunchReviewSetPhotoInputs ?? null;
+  const matchingUpdates =
+    resolved.launchPolicy === null
+      ? []
+      : input.updates.filter(
+          (entry) => entry.id === resolved.launchPolicy!.policy.currentUpdateId,
+        );
+  if (
+    resolved.launchPolicy === null ||
+    photoInputs === null ||
+    input.build.rendererTreeDigest === null ||
+    matchingUpdates.length !== 1
+  ) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-source",
+        PUBLIC_LAUNCH_REVIEW_SET_PATH,
+        "the current policy, renderer, update, and photo source inputs are required to reproduce the public-launch review set",
+      ),
+    );
+    return;
+  }
+
+  let expectedBytes: string;
+  try {
+    expectedBytes = canonicalPublicLaunchReviewSetBytes(
+      buildPublicLaunchReviewSet({
+        policy: resolved.launchPolicy.policy,
+        policyDigest: resolved.launchPolicy.policyDigest,
+        cases: input.cases,
+        overviews: input.overviews,
+        currentUpdate: matchingUpdates[0]!,
+        rendererTreeDigest: input.build.rendererTreeDigest,
+        registry: input.registry,
+        ...photoInputs,
+      }),
+    );
+  } catch (error) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-source",
+        PUBLIC_LAUNCH_REVIEW_SET_PATH,
+        `current source bytes cannot reproduce the public-launch review set: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      ),
+    );
+    return;
+  }
+  const loadedText =
+    typeof loaded.bytes === "string"
+      ? loaded.bytes
+      : Buffer.from(loaded.bytes).toString("utf8");
+  if (loadedText !== expectedBytes) {
+    issues.push(
+      issue(
+        "gate-public-launch-review-set-stale",
+        PUBLIC_LAUNCH_REVIEW_SET_PATH,
+        "the canonical public-launch review set does not byte-match every current source tuple",
+      ),
+    );
+  }
+}
+
 function checkReviewSetAndMedicalDecision(
   input: PublicReleaseGateInput,
   governance: SiteGovernanceRecord,
   resolved: ResolvedPublicContent,
   issues: ValidationIssue[],
 ): void {
+  if (governance.publicLaunchPolicyPath !== null) {
+    checkPublicLaunchReviewSet(input, governance, resolved, issues);
+    // Task 5 replaces this sentinel with the strict bundle-bound v2 parser.
+    // Until then, the launch-policy path cannot become releasable by falling
+    // back to the Decision 18 review set or its v1 site decision.
+    issues.push(
+      issue(
+        "gate-public-medical-decision-v2-required",
+        "medicalReviewDecisionDigest",
+        "the public launch requires a v2 medical decision bound to the public-only review bundle",
+      ),
+    );
+    return;
+  }
   if (input.reviewSetBytes === null) {
     issues.push(
       issue(

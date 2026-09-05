@@ -94,6 +94,8 @@
     "decision18:batch:receipt": "tsx scripts/generate-decision-18-follow-up-batch-receipt.ts",
     "brand:verify": "tsx scripts/verify-brand-assets.ts",
     "review-set:generate": "tsx scripts/generate-review-set.ts",
+    "public-launch-review-set:generate": "tsx scripts/generate-public-launch-review-set.ts",
+    "public-launch-review-set:check": "tsx scripts/generate-public-launch-review-set.ts --check",
     "private:credential": "tsx scripts/private-hosting/provision-review-credential.ts",
     "private:manifest": "ATLAS_BUILD_MODE=review tsx scripts/private-hosting/generate-private-dist-manifest.ts",
     "private:serve": "tsx scripts/private-hosting/serve-private-review.ts",

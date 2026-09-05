@@ -9,7 +9,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ATLAS_PUBLIC_LAUNCH_POLICY_PATH } from "../../src/lib/contracts/public-launch-policy";
-import { loadPublicLaunchPolicyBinding } from "../../scripts/release-check";
+import { PUBLIC_LAUNCH_REVIEW_SET_PATH } from "../../src/lib/governance/public-launch-review-set";
+import {
+  loadPublicLaunchPolicyBinding,
+  loadPublicLaunchReviewSetBinding,
+} from "../../scripts/release-check";
 
 const cleanupRoots: string[] = [];
 
@@ -61,4 +65,34 @@ describe("release-check public launch policy loader", () => {
 
     expect(loadPublicLaunchPolicyBinding(root, declaredPath)).toBeNull();
   });
+});
+
+describe("release-check public launch review-set loader", () => {
+  it("loads the sole public bundle only after the exact launch policy path is authorized", () => {
+    const { root } = fixtureRoot();
+    const fullPath = join(root, PUBLIC_LAUNCH_REVIEW_SET_PATH);
+    mkdirSync(dirname(fullPath), { recursive: true });
+    writeFileSync(fullPath, "authorized-public-review-set-bytes");
+
+    expect(
+      loadPublicLaunchReviewSetBinding(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH),
+    ).toEqual({
+      bytes: readFileSync(fullPath),
+      path: PUBLIC_LAUNCH_REVIEW_SET_PATH,
+    });
+  });
+
+  it.each([
+    "src/data/governance/copied-launch-policy.json",
+    "../../outside-launch-policy.json",
+  ])(
+    "does not read the public bundle for unauthorized policy path %s",
+    (path) => {
+      const { sandbox, root } = fixtureRoot();
+      const outside = join(sandbox, "outside-launch-policy.json");
+      writeFileSync(outside, "outside");
+
+      expect(loadPublicLaunchReviewSetBinding(root, path)).toBeNull();
+    },
+  );
 });

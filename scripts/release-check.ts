@@ -16,6 +16,7 @@ import { parseStrictJson } from "../src/lib/contracts/canonical";
 import { ATLAS_PUBLIC_LAUNCH_POLICY_PATH } from "../src/lib/contracts/public-launch-policy";
 import type { ReleaseArtifactLoader } from "../src/lib/contracts/release-history";
 import { resolveBuildMode } from "../src/lib/governance/build-mode";
+import { PUBLIC_LAUNCH_REVIEW_SET_PATH } from "../src/lib/governance/public-launch-review-set";
 import {
   evaluatePublicReleaseGate,
   type LoadedDecisionBytes,
@@ -39,6 +40,7 @@ import {
   currentBuildCommit,
   currentRendererTreeDigest,
 } from "./generate-review-set";
+import { repositoryPublicLaunchReviewSetPhotoInputs } from "./generate-public-launch-review-set";
 import {
   scanBrandAssets,
   validateBrandAssetPolicy,
@@ -78,6 +80,19 @@ export function loadPublicLaunchPolicyBinding(
   return loadDecision(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH);
 }
 
+/**
+ * The public bundle has one fixed repository identity. Governance can enable
+ * this loader only through the exact v1 policy path, which is checked before
+ * any path is joined or file bytes are read.
+ */
+export function loadPublicLaunchReviewSetBinding(
+  root: string,
+  declaredPolicyPath: string | null,
+): LoadedDecisionBytes | null {
+  if (declaredPolicyPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH) return null;
+  return loadDecision(root, PUBLIC_LAUNCH_REVIEW_SET_PATH);
+}
+
 /** Read-only immutable artifact loader from a finalized release commit. */
 function releaseCommitLoader(root: string): ReleaseArtifactLoader {
   return (buildCommit: string, path: string): Uint8Array =>
@@ -114,6 +129,8 @@ export function buildGateInput(
   const decisionPath =
     governanceRecord.indexingAuthorization?.decisionPath ?? null;
   const launchPolicyPath = governanceRecord.publicLaunchPolicyPath ?? null;
+  const usesPublicLaunchReviewSet =
+    launchPolicyPath === ATLAS_PUBLIC_LAUNCH_POLICY_PATH;
   const externalVerificationBytes = readOptional(
     root,
     EXTERNAL_VERIFICATION_PATH,
@@ -131,9 +148,12 @@ export function buildGateInput(
     loadRegistryArtifact: registryArtifactLoader(root),
     releaseHistoryBytes: readFileSync(join(root, RELEASE_HISTORY_PATH)),
     loadReleaseArtifact: releaseCommitLoader(root),
-    // The public gate consumes only the active strict v2 contract. Historical
-    // v1 bytes remain archived but are never used as an active fallback.
-    reviewSetBytes: readOptional(root, REVIEW_SET_V2_MANIFEST_PATH),
+    // Generic releases consume only active strict v2 bytes. The exact v1
+    // launch-policy path switches to the separate public-only bundle; the
+    // Decision 18 set is never retained as a fallback for that release.
+    reviewSetBytes: usesPublicLaunchReviewSet
+      ? null
+      : readOptional(root, REVIEW_SET_V2_MANIFEST_PATH),
     medicalReviewDecisionBytes: readOptional(
       root,
       MEDICAL_REVIEW_DECISION_PATH,
@@ -141,6 +161,13 @@ export function buildGateInput(
     reviewArtifactManifestBytes: readOptional(root, PRIVATE_DIST_MANIFEST_PATH),
     servedReviewReceiptBytes: readOptional(root, SERVED_REVIEW_RECEIPT_PATH),
     launchPolicy: loadPublicLaunchPolicyBinding(root, launchPolicyPath),
+    publicLaunchReviewSet: loadPublicLaunchReviewSetBinding(
+      root,
+      launchPolicyPath,
+    ),
+    publicLaunchReviewSetPhotoInputs: usesPublicLaunchReviewSet
+      ? repositoryPublicLaunchReviewSetPhotoInputs(root)
+      : null,
     loadVideoRightsDecision: (caseId: string) =>
       loadDecision(root, videoRightsDecisionPathFor(caseId)),
     externalVerification:
