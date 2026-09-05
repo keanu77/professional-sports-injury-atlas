@@ -14,6 +14,8 @@
   "rightsPolicyUrl": null,
   "publicRightsPolicyVersion": null,
   "courseLinkPolicyVersion": null,
+  "publicLaunchPolicyPath": null,
+  "publicLaunchPolicyDigest": null,
   "indexingAuthorization": {
     "status": "not-requested",
     "authorizedBy": null,

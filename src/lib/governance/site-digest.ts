@@ -67,6 +67,8 @@ export const siteGovernanceRecordSchema = z.strictObject({
   rightsPolicyUrl: httpsUrl.nullable(),
   publicRightsPolicyVersion: trimmedNonEmpty.nullable(),
   courseLinkPolicyVersion: trimmedNonEmpty.nullable(),
+  publicLaunchPolicyPath: trimmedNonEmpty.nullable(),
+  publicLaunchPolicyDigest: sha256Lower.nullable(),
   indexingAuthorization: indexingAuthorizationSchema,
 });
 export type SiteGovernanceRecord = z.infer<typeof siteGovernanceRecordSchema>;
@@ -93,6 +95,18 @@ export function validateSiteGovernanceRecord(
         "site-governance-indexing",
         "allowIndexing",
         "allowIndexing requires siteStatus public-approved",
+      ),
+    );
+  }
+  if (
+    (record.publicLaunchPolicyPath === null) !==
+    (record.publicLaunchPolicyDigest === null)
+  ) {
+    issues.push(
+      issue(
+        "site-governance-launch-policy",
+        "publicLaunchPolicyPath",
+        "public launch policy path and digest must either both be null or both be set",
       ),
     );
   }
@@ -158,6 +172,8 @@ export interface SiteDigestInput {
   sourcePolicyVersion: string;
   publicRightsPolicyVersion: string;
   courseLinkPolicyVersion: string;
+  publicLaunchPolicyPath: string | null;
+  publicLaunchPolicyDigest: string | null;
 }
 
 function sortedBy<T>(values: readonly T[], key: (value: T) => string): T[] {
@@ -201,6 +217,8 @@ export function computeSiteDigest(input: SiteDigestInput): string {
     sourcePolicyVersion: input.sourcePolicyVersion,
     publicRightsPolicyVersion: input.publicRightsPolicyVersion,
     courseLinkPolicyVersion: input.courseLinkPolicyVersion,
+    publicLaunchPolicyPath: input.publicLaunchPolicyPath,
+    publicLaunchPolicyDigest: input.publicLaunchPolicyDigest,
   };
   return sha256Hex(canonicalJson(payload));
 }

@@ -40,6 +40,11 @@ import {
 } from "../contracts/cross-validation";
 import type { InjuryOverview } from "../contracts/injury-overview";
 import {
+  ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
+  parsePublicLaunchPolicyBytes,
+  type PublicLaunchPolicy,
+} from "../contracts/public-launch-policy";
+import {
   publicReleaseHistorySchema,
   validateHistoricalReleaseSources,
   validateReleaseHistory,
@@ -677,6 +682,8 @@ export interface PublicReleaseGateInput {
   medicalReviewDecisionBytes: Uint8Array | string | null;
   reviewArtifactManifestBytes: Uint8Array | string | null;
   servedReviewReceiptBytes: Uint8Array | string | null;
+  /** Optional exact versioned launch policy. Absence preserves generic 30/10. */
+  launchPolicy?: LoadedDecisionBytes | null;
   loadVideoRightsDecision: (caseId: string) => LoadedDecisionBytes | null;
   externalVerification: unknown | null;
   courseLinks: unknown;
@@ -844,6 +851,165 @@ function checkCounts(
         "gate-count-total",
         "",
         `the site has ${publicCases.length} public cases; at least ${MIN_PUBLIC_CASES_TOTAL} are required`,
+      ),
+    );
+  }
+}
+
+function resolvePublicLaunchPolicy(
+  input: PublicReleaseGateInput,
+  governance: SiteGovernanceRecord,
+  issues: ValidationIssue[],
+): PublicLaunchPolicy | null {
+  const loaded = input.launchPolicy ?? null;
+  if (loaded === null) {
+    if (
+      governance.publicLaunchPolicyPath !== null ||
+      governance.publicLaunchPolicyDigest !== null
+    ) {
+      issues.push(
+        issue(
+          "gate-launch-policy-missing",
+          "publicLaunchPolicyPath",
+          "site governance binds a public launch policy but its bytes were not loaded",
+        ),
+      );
+    }
+    return null;
+  }
+
+  let bindingValid = true;
+  if (
+    loaded.path !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH ||
+    governance.publicLaunchPolicyPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH
+  ) {
+    bindingValid = false;
+    issues.push(
+      issue(
+        "gate-launch-policy-path",
+        "publicLaunchPolicyPath",
+        `atlas-public-launch-v1 must be loaded from ${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`,
+      ),
+    );
+  }
+
+  const parsed = parsePublicLaunchPolicyBytes(loaded.bytes);
+  if (parsed.issues.length > 0) {
+    bindingValid = false;
+    issues.push(
+      ...parsed.issues.map((entry) => ({
+        ...entry,
+        code: "gate-launch-policy-invalid",
+        path: entry.path === "" ? loaded.path : `${loaded.path}.${entry.path}`,
+      })),
+    );
+  }
+  if (
+    governance.publicLaunchPolicyDigest === null ||
+    governance.publicLaunchPolicyDigest !== parsed.policyDigest
+  ) {
+    bindingValid = false;
+    issues.push(
+      issue(
+        "gate-launch-policy-digest",
+        "publicLaunchPolicyDigest",
+        "the loaded canonical launch-policy digest must equal the digest recorded by site governance",
+      ),
+    );
+  }
+
+  if (!bindingValid || parsed.policy === null) return null;
+  return parsed.policy;
+}
+
+function checkExactPublicLaunchPolicy(
+  policy: PublicLaunchPolicy,
+  governance: SiteGovernanceRecord,
+  resolved: ResolvedPublicContent,
+  issues: ValidationIssue[],
+): void {
+  const expectedIds = policy.cases.map((entry) => entry.caseId);
+  const actualIds = resolved.publicCases
+    .map((record) => record.id)
+    .sort(compareCodePoints);
+  if (
+    expectedIds.length !== actualIds.length ||
+    expectedIds.some((caseId, index) => caseId !== actualIds[index])
+  ) {
+    issues.push(
+      issue(
+        "gate-launch-policy-case-set",
+        "cases",
+        "selected public cases must equal the exact atlas-public-launch-v1 case set with no missing or extra IDs",
+      ),
+    );
+  }
+
+  const policyByCaseId = new Map(
+    policy.cases.map((entry) => [entry.caseId, entry]),
+  );
+  const observedCounts: Record<keyof typeof policy.distribution, number> = {
+    "achilles-rupture": 0,
+    acl: 0,
+    "ankle-sprain": 0,
+  };
+  for (const record of resolved.publicCases) {
+    const expected = policyByCaseId.get(record.id);
+    if (
+      expected !== undefined &&
+      (record.injury.code !== expected.injuryCode ||
+        record.league.code !== expected.leagueCode)
+    ) {
+      issues.push(
+        issue(
+          "gate-launch-policy-case-binding",
+          record.id,
+          "public case injury and league must match its exact policy tuple",
+        ),
+      );
+    }
+    if (record.injury.code in observedCounts) {
+      observedCounts[record.injury.code as keyof typeof observedCounts] += 1;
+    }
+  }
+  for (const injuryCode of policy.overviewIds) {
+    if (observedCounts[injuryCode] !== policy.distribution[injuryCode]) {
+      issues.push(
+        issue(
+          "gate-launch-policy-distribution",
+          `distribution.${injuryCode}`,
+          `selected public cases contain ${observedCounts[injuryCode]} ${injuryCode} cases; policy requires exactly ${policy.distribution[injuryCode]}`,
+        ),
+      );
+    }
+  }
+
+  const actualOverviewIds = resolved.overviewTuples
+    .map((entry) => entry.injuryCode)
+    .sort(compareCodePoints);
+  if (
+    policy.overviewIds.length !== actualOverviewIds.length ||
+    policy.overviewIds.some(
+      (overviewId, index) => overviewId !== actualOverviewIds[index],
+    )
+  ) {
+    issues.push(
+      issue(
+        "gate-launch-policy-overviews",
+        "overviews",
+        "approved injury overviews must equal the exact policy overview IDs",
+      ),
+    );
+  }
+  if (
+    governance.currentUpdateId !== policy.currentUpdateId ||
+    resolved.currentUpdate?.id !== policy.currentUpdateId
+  ) {
+    issues.push(
+      issue(
+        "gate-launch-policy-update",
+        "currentUpdateId",
+        `the launch policy requires current update ${policy.currentUpdateId}`,
       ),
     );
   }
@@ -1059,6 +1225,7 @@ function resolvePublicContent(
   governance: SiteGovernanceRecord,
   issues: ValidationIssue[],
 ): ResolvedPublicContent {
+  const launchPolicy = resolvePublicLaunchPolicy(input, governance, issues);
   issues.push(...validateCaseCollection([...input.cases]));
 
   // Source registry and immutable decision validation is independent of
@@ -1128,18 +1295,20 @@ function resolvePublicContent(
     });
   }
 
-  checkCounts(publicCases, issues);
   const overviewTuples = resolveApprovedOverviews(input.overviews, issues);
   const currentUpdate = resolveCurrentUpdate(governance, input.updates, issues);
-  checkExternalVerification(input, publicCases, issues);
-
-  return {
+  const resolved = {
     publicCases,
     publicCaseTuples,
     sourceBatchTuples: [...batchTupleByKey.values()],
     overviewTuples,
     currentUpdate,
   };
+  if (launchPolicy === null) checkCounts(publicCases, issues);
+  else checkExactPublicLaunchPolicy(launchPolicy, governance, resolved, issues);
+  checkExternalVerification(input, publicCases, issues);
+
+  return resolved;
 }
 
 interface HistoryResolution {
@@ -1589,6 +1758,8 @@ function buildSiteDigestInput(
     sourcePolicyVersion: CURRENT_SOURCE_POLICY_VERSION,
     publicRightsPolicyVersion: governance.publicRightsPolicyVersion,
     courseLinkPolicyVersion: governance.courseLinkPolicyVersion,
+    publicLaunchPolicyPath: governance.publicLaunchPolicyPath,
+    publicLaunchPolicyDigest: governance.publicLaunchPolicyDigest,
   };
 }
 

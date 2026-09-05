@@ -64,6 +64,8 @@ function baseInput(): SiteDigestInput {
     sourcePolicyVersion: "source-policy-v1",
     publicRightsPolicyVersion: "public-rights-policy-v1",
     courseLinkPolicyVersion: "course-link-policy-v1",
+    publicLaunchPolicyPath: null,
+    publicLaunchPolicyDigest: null,
   };
 }
 
@@ -87,6 +89,14 @@ describe("site digest", () => {
             ...input.currentUpdate,
             updateDigest: hex("1"),
           };
+        },
+      ],
+      [
+        "the public launch policy digest",
+        (input) => {
+          input.publicLaunchPolicyPath =
+            "src/data/governance/atlas-public-launch-v1.json";
+          input.publicLaunchPolicyDigest = hex("1");
         },
       ],
       [

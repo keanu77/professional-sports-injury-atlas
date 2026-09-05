@@ -13,6 +13,10 @@ import {
 import { computeInjuryOverviewDigest } from "../../src/lib/cases/injury-overview-digest";
 import { computeQuarterlyUpdateDigest } from "../../src/lib/cases/update-digest";
 import { INJURY_CODES } from "../../src/lib/contracts/case";
+import {
+  ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
+  parsePublicLaunchPolicyBytes,
+} from "../../src/lib/contracts/public-launch-policy";
 import { EMPTY_PUBLIC_RELEASE_HISTORY_BYTES } from "../../src/lib/contracts/release-history";
 import {
   CURRENT_PUBLIC_RIGHTS_POLICY_VERSION,
@@ -353,6 +357,7 @@ export interface Fixture {
   medicalDecisionBytes: string | null;
   manifestBytes: string | null;
   receiptBytes: string | null;
+  launchPolicy: LoadedDecisionBytes | null;
   rightsDecisions: Map<string, LoadedDecisionBytes>;
   externalVerification: any;
   courseLinks: any;
@@ -386,6 +391,7 @@ function gateInput(fx: Fixture): PublicReleaseGateInput {
     medicalReviewDecisionBytes: fx.medicalDecisionBytes,
     reviewArtifactManifestBytes: fx.manifestBytes,
     servedReviewReceiptBytes: fx.receiptBytes,
+    launchPolicy: fx.launchPolicy,
     loadVideoRightsDecision: (caseId: string) =>
       fx.rightsDecisions.get(caseId) ?? null,
     externalVerification: fx.externalVerification,
@@ -742,6 +748,8 @@ export function buildAuthorizedFixture(): Fixture {
     rightsPolicyUrl: `${PUBLIC_URL}/rights/`,
     publicRightsPolicyVersion: CURRENT_PUBLIC_RIGHTS_POLICY_VERSION,
     courseLinkPolicyVersion: COURSE_POLICY,
+    publicLaunchPolicyPath: null,
+    publicLaunchPolicyDigest: null,
     indexingAuthorization: {
       status: "not-requested",
       authorizedBy: null,
@@ -768,6 +776,7 @@ export function buildAuthorizedFixture(): Fixture {
     medicalDecisionBytes,
     manifestBytes,
     receiptBytes,
+    launchPolicy: null,
     rightsDecisions,
     externalVerification,
     courseLinks,
@@ -812,6 +821,44 @@ export function buildAuthorizedFixture(): Fixture {
     decisionPath: DECISION_PATH,
     decisionDigest: sha256Hex(publicationDecisionBytes),
   };
+  return fx;
+}
+
+const launchPolicyBytes = readFileSync(
+  new URL(`../../${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`, import.meta.url),
+  "utf8",
+);
+
+function buildExactLaunchFixture(): Fixture {
+  const fx = buildAuthorizedFixture();
+  const selected = fx.cases.slice(0, 26);
+  const injuryCodes = [
+    ...Array.from({ length: 7 }, () => "achilles-rupture"),
+    ...Array.from({ length: 7 }, () => "acl"),
+    ...Array.from({ length: 12 }, () => "ankle-sprain"),
+  ];
+  for (const [index, record] of selected.entries()) {
+    const injuryCode = injuryCodes[index]!;
+    record.injury.code = injuryCode;
+    record.injury.confirmedDiagnosis = DIAGNOSES[injuryCode]!;
+    record.review.reviewedContentDigest = computeCaseContentDigest(record);
+  }
+  for (const record of fx.cases.slice(26)) {
+    record.video.publicRightsReview.status = "not-requested";
+  }
+  const parsed = parsePublicLaunchPolicyBytes(launchPolicyBytes);
+  if (parsed.policy === null)
+    throw new Error("launch policy fixture is invalid");
+  const policy = structuredClone(parsed.policy) as any;
+  policy.cases = selected.map((record) => ({
+    caseId: record.id,
+    injuryCode: record.injury.code,
+    leagueCode: record.league.code,
+  }));
+  const bytes = canonicalJson(policy);
+  fx.launchPolicy = { bytes, path: ATLAS_PUBLIC_LAUNCH_POLICY_PATH };
+  fx.governance.publicLaunchPolicyPath = ATLAS_PUBLIC_LAUNCH_POLICY_PATH;
+  fx.governance.publicLaunchPolicyDigest = sha256Hex(bytes);
   return fx;
 }
 
@@ -897,6 +944,76 @@ describe("public release gate: achievable authorization", () => {
     expect(observed).toContain("gate-indexing-authorization");
     expect(observed).toContain("gate-current-update-missing");
     expect(observed).toContain("gate-review-set-missing");
+  });
+});
+
+describe("public release gate: exact atlas-public-launch-v1 corpus", () => {
+  it("uses the exact policy instead of weakening the generic 30/10 defaults", () => {
+    const fx = buildExactLaunchFixture();
+    const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));
+    expect(observed).not.toContain("gate-count-total");
+    expect(observed).not.toContain("gate-count-per-injury");
+    expect(observed).not.toContain("site-governance-schema");
+    expect(
+      [...observed].filter((code) => code.startsWith("gate-launch-policy")),
+    ).toEqual([]);
+  });
+
+  it("keeps the generic 30-total gate when a 26-case corpus has no v1 policy", () => {
+    const fx = buildExactLaunchFixture();
+    fx.launchPolicy = null;
+    fx.governance.publicLaunchPolicyPath = null;
+    fx.governance.publicLaunchPolicyDigest = null;
+    expect(codes(evaluatePublicReleaseGate(gateInput(fx)))).toContain(
+      "gate-count-total",
+    );
+  });
+
+  it("rejects one missing or one silent extra public case", () => {
+    const missing = buildExactLaunchFixture();
+    missing.cases[0].video.publicRightsReview.status = "not-requested";
+    expect(codes(evaluatePublicReleaseGate(gateInput(missing)))).toContain(
+      "gate-launch-policy-case-set",
+    );
+
+    const extra = buildExactLaunchFixture();
+    const extraRecord = extra.cases[26];
+    extraRecord.video.publicRightsReview.status = "cleared";
+    expect(codes(evaluatePublicReleaseGate(gateInput(extra)))).toContain(
+      "gate-launch-policy-case-set",
+    );
+  });
+
+  it("rejects altered policy bytes even when they remain canonical", () => {
+    const fx = buildExactLaunchFixture();
+    const parsed = parsePublicLaunchPolicyBytes(fx.launchPolicy!.bytes);
+    const altered = structuredClone(parsed.policy) as any;
+    altered.cases[25].caseId = "CASE-ZZZ-2099-999";
+    fx.launchPolicy!.bytes = canonicalJson(altered);
+    expect(codes(evaluatePublicReleaseGate(gateInput(fx)))).toContain(
+      "gate-launch-policy-digest",
+    );
+  });
+
+  it("rejects policy bytes loaded from any path other than the v1 path", () => {
+    const fx = buildExactLaunchFixture();
+    fx.launchPolicy!.path = "src/data/governance/copied-launch-policy.json";
+    expect(codes(evaluatePublicReleaseGate(gateInput(fx)))).toContain(
+      "gate-launch-policy-path",
+    );
+  });
+
+  it("rejects overview and update bindings that differ from the policy", () => {
+    const fx = buildExactLaunchFixture();
+    fx.governance.currentUpdateId = "other-update";
+    const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));
+    expect(observed).toContain("gate-launch-policy-update");
+
+    const fx2 = buildExactLaunchFixture();
+    fx2.overviews.pop();
+    expect(codes(evaluatePublicReleaseGate(gateInput(fx2)))).toContain(
+      "gate-launch-policy-overviews",
+    );
   });
 });
 

@@ -95,9 +95,11 @@ export function buildGateInput(
   );
   const governanceRecord = governance as {
     indexingAuthorization?: { decisionPath?: string | null };
+    publicLaunchPolicyPath?: string | null;
   };
   const decisionPath =
     governanceRecord.indexingAuthorization?.decisionPath ?? null;
+  const launchPolicyPath = governanceRecord.publicLaunchPolicyPath ?? null;
   const externalVerificationBytes = readOptional(
     root,
     EXTERNAL_VERIFICATION_PATH,
@@ -124,6 +126,8 @@ export function buildGateInput(
     ),
     reviewArtifactManifestBytes: readOptional(root, PRIVATE_DIST_MANIFEST_PATH),
     servedReviewReceiptBytes: readOptional(root, SERVED_REVIEW_RECEIPT_PATH),
+    launchPolicy:
+      launchPolicyPath === null ? null : loadDecision(root, launchPolicyPath),
     loadVideoRightsDecision: (caseId: string) =>
       loadDecision(root, videoRightsDecisionPathFor(caseId)),
     externalVerification:
