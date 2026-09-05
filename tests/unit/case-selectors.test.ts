@@ -9,6 +9,8 @@ import {
   effectiveVideoRendering,
   groupCasesByInjury,
   labelCaseWorkflowState,
+  selectCaseReviewDataForMode,
+  selectFollowUpsForMode,
   selectMedicallyApprovedCases,
   selectPublicCases,
   selectReviewCases,
@@ -69,6 +71,22 @@ const publicCase = (mutate?: (record: any) => void): any => {
 };
 
 describe("deterministic case selectors", () => {
+  it("keeps review-only case data intact in review mode and removes it in public mode", () => {
+    const reviewData = {
+      badge: "pending-owner-signoff",
+      digest: "a".repeat(64),
+    };
+    const followUps = [
+      { caseId: "CASE-FIC-2014-901", auditDetail: "bounded-source-ledger" },
+      { caseId: "CASE-FIC-2014-902", auditDetail: "receipt-chain" },
+    ];
+
+    expect(selectCaseReviewDataForMode("review", reviewData)).toBe(reviewData);
+    expect(selectCaseReviewDataForMode("public", reviewData)).toBeNull();
+    expect(selectFollowUpsForMode("review", followUps)).toEqual(followUps);
+    expect(selectFollowUpsForMode("public", followUps)).toEqual([]);
+  });
+
   it("review selector includes draft through approved and labels each state", () => {
     const draft = recent();
     draft.status = "draft";

@@ -943,6 +943,29 @@ describe("public release gate: achievable authorization", () => {
 });
 
 describe("public release gate: exact atlas-public-launch-v1 corpus", () => {
+  it("accepts the exact v1 empty course-link set without evaluating pending mappings", () => {
+    const fx = buildExactLaunchFixture();
+    for (const link of fx.courseLinks.links) {
+      link.linkApproval = {
+        status: "pending",
+        approvedPublicUrl: null,
+        approvedBy: null,
+        approvedAt: null,
+        approvedCatalogContentDigest: null,
+        policyVersion: null,
+        decisionPath: null,
+        decisionDigest: null,
+      };
+    }
+    fx.courseDecisions.clear();
+
+    const observed = [...codes(evaluatePublicReleaseGate(gateInput(fx)))];
+    expect(observed.filter((code) => code.startsWith("cta-"))).toEqual([]);
+    expect(
+      observed.filter((code) => code.startsWith("gate-course-link")),
+    ).toEqual([]);
+  });
+
   it("uses the exact policy instead of weakening the generic 30/10 defaults", () => {
     const fx = buildExactLaunchFixture();
     const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));

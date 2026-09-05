@@ -8,6 +8,7 @@ import {
   FOLLOW_UP_SOURCE_TIER_LABELS,
   pendingFollowUpForBuildMode,
 } from "../../src/lib/cases/follow-up-presentation";
+import { loadFollowUpsForBuildMode } from "../../src/lib/cases/follow-up-loader";
 import type { CaseFollowUp } from "../../src/lib/contracts/case-follow-up";
 
 const read = (path: string): string =>
@@ -40,6 +41,31 @@ describe("Decision 17 follow-up presentation", () => {
     expect(pendingFollowUpForBuildMode("public", fixture)).toBeNull();
   });
 
+  it("never invokes the sidecar loader in public mode while preserving review audit data", () => {
+    const entries = [
+      {
+        sidecar: { caseId: "CASE-FIC-2014-901" },
+        research: { auditDetail: "query-boundaries-and-source-facts" },
+        draftDigest: "a".repeat(64),
+      },
+    ];
+    let reviewLoads = 0;
+    const review = loadFollowUpsForBuildMode("review", () => {
+      reviewLoads += 1;
+      return entries;
+    });
+    expect(review).toEqual(entries);
+    expect(reviewLoads).toBe(1);
+
+    let publicLoads = 0;
+    const publicEntries = loadFollowUpsForBuildMode("public", () => {
+      publicLoads += 1;
+      return entries;
+    });
+    expect(publicEntries).toEqual([]);
+    expect(publicLoads).toBe(0);
+  });
+
   it("keeps the renderer server-only with separate approved and pending DOM markers", () => {
     const component = read("src/components/cases/FollowUpReports.astro");
     expect(component).toContain('data-follow-up-lineage="approved-core"');
@@ -48,9 +74,8 @@ describe("Decision 17 follow-up presentation", () => {
     expect(component).toContain("data-follow-up-empty");
     expect(component).toContain("data-actual-return-disclaimer");
     expect(component).toContain('context="follow-up"');
-    expect(component).toContain(
-      "pendingFollowUpForBuildMode(buildMode, followUp)",
-    );
+    expect(component).not.toContain("pendingFollowUpForBuildMode");
+    expect(component).not.toContain("buildMode");
     expect(component).not.toMatch(/client:|<script\b/iu);
   });
 

@@ -1145,8 +1145,12 @@ function checkExternalVerification(
 function checkCourseLinks(
   input: PublicReleaseGateInput,
   governance: SiteGovernanceRecord,
+  launchPolicy: PublicLaunchPolicy | null,
   issues: ValidationIssue[],
 ): SiteCourseLinkTuple[] {
+  if (launchPolicy !== null && launchPolicy.publicCourseLinkKeys.length === 0) {
+    return [];
+  }
   if (governance.courseLinkPolicyVersion === null) {
     issues.push(
       issue(
@@ -1946,7 +1950,12 @@ export function computeCandidateSiteDigest(
   const governance = governanceParsed.data;
   const scratch: ValidationIssue[] = [];
   const resolved = resolvePublicContent(input, governance, scratch);
-  const courseLinkTuples = checkCourseLinks(input, governance, scratch);
+  const courseLinkTuples = checkCourseLinks(
+    input,
+    governance,
+    resolved.launchPolicy?.policy ?? null,
+    scratch,
+  );
   const digestInput = buildSiteDigestInput(
     governance,
     resolved,
@@ -2152,7 +2161,12 @@ export function evaluatePublicReleaseGate(
   const { previousRelease } = resolveHistory(input, governance, issues);
   checkUpdateAgainstRelease(input, resolved, previousRelease, issues);
   checkReviewSetAndMedicalDecision(input, governance, resolved, issues);
-  const courseLinkTuples = checkCourseLinks(input, governance, issues);
+  const courseLinkTuples = checkCourseLinks(
+    input,
+    governance,
+    resolved.launchPolicy?.policy ?? null,
+    issues,
+  );
 
   if (input.build.commit === null || input.build.dirty) {
     issues.push(

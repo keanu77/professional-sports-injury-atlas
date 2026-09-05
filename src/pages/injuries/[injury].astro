@@ -19,13 +19,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { computeInjuryOverviewDigest } from "../../lib/cases/injury-overview-digest";
 import courseLinksData from "../../data/professional-course-links.v1.json";
 import courseSummariesData from "../../data/generated/rtp-course-summaries.v1.json";
+import launchPolicyData from "../../data/governance/atlas-public-launch-v1.json";
 import { findInjury } from "../../lib/contracts/taxonomy";
 import {
   LISTING_PAGE_SIZE,
   paginateItems,
   permittedCasesForMode,
 } from "../../lib/cases/pagination";
-import { groupCasesByInjury } from "../../lib/cases/selectors";
+import {
+  groupCasesByInjury,
+  selectCourseLinksForMode,
+} from "../../lib/cases/selectors";
+import { publicLaunchPolicySchema } from "../../lib/contracts/public-launch-policy";
 import { resolveBuildMode } from "../../lib/governance/build-mode";
 import {
   computeRenderedSetDigest,
@@ -62,8 +67,14 @@ const listingPages = injuryListingPages(buildMode, caseRecords, injuryCode);
 const currentPage = listingPages[0];
 
 const courseLinks = professionalCourseLinksSchema.parse(courseLinksData);
+const launchPolicy = publicLaunchPolicySchema.parse(launchPolicyData);
+const visibleCourseLinks = selectCourseLinksForMode(
+  buildMode,
+  courseLinks.links,
+  launchPolicy,
+);
 const courseSummaries = rtpCourseSummariesSchema.parse(courseSummariesData);
-const injuryCourseLinks = courseLinks.links.filter(
+const injuryCourseLinks = visibleCourseLinks.filter(
   (link) => link.injuryCode === injuryCode,
 );
 const courseBySlug = new Map(
@@ -147,15 +158,15 @@ const courseBySlug = new Map(
       <InjuryOverviewView overview={overview} injuryLabel={injuryLabel} />
     </section>
 
-    <section
-      class="injury-content-section"
-      aria-labelledby="course-scope-heading"
-    >
-      <h2 class="section-title" id="course-scope-heading">對應回場課程範圍</h2>
-      {
-        injuryCourseLinks.length === 0 ? (
-          <EmptyState title="本傷種目前沒有對應的課程範圍資訊" />
-        ) : (
+    {
+      injuryCourseLinks.length > 0 && (
+        <section
+          class="injury-content-section"
+          aria-labelledby="course-scope-heading"
+        >
+          <h2 class="section-title" id="course-scope-heading">
+            對應回場課程範圍
+          </h2>
           <div class="headline-list">
             {injuryCourseLinks.map((link) => {
               const course = courseBySlug.get(link.catalogSlug);
@@ -164,9 +175,9 @@ const courseBySlug = new Map(
               );
             })}
           </div>
-        )
-      }
-    </section>
+        </section>
+      )
+    }
 
     {
       featuredCase !== null && (

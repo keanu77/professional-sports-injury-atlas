@@ -9,7 +9,9 @@ import {
   validateCaseForApproval,
 } from "./review-validation";
 import type { CaseStatus, InjuryCase } from "../contracts/case";
+import type { PublicLaunchPolicy } from "../contracts/public-launch-policy";
 import { findVideoProvider } from "../contracts/taxonomy";
+import type { BuildMode } from "../governance/build-mode";
 
 const REVIEW_VISIBLE_STATUSES: readonly CaseStatus[] = [
   "draft",
@@ -26,6 +28,37 @@ const WORKFLOW_STATE_LABELS: Record<CaseStatus, string> = {
   rejected: "已退回",
   retired: "已下架",
 };
+
+interface CourseLinkKeyView {
+  key: string;
+}
+
+/** Review-only case data is absent, rather than redacted in templates. */
+export function selectCaseReviewDataForMode<T>(
+  mode: BuildMode,
+  reviewData: T,
+): T | null {
+  return mode === "review" ? reviewData : null;
+}
+
+/** Pending follow-up entries never enter public page data. */
+export function selectFollowUpsForMode<T>(
+  mode: BuildMode,
+  entries: readonly T[],
+): T[] {
+  return mode === "review" ? [...entries] : [];
+}
+
+/** Exact v1 public keys are projected; review and generic modes stay intact. */
+export function selectCourseLinksForMode<T extends CourseLinkKeyView>(
+  mode: BuildMode,
+  links: readonly T[],
+  launchPolicy: PublicLaunchPolicy | null,
+): T[] {
+  if (mode === "review" || launchPolicy === null) return [...links];
+  const publicKeys = new Set<string>(launchPolicy.publicCourseLinkKeys);
+  return links.filter((link) => publicKeys.has(link.key));
+}
 
 /** Sort by eventDate descending, then slug ascending. */
 function sortCases(records: InjuryCase[]): InjuryCase[] {

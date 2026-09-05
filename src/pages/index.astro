@@ -15,9 +15,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import courseLinksData from "../data/professional-course-links.v1.json";
 import courseSummariesData from "../data/generated/rtp-course-summaries.v1.json";
 import governance from "../data/site-governance.v1.json";
+import launchPolicyData from "../data/governance/atlas-public-launch-v1.json";
 import { INJURIES } from "../data/taxonomy/injuries";
 import { permittedCasesForMode } from "../lib/cases/pagination";
-import { groupCasesByInjury } from "../lib/cases/selectors";
+import {
+  groupCasesByInjury,
+  selectCourseLinksForMode,
+} from "../lib/cases/selectors";
+import { publicLaunchPolicySchema } from "../lib/contracts/public-launch-policy";
 import { resolveBuildMode } from "../lib/governance/build-mode";
 import {
   computeRenderedSetDigest,
@@ -46,6 +51,12 @@ const latestUpdate = latestUpdateRef(
 );
 
 const courseLinks = professionalCourseLinksSchema.parse(courseLinksData);
+const launchPolicy = publicLaunchPolicySchema.parse(launchPolicyData);
+const visibleCourseLinks = selectCourseLinksForMode(
+  buildMode,
+  courseLinks.links,
+  launchPolicy,
+);
 const courseSummaries = rtpCourseSummariesSchema.parse(courseSummariesData);
 const courseBySlug = new Map(
   courseSummaries.courses.map((course) => [course.slug, course]),
@@ -143,21 +154,23 @@ const courseBySlug = new Map(
     </div>
 
     <aside class="home-sidebar" aria-label="課程、政策與全站統計">
-      <section aria-labelledby="rtp-courses-heading">
-        <h2 class="sidebar-title" id="rtp-courses-heading">
-          回場復健課程對應（唯讀）
-        </h2>
-        <div class="headline-list">
-          {
-            courseLinks.links.map((link) => {
-              const course = courseBySlug.get(link.catalogSlug);
-              return course === undefined ? null : (
-                <RtpCourseLink link={link} course={course} />
-              );
-            })
-          }
-        </div>
-      </section>
+      {
+        visibleCourseLinks.length > 0 && (
+          <section aria-labelledby="rtp-courses-heading">
+            <h2 class="sidebar-title" id="rtp-courses-heading">
+              回場復健課程對應（唯讀）
+            </h2>
+            <div class="headline-list">
+              {visibleCourseLinks.map((link) => {
+                const course = courseBySlug.get(link.catalogSlug);
+                return course === undefined ? null : (
+                  <RtpCourseLink link={link} course={course} />
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
 
       <section aria-labelledby="policy-heading">
         <h2 class="sidebar-title" id="policy-heading">來源與審查政策</h2>

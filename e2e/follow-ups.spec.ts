@@ -4,8 +4,10 @@ import { expectNoAxeViolations } from "./helpers/a11y";
 const ATTRIBUTION =
   "以下內容是第三方報導的整理，不是本站醫師的診斷、評估或建議。";
 const EMPTY = "查無符合本政策且可逐條引用的紀錄；未據此推定未曾發生。";
+const buildMode = process.env.ATLAS_BUILD_MODE ?? "review";
 
 test.describe("Decision 17 follow-up reports", () => {
+  test.skip(buildMode !== "review", "review-mode presentation only");
   test("renders distinct approved lineage and pending atomic reports with complete source facts", async ({
     page,
   }) => {
@@ -37,6 +39,9 @@ test.describe("Decision 17 follow-up reports", () => {
       "待醫師簽核",
       "待醫師簽核",
     ]);
+    await expect(page.locator("[data-review-badge]")).toBeVisible();
+    await expect(page.locator("[data-review-digests]")).toBeVisible();
+    await expect(page.locator("[data-follow-up-draft-digest]")).toBeVisible();
 
     for (const item of await block.locator("[data-follow-up-item]").all()) {
       await expect(
@@ -110,5 +115,30 @@ test.describe("Decision 17 follow-up reports", () => {
       "datetime",
       "2015-01-05",
     );
+  });
+});
+
+test.describe("public follow-up and course isolation", () => {
+  test.skip(buildMode !== "public", "public-mode exclusion only");
+
+  test("omits review-only follow-ups, metadata, source data, and pending course cards", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const html = await page.content();
+    await expect(page.locator("[data-follow-up-block]")).toHaveCount(0);
+    await expect(page.locator("[data-follow-up-pending]")).toHaveCount(0);
+    await expect(page.locator("[data-review-badge]")).toHaveCount(0);
+    await expect(page.locator("[data-review-digests]")).toHaveCount(0);
+    await expect(page.locator("[data-follow-up-draft-digest]")).toHaveCount(0);
+    await expect(page.locator("[data-course-link-pending]")).toHaveCount(0);
+    expect(html).not.toContain("pending-owner-signoff");
+    expect(html).not.toContain("fictional-treatment-unverified-001");
+    expect(html).not.toContain("新增後續消息：待醫師簽核");
+    expect(html).not.toContain("回場復健課程對應（唯讀）");
+
+    await page.goto("/injuries/acl/");
+    await expect(page.locator("[data-course-link-pending]")).toHaveCount(0);
+    await expect(page.getByText("對應回場課程範圍")).toHaveCount(0);
   });
 });

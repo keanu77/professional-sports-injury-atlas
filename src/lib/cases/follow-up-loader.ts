@@ -28,12 +28,26 @@ import {
   type ValidationIssue,
 } from "../contracts/canonical";
 import type { InjuryCase } from "../contracts/case";
+import type { BuildMode } from "../governance/build-mode";
 import { computeCaseContentDigest } from "./digest";
 import {
   computeFollowUpDraftDigest,
   computeFollowUpItemPayloadDigest,
   followUpItemPayload,
 } from "./follow-up-digest";
+import { selectFollowUpsForMode } from "./selectors";
+
+/**
+ * Build-mode boundary for all follow-up sidecar loading. Public callers get
+ * an empty projection without invoking the filesystem/corpus loader at all.
+ */
+export function loadFollowUpsForBuildMode<T>(
+  mode: BuildMode,
+  loadReviewEntries: () => readonly T[],
+): T[] {
+  if (mode === "public") return [];
+  return selectFollowUpsForMode(mode, loadReviewEntries());
+}
 
 export const FOLLOW_UP_CONTENT_DIRECTORY = "src/content/follow-ups" as const;
 export const FOLLOW_UP_RESEARCH_DIRECTORY =

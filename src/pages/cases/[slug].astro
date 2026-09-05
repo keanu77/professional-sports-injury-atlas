@@ -20,6 +20,8 @@ import MedicalNotice from "../../components/notices/MedicalNotice.astro";
 import ReviewBadge from "../../components/cases/ReviewBadge.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { computeCaseContentDigest } from "../../lib/cases/digest";
+import { loadFollowUpsForBuildMode } from "../../lib/cases/follow-up-loader";
+import { selectCaseReviewDataForMode } from "../../lib/cases/selectors";
 import {
   permittedCasesForMode,
   relatedCases,
@@ -37,21 +39,24 @@ import { loadDecision18TransitionalFollowUpCorpus } from "../../lib/cases/decisi
 import { FOLLOW_UP_SOURCE_POLICY_V10_BINDING } from "../../lib/contracts/case-follow-up";
 
 export function validatedFollowUps(
+  mode: ReturnType<typeof resolveBuildMode>,
   caseRecords: readonly CollectionEntry<"cases">[],
 ) {
-  const corpus = loadDecision18TransitionalFollowUpCorpus(
-    process.cwd(),
-    caseRecords.map((entry) => entry.data),
-    { expectedPolicyBinding: FOLLOW_UP_SOURCE_POLICY_V10_BINDING },
-  );
-  if (corpus.issues.length > 0) {
-    throw new Error(
-      `invalid Decision 18 transitional follow-up corpus: ${corpus.issues
-        .map((entry) => `${entry.code}:${entry.path}`)
-        .join(", ")}`,
+  return loadFollowUpsForBuildMode(mode, () => {
+    const corpus = loadDecision18TransitionalFollowUpCorpus(
+      process.cwd(),
+      caseRecords.map((entry) => entry.data),
+      { expectedPolicyBinding: FOLLOW_UP_SOURCE_POLICY_V10_BINDING },
     );
-  }
-  return corpus.entries;
+    if (corpus.issues.length > 0) {
+      throw new Error(
+        `invalid Decision 18 transitional follow-up corpus: ${corpus.issues
+          .map((entry) => `${entry.code}:${entry.path}`)
+          .join(", ")}`,
+      );
+    }
+    return corpus.entries;
+  });
 }
 
 export async function getStaticPaths(): Promise<
@@ -60,7 +65,7 @@ export async function getStaticPaths(): Promise<
   const mode = resolveBuildMode(process.env.ATLAS_BUILD_MODE);
   const caseEntries = await getCollection("cases");
   const caseRecords = caseEntries.map((entry) => entry.data);
-  if (mode === "review") validatedFollowUps(caseEntries);
+  validatedFollowUps(mode, caseEntries);
   return caseRouteParams(mode, caseRecords).map((params) => ({ params }));
 }
 
@@ -80,15 +85,23 @@ const leagueLabel =
 const related = relatedCases(record, permitted);
 const contentDigest = computeCaseContentDigest(record);
 const renderedSetDigest = computeRenderedSetDigest(permitted);
-const followUpEntry =
-  buildMode === "review"
-    ? validatedFollowUps(await getCollection("cases")).find(
-        (entry) => entry.sidecar.caseId === record.id,
-      )
-    : undefined;
+const followUpEntry = validatedFollowUps(
+  buildMode,
+  await getCollection("cases"),
+).find((entry) => entry.sidecar.caseId === record.id);
 if (buildMode === "review" && followUpEntry === undefined) {
   throw new Error(`missing transitional follow-up sidecar for ${record.id}`);
 }
+const reviewData = selectCaseReviewDataForMode(buildMode, {
+  record,
+  digest: {
+    scopeId: record.slug,
+    recordId: record.id,
+    contentDigest,
+    renderedSetDigest,
+    followUpDigest: followUpEntry?.draftDigest,
+  },
+});
 const heroSelection = caseImageFor(
   record.injury.code,
   record.id,
@@ -157,7 +170,7 @@ if (videoSource === undefined) {
         </p>
       )
     }
-    {buildMode === "review" && <ReviewBadge record={record} />}
+    {reviewData !== null && <ReviewBadge record={reviewData.record} />}
     <p class="mechanism-tags meta-row">
       可見機轉標籤（觀察分類，非診斷）：{
         record.observedMechanismTags.join("、")
@@ -197,11 +210,7 @@ if (videoSource === undefined) {
 
     {
       followUpEntry !== undefined && (
-        <FollowUpReports
-          buildMode={buildMode}
-          record={record}
-          followUp={followUpEntry.sidecar}
-        />
+        <FollowUpReports record={record} followUp={followUpEntry.sidecar} />
       )
     }
 
@@ -223,13 +232,13 @@ if (videoSource === undefined) {
     </section>
 
     {
-      buildMode === "review" && (
+      reviewData !== null && (
         <ReviewDigestDisclosure
-          scopeId={record.slug}
-          recordId={record.id}
-          contentDigest={contentDigest}
-          renderedSetDigest={renderedSetDigest}
-          followUpDigest={followUpEntry?.draftDigest}
+          scopeId={reviewData.digest.scopeId}
+          recordId={reviewData.digest.recordId}
+          contentDigest={reviewData.digest.contentDigest}
+          renderedSetDigest={reviewData.digest.renderedSetDigest}
+          followUpDigest={reviewData.digest.followUpDigest}
         />
       )
     }

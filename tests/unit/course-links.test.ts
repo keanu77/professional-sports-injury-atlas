@@ -18,6 +18,11 @@ import {
   validateProfessionalCourseLinks,
   validateRtpCourseSummaries,
 } from "../../src/lib/rtp/course-links";
+import { selectCourseLinksForMode } from "../../src/lib/cases/selectors";
+import {
+  ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
+  parsePublicLaunchPolicyBytes,
+} from "../../src/lib/contracts/public-launch-policy";
 import { buildRtpCourseSummariesArtifact } from "../../scripts/import-rtp-catalog.ts";
 
 const loadFixture = (rel: string): any =>
@@ -96,6 +101,19 @@ function approvedAnkleScenario() {
 }
 
 describe("professional course links data file", () => {
+  it("omits the exact v1 empty course-link set only in public mode", () => {
+    const policyBytes = readFileSync(
+      new URL(`../../${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`, import.meta.url),
+    );
+    const policy = parsePublicLaunchPolicyBytes(policyBytes).policy;
+    expect(policy).not.toBeNull();
+    const links = loadCourseLinks().links;
+
+    expect(selectCourseLinksForMode("review", links, policy)).toEqual(links);
+    expect(selectCourseLinksForMode("public", links, policy)).toEqual([]);
+    expect(selectCourseLinksForMode("public", links, null)).toEqual(links);
+  });
+
   it("contains exactly the three explicit pending mappings", () => {
     const links = loadCourseLinks();
     expect(validateProfessionalCourseLinks(links)).toEqual([]);
