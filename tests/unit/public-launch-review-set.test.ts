@@ -289,19 +289,29 @@ describe("public release gate public-launch review-set binding", () => {
   });
 
   it("fails closed on missing bytes, a wrong path, and a rebound stale tuple", () => {
-    const missing = publicLaunchGateInput();
-    missing.publicLaunchReviewSet = null;
+    // Read the same repository snapshot once; isolate each mutated binding.
+    const base = publicLaunchGateInput();
+    const missing = { ...base, publicLaunchReviewSet: null };
     expect(gateCodes(missing)).toContain(
       "gate-public-launch-review-set-missing",
     );
 
-    const wrongPath = publicLaunchGateInput();
-    wrongPath.publicLaunchReviewSet.path = "review/copied-public-set.json";
+    const wrongPath = {
+      ...base,
+      publicLaunchReviewSet: {
+        ...base.publicLaunchReviewSet,
+        path: "review/copied-public-set.json",
+      },
+    };
     expect(gateCodes(wrongPath)).toContain(
       "gate-public-launch-review-set-path",
     );
 
-    const stale = publicLaunchGateInput();
+    const stale = {
+      ...base,
+      governance: { ...base.governance },
+      publicLaunchReviewSet: { ...base.publicLaunchReviewSet },
+    };
     const manifest = parseStrictJson(stale.publicLaunchReviewSet.bytes) as any;
     manifest.cases[0].clinicalDigest = "0".repeat(64);
     const staleBytes = canonicalJson(manifest);
