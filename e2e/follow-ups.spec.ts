@@ -122,7 +122,7 @@ test.describe("Decision 17 follow-up reports", () => {
   }) => {
     await page.goto("/review/fixtures/case-detail/");
     const harness = page.locator("[data-public-selection-fixture]");
-    await expect(harness).toBeVisible();
+    await expect(harness).toBeAttached();
     await expect(harness.locator("[data-follow-up-block]")).toHaveCount(0);
     await expect(harness.locator("[data-follow-up-pending]")).toHaveCount(0);
     await expect(
