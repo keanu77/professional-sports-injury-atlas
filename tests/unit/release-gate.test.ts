@@ -1010,6 +1010,26 @@ describe("public release gate: exact atlas-public-launch-v1 corpus", () => {
     );
   });
 
+  it.each([
+    "src/data/governance/copied-launch-policy.json",
+    "../../outside-launch-policy.json",
+  ])(
+    "reports a deterministic path issue without loaded bytes for %s",
+    (declaredPath) => {
+      const fx = buildExactLaunchFixture();
+      fx.launchPolicy = null;
+      fx.governance.publicLaunchPolicyPath = declaredPath;
+      const observed = codes(evaluatePublicReleaseGate(gateInput(fx)));
+      expect(observed).toContain("gate-launch-policy-path");
+      expect(observed).not.toContain("gate-launch-policy-missing");
+
+      fx.governance.publicLaunchPolicyDigest = null;
+      expect(codes(evaluatePublicReleaseGate(gateInput(fx)))).toContain(
+        "gate-launch-policy-path",
+      );
+    },
+  );
+
   it("rejects overview and update bindings that differ from the policy", () => {
     const fx = buildExactLaunchFixture();
     fx.governance.currentUpdateId = "other-update";

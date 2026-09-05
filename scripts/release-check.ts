@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseStrictJson } from "../src/lib/contracts/canonical";
+import { ATLAS_PUBLIC_LAUNCH_POLICY_PATH } from "../src/lib/contracts/public-launch-policy";
 import type { ReleaseArtifactLoader } from "../src/lib/contracts/release-history";
 import { resolveBuildMode } from "../src/lib/governance/build-mode";
 import {
@@ -62,6 +63,19 @@ function readOptional(root: string, path: string): Uint8Array | null {
 function loadDecision(root: string, path: string): LoadedDecisionBytes | null {
   const bytes = readOptional(root, path);
   return bytes === null ? null : { bytes, path };
+}
+
+/**
+ * Loads launch-policy bytes only after exact path authorization. A wrong or
+ * traversal declaration is represented by null and diagnosed by the gate
+ * from the unchanged governance value; it is never joined to the repo root.
+ */
+export function loadPublicLaunchPolicyBinding(
+  root: string,
+  declaredPath: string | null,
+): LoadedDecisionBytes | null {
+  if (declaredPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH) return null;
+  return loadDecision(root, ATLAS_PUBLIC_LAUNCH_POLICY_PATH);
 }
 
 /** Read-only immutable artifact loader from a finalized release commit. */
@@ -126,8 +140,7 @@ export function buildGateInput(
     ),
     reviewArtifactManifestBytes: readOptional(root, PRIVATE_DIST_MANIFEST_PATH),
     servedReviewReceiptBytes: readOptional(root, SERVED_REVIEW_RECEIPT_PATH),
-    launchPolicy:
-      launchPolicyPath === null ? null : loadDecision(root, launchPolicyPath),
+    launchPolicy: loadPublicLaunchPolicyBinding(root, launchPolicyPath),
     loadVideoRightsDecision: (caseId: string) =>
       loadDecision(root, videoRightsDecisionPathFor(caseId)),
     externalVerification:

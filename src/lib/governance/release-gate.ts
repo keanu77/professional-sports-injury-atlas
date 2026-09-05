@@ -864,6 +864,17 @@ function resolvePublicLaunchPolicy(
   const loaded = input.launchPolicy ?? null;
   if (loaded === null) {
     if (
+      governance.publicLaunchPolicyPath !== null &&
+      governance.publicLaunchPolicyPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH
+    ) {
+      issues.push(
+        issue(
+          "gate-launch-policy-path",
+          "publicLaunchPolicyPath",
+          `atlas-public-launch-v1 must be loaded from ${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`,
+        ),
+      );
+    } else if (
       governance.publicLaunchPolicyPath !== null ||
       governance.publicLaunchPolicyDigest !== null
     ) {
@@ -1926,7 +1937,26 @@ export function evaluatePublicReleaseGate(
   const issues: ValidationIssue[] = [];
 
   const governanceIssues = validateSiteGovernanceRecord(input.governance);
-  if (governanceIssues.length > 0) return governanceIssues;
+  if (governanceIssues.length > 0) {
+    const declaredPath =
+      typeof input.governance === "object" && input.governance !== null
+        ? (input.governance as Record<string, unknown>).publicLaunchPolicyPath
+        : null;
+    if (
+      typeof declaredPath === "string" &&
+      declaredPath !== ATLAS_PUBLIC_LAUNCH_POLICY_PATH
+    ) {
+      return [
+        issue(
+          "gate-launch-policy-path",
+          "publicLaunchPolicyPath",
+          `atlas-public-launch-v1 must be loaded from ${ATLAS_PUBLIC_LAUNCH_POLICY_PATH}`,
+        ),
+        ...governanceIssues,
+      ];
+    }
+    return governanceIssues;
+  }
   const governance = siteGovernanceRecordSchema.parse(input.governance);
 
   for (const [field, value] of [

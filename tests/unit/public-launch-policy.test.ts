@@ -4,6 +4,8 @@ import {
   ATLAS_PUBLIC_LAUNCH_BASELINE_COMMIT,
   ATLAS_PUBLIC_LAUNCH_CASE_IDS,
   ATLAS_PUBLIC_LAUNCH_CASE_TUPLES,
+  ATLAS_PUBLIC_LAUNCH_DISTRIBUTION,
+  ATLAS_PUBLIC_LAUNCH_OVERVIEW_IDS,
   ATLAS_PUBLIC_LAUNCH_POLICY_ID,
   ATLAS_PUBLIC_LAUNCH_POLICY_PATH,
   parsePublicLaunchPolicyBytes,
@@ -88,6 +90,8 @@ describe("atlas-public-launch-v1 policy", () => {
     ]);
     expect(policy.currentUpdateId).toBe("2026-q3");
     expect(policy.publicCourseLinkKeys).toEqual([]);
+    expect(Object.isFrozen(ATLAS_PUBLIC_LAUNCH_OVERVIEW_IDS)).toBe(true);
+    expect(Object.isFrozen(ATLAS_PUBLIC_LAUNCH_DISTRIBUTION)).toBe(true);
   });
 
   it.each([

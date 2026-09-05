@@ -22,17 +22,17 @@ export const ATLAS_PUBLIC_LAUNCH_POLICY_PATH =
 export const ATLAS_PUBLIC_LAUNCH_BASELINE_COMMIT =
   "79134285b57271e42d04dc972d0577b2cb4d4ade" as const;
 
-export const ATLAS_PUBLIC_LAUNCH_OVERVIEW_IDS = [
+export const ATLAS_PUBLIC_LAUNCH_OVERVIEW_IDS = Object.freeze([
   "achilles-rupture",
   "acl",
   "ankle-sprain",
-] as const;
+] as const);
 
-export const ATLAS_PUBLIC_LAUNCH_DISTRIBUTION = {
+export const ATLAS_PUBLIC_LAUNCH_DISTRIBUTION = Object.freeze({
   "achilles-rupture": 7,
   acl: 7,
   "ankle-sprain": 12,
-} as const;
+} as const);
 
 /** Exact immutable case tuples authorized for atlas-public-launch-v1. */
 export const ATLAS_PUBLIC_LAUNCH_CASE_TUPLES = Object.freeze([
