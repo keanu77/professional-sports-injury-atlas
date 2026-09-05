@@ -1,7 +1,7 @@
 ---
 /**
  * Review-only, data-bearing fixture routes. `getStaticPaths()` returns the
- * four fixture paths in review mode and zero paths in public mode. Every
+ * fixture paths in review mode and zero paths in public mode. Every
  * fixture renders the same production view components (CaseVideo,
  * ProfessionalNotes, ReviewBadge, CaseCard, InjuryOverview) with
  * the visibly fictional in-memory records from `src/data/review-fixtures.ts`,
@@ -26,6 +26,8 @@ import {
 } from "../../../data/review-fixtures";
 import { computeCaseContentDigest } from "../../../lib/cases/digest";
 import { computeFollowUpDraftDigest } from "../../../lib/cases/follow-up-digest";
+import { loadFollowUpsForBuildMode } from "../../../lib/cases/follow-up-loader";
+import { selectCaseReviewDataForMode } from "../../../lib/cases/selectors";
 import { computeInjuryOverviewDigest } from "../../../lib/cases/injury-overview-digest";
 import { computeQuarterlyUpdateDigest } from "../../../lib/cases/update-digest";
 import { findInjury, findLeague } from "../../../lib/contracts/taxonomy";
@@ -77,6 +79,8 @@ if (recordVideoSource === undefined || externalVideoSource === undefined) {
 
 const TITLES: Record<string, string> = {
   "case-detail": "案例詳情 fixture（審查專用）",
+  "case-detail-public-selection":
+    "案例詳情 public selection fixture（審查專用）",
   "injury-overview": "傷種教學總覽 fixture（審查專用）",
   "league-listing": "聯盟列表 fixture（審查專用）",
   "latest-update": "季度更新 fixture（審查專用）",
@@ -155,11 +159,21 @@ const fixtureFollowUp: CaseFollowUp = {
   },
 };
 const fixtureFollowUpDigest = computeFollowUpDraftDigest(fixtureFollowUp);
+const fixtureSelectionMode =
+  fixture === "case-detail-public-selection" ? "public" : "review";
+const selectedFixtureFollowUp = loadFollowUpsForBuildMode(
+  fixtureSelectionMode,
+  () => [fixtureFollowUp],
+)[0];
+const selectedFixtureReviewData = selectCaseReviewDataForMode(
+  fixtureSelectionMode,
+  record,
+);
 const renderedSetDigest = computeRenderedSetDigest(fixtureCases);
 const updateDigest = computeQuarterlyUpdateDigest(reviewFixtureUpdate);
 const overviewDigest = computeInjuryOverviewDigest(reviewFixtureOverview);
 const fixtureArtifactRecordIds =
-  fixture === "case-detail"
+  fixture === "case-detail" || fixture === "case-detail-public-selection"
     ? [record.id]
     : fixture === "league-listing"
       ? fixtureCases.map((candidate) => candidate.id)
@@ -167,7 +181,7 @@ const fixtureArtifactRecordIds =
         ? reviewFixtureUpdate.addedCases.map((entry) => entry.caseId)
         : [];
 const fixtureArtifactDigest =
-  fixture === "case-detail"
+  fixture === "case-detail" || fixture === "case-detail-public-selection"
     ? contentDigest
     : fixture === "injury-overview"
       ? overviewDigest
@@ -187,7 +201,8 @@ const fixtureArtifactDigest =
   </p>
 
   {
-    fixture === "case-detail" && (
+    (fixture === "case-detail" ||
+      fixture === "case-detail-public-selection") && (
       <article data-atlas-view="case-detail" data-case-id={record.id}>
         <h1>
           {record.athlete.name}｜{injuryLabel}
@@ -212,7 +227,9 @@ const fixtureArtifactDigest =
             {record.classicReason !== null && <>：{record.classicReason}</>}
           </p>
         )}
-        <ReviewBadge record={record} />
+        {selectedFixtureReviewData !== null && (
+          <ReviewBadge record={selectedFixtureReviewData} />
+        )}
         <p class="mechanism-tags">
           可見機轉標籤（觀察分類，非診斷）：
           {record.observedMechanismTags.join("、")}
@@ -279,15 +296,19 @@ const fixtureArtifactDigest =
           </ul>
         </section>
 
-        <FollowUpReports record={record} followUp={fixtureFollowUp} />
+        {selectedFixtureFollowUp !== undefined && (
+          <FollowUpReports record={record} followUp={selectedFixtureFollowUp} />
+        )}
 
-        <ReviewDigestDisclosure
-          scopeId={record.slug}
-          recordId={record.id}
-          contentDigest={contentDigest}
-          renderedSetDigest={renderedSetDigest}
-          followUpDigest={fixtureFollowUpDigest}
-        />
+        {selectedFixtureReviewData !== null && (
+          <ReviewDigestDisclosure
+            scopeId={record.slug}
+            recordId={record.id}
+            contentDigest={contentDigest}
+            renderedSetDigest={renderedSetDigest}
+            followUpDigest={fixtureFollowUpDigest}
+          />
+        )}
 
         <section aria-labelledby="fixture-related-heading">
           <h2 id="fixture-related-heading">其他案例（最多 3 筆）</h2>

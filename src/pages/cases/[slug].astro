@@ -92,16 +92,7 @@ const followUpEntry = validatedFollowUps(
 if (buildMode === "review" && followUpEntry === undefined) {
   throw new Error(`missing transitional follow-up sidecar for ${record.id}`);
 }
-const reviewData = selectCaseReviewDataForMode(buildMode, {
-  record,
-  digest: {
-    scopeId: record.slug,
-    recordId: record.id,
-    contentDigest,
-    renderedSetDigest,
-    followUpDigest: followUpEntry?.draftDigest,
-  },
-});
+const reviewData = selectCaseReviewDataForMode(buildMode, record);
 const heroSelection = caseImageFor(
   record.injury.code,
   record.id,
@@ -170,7 +161,7 @@ if (videoSource === undefined) {
         </p>
       )
     }
-    {reviewData !== null && <ReviewBadge record={reviewData.record} />}
+    {reviewData !== null && <ReviewBadge record={reviewData} />}
     <p class="mechanism-tags meta-row">
       可見機轉標籤（觀察分類，非診斷）：{
         record.observedMechanismTags.join("、")
@@ -234,11 +225,11 @@ if (videoSource === undefined) {
     {
       reviewData !== null && (
         <ReviewDigestDisclosure
-          scopeId={reviewData.digest.scopeId}
-          recordId={reviewData.digest.recordId}
-          contentDigest={reviewData.digest.contentDigest}
-          renderedSetDigest={reviewData.digest.renderedSetDigest}
-          followUpDigest={reviewData.digest.followUpDigest}
+          scopeId={record.slug}
+          recordId={record.id}
+          contentDigest={contentDigest}
+          renderedSetDigest={renderedSetDigest}
+          followUpDigest={followUpEntry?.draftDigest}
         />
       )
     }

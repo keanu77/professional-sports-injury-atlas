@@ -116,6 +116,26 @@ test.describe("Decision 17 follow-up reports", () => {
       "2015-01-05",
     );
   });
+
+  test("exercises public selection non-vacuously without exposing a public fixture route", async ({
+    page,
+  }) => {
+    await page.goto("/review/fixtures/case-detail-public-selection/");
+    await expect(page.locator('[data-atlas-view="case-detail"]')).toBeVisible();
+    await expect(page.locator("[data-review-only-marker]")).toBeVisible();
+    await expect(page.locator("[data-follow-up-block]")).toHaveCount(0);
+    await expect(page.locator("[data-follow-up-pending]")).toHaveCount(0);
+    await expect(
+      page.locator('[data-citation-context="follow-up"]'),
+    ).toHaveCount(0);
+    await expect(page.locator("[data-review-badge]")).toHaveCount(0);
+    await expect(page.locator("[data-review-digests]")).toHaveCount(0);
+    await expect(page.locator("[data-follow-up-draft-digest]")).toHaveCount(0);
+    const html = await page.content();
+    expect(html).not.toContain("pending-owner-signoff");
+    expect(html).not.toContain("fictional-treatment-unverified-001");
+    expect(html).not.toContain("新增後續消息：待醫師簽核");
+  });
 });
 
 test.describe("public follow-up and course isolation", () => {

@@ -104,9 +104,10 @@ describe("hermetic data-bearing route builders", () => {
 });
 
 describe("review fixture route params", () => {
-  it("exposes the four fixture routes in review mode and zero in public mode", () => {
+  it("exposes all review fixture routes in review mode and zero in public mode", () => {
     expect(reviewFixtureParams("review")).toEqual([
       { fixture: "case-detail" },
+      { fixture: "case-detail-public-selection" },
       { fixture: "injury-overview" },
       { fixture: "league-listing" },
       { fixture: "latest-update" },
