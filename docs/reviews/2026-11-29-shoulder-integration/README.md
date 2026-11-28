@@ -51,6 +51,14 @@
 
 擁有者排除：林哲瑄（2022）。診斷不符或片源不足而未收錄的候選見 `research/candidates/2026-11-29-shoulder-labrum-rotator-cuff.json` 的 `notIntegrated`。
 
+## 本機實播預檢
+
+commit 後用正式流程的同一支 runner（`verify-expansion-playback.mjs`）在本機預覽逐支播放，紀錄在 [local-playback-precheck.json](local-playback-precheck.json)。15 支新影片都在本站播放器實際開始播放，播放統計請求由 runner 攔截，沒有送出。
+
+李政厚那支（연합뉴스TV）在 `http://127.0.0.1` 會被 YouTube 回報嵌入錯誤 150，本站播放器因此收回 iframe；改用 `http://localhost` 與網域形式的測試來源都正常。判斷是上傳者不允許 IP 位址形式的頁面嵌入，正式網域應該可以播放，但要等自有 HTTPS 預覽實測才能確認。
+
+這份預檢**不是發布用的實播證據**：正式 registry 只接受自有 HTTPS 來源，`docs/reviews/current-playback.v1.json` 維持 pending。
+
 ## 發布邊界
 
 本批提交在分支 `content/shoulder-fifteen-20261129`，沒有推送或部署。正式站仍是先前版本。全站當期播放 registry 仍 pending，本批 15 支同樣需要實播驗收；20 份其他教材核可不在本次範圍。驗證結果見 `validation.json`。
