@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T18:41:12Z",
+  "applicationCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+  "baseCommit": "56c6aff",
+  "branch": "content/shoulder-fifteen-20261129",
+  "previousCatalogCount": 203,
+  "addedVideos": 15,
+  "catalogCount": 218,
+  "originalCatalogPreserved": true,
+  "eventContentCheck": "owner-authorized; sources checked by AI assistant; no physician review",
+  "checks": {
+    "typecheck": {
+      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "files": 455,
+      "errors": 0,
+      "warnings": 0,
+      "hints": 17
+    },
+    "unit": {
+      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "files": 126,
+      "passed": 1810,
+      "failed": 0
+    },
+    "content": "passed: 26 cases, 3 overviews, 1 update",
+    "plan": "passed: 45 bound documents",
+    "brand": "passed: all 15 new original covers have provenance",
+    "semanticReceipts": "valid; existing receipts unchanged",
+    "format": "all changed files pass Prettier; 166 previously unformatted tracked files under docs/reviews were not touched",
+    "publicDesktopAndMobileCiList": {
+      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "scope": "the ten spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
+      "passed": 264,
+      "skippedReviewOnly": 30,
+      "failed": 0,
+      "flaky": 0
+    },
+    "publicDesktopAndMobileAllSpecs": {
+      "scope": "run in a throwaway local copy before the further-reading links were changed",
+      "passed": 362,
+      "skipped": 34,
+      "failed": 76,
+      "failedAtBaseCommit": 76,
+      "newFailures": 0,
+      "note": "the 76 failures are identical at the base commit and all sit in spec files outside the CI list, mostly review-mode suites and counts still expecting 193 or 200 videos"
+    },
+    "previewArtifact": {
+      "schemaVersion": 1,
+      "artifactType": "public-ui-preview",
+      "deployable": false,
+      "clinicalApproval": false,
+      "commit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "htmlPages": 292,
+      "publicVideoCount": 218,
+      "builtAt": "2026-11-28T18:40:26.836Z"
+    },
+    "furtherReadingLinks": "both sportsmedicine.tw article URLs returned HTTP 200 when checked",
+    "dependencies": "unchanged package and lock",
+    "environmentAndService": "no new variables, service changes or database migrations"
+  },
+  "workingTreeNote": "With uncommitted files this repository fails content:check, the public preview build and three follow-up unit tests by design. Pre-commit verification therefore ran in a throwaway local copy; the figures above were then re-run on the real commit with a clean tree.",
+  "notDone": [
+    "push",
+    "deployment",
+    "real playback acceptance for the 15 videos",
+    "caption review",
+    "physician medical review",
+    "dependency audit re-check"
+  ]
+}
