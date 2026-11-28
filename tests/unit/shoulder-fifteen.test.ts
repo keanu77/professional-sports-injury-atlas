@@ -188,6 +188,8 @@ describe("fifteen owner-authorized shoulder events", () => {
   });
 
   it("links confirmed cuff and labral diagnoses to the site's own articles with caveats", () => {
+    const dislocation =
+      "https://sportsmedicine.tw/content/articles/2024-12-28-運醫-肩膀脫位與腋神經損傷-的核心資訊/";
     const cuff =
       "https://sportsmedicine.tw/content/articles/2026-07-10-復健-退化性旋轉肌撕裂保守治療/";
     const slap =
@@ -197,6 +199,20 @@ describe("fifteen owner-authorized shoulder events", () => {
     expect(urlsFor("kobe-bryant-2015-rotator-cuff")).toEqual([cuff]);
     expect(urlsFor("felix-bautista-2025-right-shoulder")).toEqual([cuff, slap]);
     expect(urlsFor("anthony-volpe-2025-left-shoulder")).toEqual([slap]);
+    // Owner decision 2026-11-29 ("連專文"): labral tears reported with a
+    // dislocation or subluxation also link the SLAP article.
+    expect(urlsFor("jung-hoo-lee-2024-left-shoulder")).toEqual([
+      dislocation,
+      slap,
+    ]);
+    expect(urlsFor("trey-murphy-iii-2025-right-shoulder")).toEqual([
+      dislocation,
+      cuff,
+      slap,
+    ]);
+    expect(urlsFor("jude-bellingham-2025-left-shoulder")).toEqual([
+      dislocation,
+    ]);
     for (const clip of shoulderFifteen.clips) {
       const resources = observationResourcesFor(clip.slug);
       const injury = eventFor(clip).injury;
@@ -207,15 +223,17 @@ describe("fifteen owner-authorized shoulder events", () => {
       ).toBe(true);
       if (resources.some((resource) => resource.url === cuff))
         expect(injury, clip.slug).toContain("旋轉肌袖");
-      if (resources.some((resource) => resource.url === slap)) {
-        expect(injury, clip.slug).toContain("關節唇");
-        // A dislocation-related tear is not presented as a SLAP lesion.
-        expect(`${clip.event} ${injury}`, clip.slug).not.toMatch(
-          /脫臼|半脫位/u,
-        );
-        expect(observationResourceNoteFor(clip.slug), clip.slug).toContain(
-          "沒有說明",
-        );
+      const linksSlap = resources.some((resource) => resource.url === slap);
+      // Every reported labral tear links the article, and nothing else does.
+      expect(linksSlap, clip.slug).toBe(injury.includes("關節唇"));
+      if (linksSlap) {
+        // No source states where the tear is, so none is presented as SLAP.
+        const note = observationResourceNoteFor(clip.slug);
+        expect(note, clip.slug).toContain("沒有說明");
+        if (/脫臼|半脫位/u.test(`${clip.event} ${injury}`)) {
+          expect(resources[0]!.url, clip.slug).toBe(dislocation);
+          expect(note, clip.slug).toContain("不代表屬於 SLAP 型");
+        }
       }
     }
   });
