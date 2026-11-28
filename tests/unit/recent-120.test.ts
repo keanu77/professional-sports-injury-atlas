@@ -25,8 +25,8 @@ describe("the nineteen recent cases", () => {
   });
   it("adds distinct dated cases with matching reports, citations, and discovery metadata", () => {
     expect(recent120.clips).toHaveLength(19);
-    expect(allObservationClips).toHaveLength(196);
-    expect(eventUpdates.entries).toHaveLength(203);
+    expect(allObservationClips).toHaveLength(211);
+    expect(eventUpdates.entries).toHaveLength(218);
     for (const clip of recent120.clips) {
       const update = eventUpdateFor(clip.slug, clip.videoUrl, clip.eventDate)!;
       expect(update, clip.slug).toBeDefined();

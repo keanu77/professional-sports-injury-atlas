@@ -53,6 +53,13 @@ export const ATHLETE_SEARCH_ALIASES = [
   { name: "Manny Pacquiao", aliases: ["帕奎奧"] },
   { name: "Drew Brees", aliases: ["布里斯", "德魯布里斯"] },
   { name: "JuJu Watkins", aliases: ["Watkins", "沃特金斯"] },
+  { name: "Fernando Tatis Jr.", aliases: ["Tatis", "塔提斯"] },
+  {
+    name: "李政厚 Jung Hoo Lee",
+    aliases: ["Jung Hoo Lee", "李政厚", "이정후"],
+  },
+  { name: "Jude Bellingham", aliases: ["Bellingham", "貝林厄姆"] },
+  { name: "Maria Sharapova", aliases: ["Sharapova", "莎拉波娃"] },
 ] as const;
 
 const athleteAliasesByName = new Map(
@@ -77,6 +84,8 @@ export const INJURY_SEARCH_SYNONYMS = [
   ["meniscus", "半月板"],
   ["hamstring", "hamstrings", "腿後肌", "腿後肌群"],
   ["concussion", "腦震盪"],
+  ["labrum", "labral", "關節唇", "盂唇"],
+  ["rotator cuff", "旋轉肌袖", "旋轉肌"],
 ] as const;
 
 export function injurySearchAliases(attributedInjury: string): string {

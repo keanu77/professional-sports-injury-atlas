@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "decision": "shoulder-fifteen-2026-11-29",
+  "checkedAt": "2026-11-28",
+  "entries": [
+    {
+      "slug": "fernando-tatis-jr-2021-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=2K1W60MS_eA",
+      "eventDate": "2021-04-05",
+      "injury": "MLB.com 報導，引用教士總管 A.J. Preller 說明。左肩半脫位，檢查顯示關節唇部分撕裂。",
+      "returnDate": null,
+      "returnSummary": "球團當時判斷不需手術，以休息與復健處理；ESPN 報導他於 2021-04-16 自傷兵名單啟用，本筆未另核定出賽紀錄。",
+      "context": "第三方解說中的推測須和球團確認資訊分開；自傷兵名單啟用不代表肩關節已完全恢復，影片不能取代臨床檢查。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "MLB.com 報導，引用教士總管 A.J. Preller 說明。左肩半脫位，檢查顯示關節唇部分撕裂。",
+          "sourceIndexes": [1, 2]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Brian Sutterer MD 在事發當天發布的第三方解說；頻道說明提到會回看揮棒受傷畫面並討論可能的鑑別診斷。左肩半脫位與關節唇部分撕裂以隔日球團說明為依據；解說者不是本案治療醫師，影片發布時 MRI 結果尚未公布。",
+          "sourceIndexes": [1, 2, 3, 4]
+        },
+        "limitation": "第三方解說中的推測須和球團確認資訊分開；自傷兵名單啟用不代表肩關節已完全恢復，影片不能取代臨床檢查。"
+      },
+      "timeline": [
+        {
+          "date": "2021-04-05",
+          "title": "揮棒後退場",
+          "text": "對巨人第三局揮棒後倒地，球團公布為左肩半脫位，隔日安排 MRI。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2021-04-06",
+          "title": "檢查結果與傷兵名單",
+          "text": "MRI 等檢查顯示關節唇部分撕裂；球團表示預期不需手術，並將他列入 10 天傷兵名單。",
+          "sourceIndexes": [2]
+        },
+        {
+          "date": "2021-04-16",
+          "title": "自傷兵名單啟用",
+          "text": "ESPN 報導教士在對道奇的系列賽前將他啟用。",
+          "sourceIndexes": [3]
+        }
+      ],
+      "sources": [
+        {
+          "title": "MLB.com：Tatis 揮棒後左肩半脫位",
+          "url": "https://www.mlb.com/padres/news/fernando-tatis-jr-injured-on-strikeout",
+          "publishedAt": "2021-04-06"
+        },
+        {
+          "title": "MLB.com：Tatis 進傷兵名單，預期不需手術",
+          "url": "https://www.mlb.com/padres/news/fernando-tatis-jr-goes-on-injured-list",
+          "publishedAt": "2021-04-06"
+        },
+        {
+          "title": "ESPN：教士將 Tatis 自傷兵名單啟用",
+          "url": "https://www.espn.com/mlb/story/_/id/31272004/san-diego-padres-activate-star-shortstop-fernando-tatis-jr-shoulder-10-day-injured-list",
+          "publishedAt": "2021-04-16"
+        },
+        {
+          "title": "Fernando Tatis Injures Shoulder on POWERFUL Swing - Doctor Reacts and Explains Injury",
+          "url": "https://www.youtube.com/watch?v=2K1W60MS_eA",
+          "publishedAt": "2021-04-05"
+        }
+      ]
+    },
+    {
+      "slug": "jung-hoo-lee-2024-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=5PTXP0UdHpQ",
+      "eventDate": "2024-05-12",
+      "injury": "MLB.com 報導，引用巨人球團公告。左肩脫臼合併關節唇撕裂。",
+      "returnDate": null,
+      "returnSummary": "球團預估術後約六個月復健；本筆未核定實際回場日。",
+      "context": "新聞報導不能單獨證明脫臼方向、關節唇撕裂範圍或實際恢復日數；復健預估不是回場承諾。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "MLB.com 報導，引用巨人球團公告。左肩脫臼合併關節唇撕裂。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "韓國聯合新聞 TV 的短篇韓語新聞；頻道說明提到李政厚將接受左肩關節唇手術、2024 年不再出賽，並指出這是 2018 年後第二次肩部手術。受傷經過、MRI 與第二意見依 MLB.com 整理；新聞片段不能單獨用來判定脫臼方向或撕裂範圍。",
+          "sourceIndexes": [1, 2]
+        },
+        "limitation": "新聞報導不能單獨證明脫臼方向、關節唇撕裂範圍或實際恢復日數；復健預估不是回場承諾。"
+      },
+      "timeline": [
+        {
+          "date": "2024-05-12",
+          "title": "守備撞牆",
+          "text": "對紅人比賽第一局守備時撞上中外野牆，左肩脫臼。",
+          "sourceIndexes": [1, 2]
+        },
+        {
+          "date": "2024-05-17",
+          "title": "球團宣布手術",
+          "text": "MRI 顯示關節內結構性損傷，經 Neal ElAttrache 醫師第二意見後，球團宣布將接受關節唇修補手術，本季結束。",
+          "sourceIndexes": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "MLB.com：李政厚將接受左肩手術，2024 球季結束",
+          "url": "https://www.mlb.com/news/jung-hoo-lee-shoulder-surgery-out-for-2024-season",
+          "publishedAt": "2024-05-17"
+        },
+        {
+          "title": "샌프란시스코 이정후, 어깨 수술 받고 시즌 아웃 / 연합뉴스TV (YonhapnewsTV)",
+          "url": "https://www.youtube.com/watch?v=5PTXP0UdHpQ",
+          "publishedAt": "2024-05-17"
+        }
+      ]
+    },
+    {
+      "slug": "ja-morant-2024-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=BVM1vgZE52Y",
+      "eventDate": "2024-01-06",
+      "injury": "灰熊球團醫療公告。右肩半脫位，MRI 顯示關節唇撕裂。",
+      "returnDate": null,
+      "returnSummary": "球團公告將接受季末手術，預期於 2024-25 球季前恢復；本筆未核定實際回場日。",
+      "context": "第三方解說中的機轉與術式推測須和球團確認資訊分開；球團的恢復預期不是回場承諾。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "灰熊球團醫療公告。右肩半脫位，MRI 顯示關節唇撕裂。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Brian Sutterer MD 在球團公告當天發布的第三方解說，主題是 Morant 因關節唇撕裂將接受季末手術。右肩半脫位、MRI 結果與手術安排以灰熊公告為依據；解說者不是本案治療醫師，不能由影片確認撕裂位置、術式或個人回場日。",
+          "sourceIndexes": [1, 2]
+        },
+        "limitation": "第三方解說中的機轉與術式推測須和球團確認資訊分開；球團的恢復預期不是回場承諾。"
+      },
+      "timeline": [
+        {
+          "date": "2024-01-06",
+          "title": "訓練中右肩半脫位",
+          "text": "球團公告指出在週六的訓練中發生右肩半脫位。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2024-01-08",
+          "title": "球團宣布季末手術",
+          "text": "持續痠痛與不穩定後接受 MRI，顯示關節唇撕裂；球團宣布將接受季末手術。",
+          "sourceIndexes": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Grizzlies：2024-01-08 Morant 醫療公告",
+          "url": "https://www.nba.com/grizzlies/news/memphis-grizzlies-medical-update-010823",
+          "publishedAt": "2024-01-08"
+        },
+        {
+          "title": "Ja Morant SEASON ENDING Shoulder Surgery! Doctor Reacts",
+          "url": "https://www.youtube.com/watch?v=BVM1vgZE52Y",
+          "publishedAt": "2024-01-08"
+        }
+      ]
+    },
+    {
+      "slug": "jalen-johnson-2025-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=DtKN0EP8wRw",
+      "eventDate": "2025-01-23",
+      "injury": "美聯社報導，引用老鷹球團公告。左肩關節唇撕裂。",
+      "returnDate": null,
+      "returnSummary": "美聯社當時報導預期可趕上 2025-26 球季；本筆未核定首次回場日。",
+      "context": "球隊製作的回顧呈現的是個別球員的復健經過；報導中的恢復預期不是回場承諾，影片不能取代臨床檢查。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "美聯社報導，引用老鷹球團公告。左肩關節唇撕裂。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "老鷹官方發布的回顧短片；頻道說明提到內容涵蓋 Johnson 自 2025 年 1 月季末肩傷後的復健過程，並訪問本人、醫療團隊與隊友。左肩關節唇撕裂與手術安排依美聯社引述的球團公告；球隊製作的回顧不能取代醫療紀錄，也不代表其他人適用相同時程。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "球隊製作的回顧呈現的是個別球員的復健經過；報導中的恢復預期不是回場承諾，影片不能取代臨床檢查。"
+      },
+      "timeline": [
+        {
+          "date": "2025-01-23",
+          "title": "對暴龍比賽受傷",
+          "text": "主場對暴龍比賽第二節對 Scottie Barnes 犯規時左肩受傷，隨即離場。",
+          "sourceIndexes": [1, 2]
+        },
+        {
+          "date": "2025-01-29",
+          "title": "球團宣布手術",
+          "text": "老鷹宣布左肩關節唇撕裂，將於隔週由 Kyle Hammond 醫師手術，本季結束。",
+          "sourceIndexes": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "美聯社（FOX Sports 刊載）：Jalen Johnson 左肩關節唇撕裂將手術",
+          "url": "https://www.foxsports.com/articles/nba/hawks-forward-jalen-johnson-to-have-seasonending-shoulder-surgery-on-torn-labrum",
+          "publishedAt": "2025-01-29"
+        },
+        {
+          "title": "NBA.com：Jalen Johnson 肩傷，本季報銷",
+          "url": "https://www.nba.com/news/atlanta-hawks-jalen-johnson-shoulder-out-for-season",
+          "publishedAt": "2025-01-29"
+        },
+        {
+          "title": "Inside Jalen Johnson's journey from season-ending injury to NBA All Star | Taking Flight",
+          "url": "https://www.youtube.com/watch?v=DtKN0EP8wRw",
+          "publishedAt": "2026-02-02"
+        }
+      ]
+    },
+    {
+      "slug": "jude-bellingham-2025-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=eT3zsnf2O5U",
+      "eventDate": null,
+      "injury": "皇家馬德里醫療公告。左肩復發性脫臼，已接受手術。",
+      "returnDate": null,
+      "returnSummary": "球團公告術後先復健再恢復訓練，未公布回場日；本筆未核定實際回場日。",
+      "context": "本人紀錄片呈現的是個人經驗與選擇，不能推論其他人的手術時機；公告未說明關節唇或骨性損傷，影片不能取代臨床檢查。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "皇家馬德里醫療公告。左肩復發性脫臼，已接受手術。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Bellingham 本人頻道發布的手術紀錄短片。頻道說明提到片中回顧傷勢最早發生在效力多特蒙德時期、之後多次肩關節脫臼，以及手術延到 2025 年夏天的原因。左肩復發性脫臼與手術日期依皇家馬德里醫療公告；公告沒有列出受損結構或術式，本頁不補寫。",
+          "sourceIndexes": [1, 2]
+        },
+        "limitation": "本人紀錄片呈現的是個人經驗與選擇，不能推論其他人的手術時機；公告未說明關節唇或骨性損傷，影片不能取代臨床檢查。"
+      },
+      "timeline": [
+        {
+          "date": "2025-07-16",
+          "title": "左肩手術",
+          "text": "皇家馬德里公告當天完成左肩復發性脫臼手術，由 Manuel Leyes 與 Andrew Wallace 醫師執行，之後進入復健。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2026-03-25",
+          "title": "本人發布手術紀錄",
+          "text": "本人頻道發布手術與傷勢回顧影片。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Real Madrid：2025-07-16 Bellingham 醫療公告",
+          "url": "https://www.realmadrid.com/en-US/news/football/first-team/medical-reports/parte-medico-de-bellingham-16-07-2025",
+          "publishedAt": "2025-07-16"
+        },
+        {
+          "title": "Jude - Under The Knife",
+          "url": "https://www.youtube.com/watch?v=eT3zsnf2O5U",
+          "publishedAt": "2026-03-25"
+        }
+      ]
+    },
+    {
+      "slug": "tj-dillashaw-2022-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=32_dE_nWRj4",
+      "eventDate": "2022-10-22",
+      "injury": "ESPN 賽事報導與後續訪問。左肩於第一回合脫臼，本人表示備戰期間已多次脫臼。",
+      "returnDate": null,
+      "returnSummary": "ESPN 報導他將接受左肩手術，是 2019 年以來第三次肩部手術；本筆未核定手術結果或回場。",
+      "context": "本人說法是對傷勢經過的自述，不等於影像診斷；帶傷出賽是個人與團隊的決定，不能視為一般建議。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "ESPN 賽事報導與後續訪問。左肩於第一回合脫臼，本人表示備戰期間已多次脫臼。",
+          "sourceIndexes": [1, 2]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "UFC 官方發布的賽後八角籠訪問，Dillashaw 落敗後接受 Daniel Cormier 訪問。ESPN 報導他在賽後表示 4 月傷到肩膀、備戰期間脫臼可能多達 20 次；左肩於第一回合脫臼、第二回合再次脫出依 ESPN 報導，訪問片段本身不是受傷瞬間。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "本人說法是對傷勢經過的自述，不等於影像診斷；帶傷出賽是個人與團隊的決定，不能視為一般建議。"
+      },
+      "timeline": [
+        {
+          "date": "2022-10-22",
+          "title": "UFC 280 比賽中脫臼",
+          "text": "對 Aljamain Sterling 的冠軍戰第一回合左肩脫出，回合間由教練復位；第二回合 3 分 44 秒遭 TKO。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2022-10-27",
+          "title": "宣布將手術",
+          "text": "ESPN 報導他將接受左肩手術，當時尚未排定日期。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "ESPN：Sterling 擊敗帶傷的 Dillashaw 衛冕",
+          "url": "https://www.espn.com/mma/story/_/id/34855244/aljamain-sterling-bests-hobbled-tj-dillashaw-via-tko-retain-ufc-bantamweight-title",
+          "publishedAt": "2022-10-22"
+        },
+        {
+          "title": "ESPN：Dillashaw 將接受肩部手術",
+          "url": "https://www.espn.com/mma/story/_/id/34890060/tj-dillashaw-shoulder-surgery-intends-fight-again",
+          "publishedAt": "2022-10-27"
+        },
+        {
+          "title": "TJ Dillashaw Octagon Interview | UFC 280",
+          "url": "https://www.youtube.com/watch?v=32_dE_nWRj4",
+          "publishedAt": "2022-10-22"
+        }
+      ]
+    },
+    {
+      "slug": "anthony-volpe-2025-left-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=o5iKyRzpurk",
+      "eventDate": "2025-05-03",
+      "injury": "CBS Sports 報導，引用洋基總教練 Aaron Boone 說明。左肩關節唇撕裂，季後手術修補。",
+      "returnDate": null,
+      "returnSummary": "受傷後未進傷兵名單並持續出賽，2025-10-14 手術；報導指出術後六個月內不得撲球，本筆未核定回場日。",
+      "context": "帶傷出賽是球員與球團的個別決定，不代表關節唇撕裂可以比照處理；媒體報導不能取代臨床檢查。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "CBS Sports 報導，引用洋基總教練 Aaron Boone 說明。左肩關節唇撕裂，季後手術修補。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "New York Post Sports 的短篇報導；頻道說明提到洋基公布 Volpe 在 5 月 3 日一次撲接後左肩關節唇部分撕裂、之後數度再度受傷。手術與術後限制依 CBS Sports 報導；媒體短片不能單獨用來判定撕裂位置或受傷當下的關節狀態。",
+          "sourceIndexes": [1, 2]
+        },
+        "limitation": "帶傷出賽是球員與球團的個別決定，不代表關節唇撕裂可以比照處理；媒體報導不能取代臨床檢查。"
+      },
+      "timeline": [
+        {
+          "date": "2025-05-03",
+          "title": "守備時左肩受傷",
+          "text": "一次守備動作中感到肩膀有啪的一聲，之後接受影像檢查，沒有進傷兵名單。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2025-07",
+          "title": "明星賽期間注射",
+          "text": "球團後來說明他在 7 月明星賽休兵期間接受可體松注射。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2025-10-14",
+          "title": "關節唇手術",
+          "text": "總教練 Boone 於 10 月 16 日確認他已在該週二接受左肩關節唇修補手術。",
+          "sourceIndexes": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "CBS Sports：Volpe 左肩關節唇手術，可能趕不上 2026 開季",
+          "url": "https://www.cbssports.com/mlb/news/anthony-volpe-injury-yankees-shortstop-undergoes-shoulder-surgery-to-repair-torn-labrum-per-report",
+          "publishedAt": "2025-10-16"
+        },
+        {
+          "title": "Yankees reveal Anthony Volpe suffered a left shoulder injury on this play back in May",
+          "url": "https://www.youtube.com/watch?v=o5iKyRzpurk",
+          "publishedAt": "2025-09-11"
+        }
+      ]
+    },
+    {
+      "slug": "drew-brees-2005-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=hyVA3dDckCY",
+      "eventDate": "2005-12-31",
+      "injury": "美聯社 2006 年報導。右肩脫臼，MRI 確認關節唇撕裂並接受關節鏡手術。",
+      "returnDate": null,
+      "returnSummary": "美聯社當時報導預計四個月後開始投擲並趕上訓練營；本筆未核定實際回場日。",
+      "context": "事後訪談是本人回憶，細節可能與當時紀錄不同；當年的復健預估不是一般時程。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "美聯社 2006 年報導。右肩脫臼，MRI 確認關節唇撕裂並接受關節鏡手術。",
+          "sourceIndexes": [1, 2]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Podcast 節目 Bussin' With The Boys 的本人訪談片段；頻道說明提到 Brees 談在電光隊肩傷後的手術類型與復健過程。右肩脫臼、關節唇撕裂與 James Andrews 醫師手術依 2006 年美聯社報導；多年後的回憶訪談不能取代當時的醫療紀錄。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "事後訪談是本人回憶，細節可能與當時紀錄不同；當年的復健預估不是一般時程。"
+      },
+      "timeline": [
+        {
+          "date": "2005-12-31",
+          "title": "撲搶掉球時受傷",
+          "text": "主場對野馬比賽中試圖撲回自己的掉球，被 Gerard Warren 壓住，投擲側的右肩脫臼。",
+          "sourceIndexes": [1, 2]
+        },
+        {
+          "date": "2006-01-01",
+          "title": "MRI 確認",
+          "text": "MRI 確認關節唇撕裂，本人表示希望盡快手術。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2006-01-05",
+          "title": "關節鏡手術",
+          "text": "由 James Andrews 醫師進行關節鏡手術，修補右肩關節唇。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "美聯社（Patriots.com 刊載）：Brees 關節唇撕裂需手術",
+          "url": "https://www.patriots.com/news/brees-needs-surgery-on-torn-labrum-94076",
+          "publishedAt": "2006-01-02"
+        },
+        {
+          "title": "美聯社（Patriots.com 刊載）：Brees 完成肩部手術",
+          "url": "https://www.patriots.com/news/chargers-qb-brees-has-shoulder-surgery-94006",
+          "publishedAt": "2006-01-05"
+        },
+        {
+          "title": "Drew Brees Talks Coming Back From Near CAREER-ENDING Shoulder Surgery With Chargers | Bussin'",
+          "url": "https://www.youtube.com/watch?v=hyVA3dDckCY",
+          "publishedAt": "2025-10-21"
+        }
+      ]
+    },
+    {
+      "slug": "kobe-bryant-2015-rotator-cuff",
+      "videoUrl": "https://www.youtube.com/watch?v=5fPZQrZwxOo",
+      "eventDate": "2015-01-21",
+      "injury": "湖人球團公告。右肩旋轉肌袖撕裂。",
+      "returnDate": null,
+      "returnSummary": "2015-01-28 手術，美聯社報導預估約九個月恢復；本筆未核定實際回場日。",
+      "context": "紀錄短片呈現的是得知診斷的片段，不能取代完整病程；恢復預估不是回場承諾。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "湖人球團公告。右肩旋轉肌袖撕裂。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "The Players' Tribune 發布的短片；頻道說明寫明內容是 Kobe Bryant 得知肩傷診斷的過程。右肩旋轉肌袖撕裂與手術安排以湖人公告及美聯社報導為依據；短片不是受傷瞬間，也不能用來判定撕裂大小或受傷多久。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "紀錄短片呈現的是得知診斷的片段，不能取代完整病程；恢復預估不是回場承諾。"
+      },
+      "timeline": [
+        {
+          "date": "2015-01-21",
+          "title": "對鵜鶘比賽受傷",
+          "text": "在紐奧良對鵜鶘的比賽中傷到右肩；美聯社報導是在灌籃時受傷。",
+          "sourceIndexes": [1, 2]
+        },
+        {
+          "date": "2015-01-26",
+          "title": "球團公告診斷",
+          "text": "Neal ElAttrache 醫師檢查後確認先前的旋轉肌袖撕裂診斷，並排定手術。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2015-01-28",
+          "title": "手術",
+          "text": "由 Neal ElAttrache 與 Steve Lombardo 醫師完成右肩旋轉肌袖修補，預估約九個月恢復。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lakers：2015-01-26 Kobe Bryant 傷勢公告",
+          "url": "https://www.nba.com/lakers/releases/150126kobebryant_injuryupdate",
+          "publishedAt": "2015-01-26"
+        },
+        {
+          "title": "美聯社（Sports Illustrated 刊載）：Kobe Bryant 手術，預估缺席九個月",
+          "url": "https://www.si.com/nba/2015/01/28/ap-bkn-lakers-bryant",
+          "publishedAt": "2015-01-28"
+        },
+        {
+          "title": "Kobe Bryant: \"OK\" (The Process) | The Players' Tribune",
+          "url": "https://www.youtube.com/watch?v=5fPZQrZwxOo",
+          "publishedAt": "2015-01-24"
+        }
+      ]
+    },
+    {
+      "slug": "trey-murphy-iii-2025-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=iga4XRyd71Y",
+      "eventDate": "2025-03-17",
+      "injury": "NBA.com 報導，引用鵜鶘球團聲明。右肩關節唇撕裂與旋轉肌袖部分撕裂。",
+      "returnDate": null,
+      "returnSummary": "2025-03-26 手術修補關節唇；本筆未核定實際回場日。",
+      "context": "媒體日訪談是本人說法，不等於醫療紀錄；球團公告的手術只提到關節唇修補，旋轉肌袖部分撕裂的處理方式沒有公布。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "NBA.com 報導，引用鵜鶘球團聲明。右肩關節唇撕裂與旋轉肌袖部分撕裂。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "紐奧良地方電視台 WGNO 發布的季前媒體日訪談，標題提到 Murphy 談克服傷勢與新球季。右肩關節唇撕裂、旋轉肌袖部分撕裂與手術依 NBA.com 與鵜鶘公告；這支影片沒有可核對的字幕，本頁不引述片中細節。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "媒體日訪談是本人說法，不等於醫療紀錄；球團公告的手術只提到關節唇修補，旋轉肌袖部分撕裂的處理方式沒有公布。"
+      },
+      "timeline": [
+        {
+          "date": "2025-03-17",
+          "title": "對活塞比賽受傷",
+          "text": "對活塞比賽第一節右肩脫臼。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2025-03-18",
+          "title": "球團公布診斷",
+          "text": "鵜鶘宣布右肩關節唇撕裂與旋轉肌袖部分撕裂，本季結束。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2025-03-26",
+          "title": "手術",
+          "text": "由 Neal ElAttrache 醫師在洛杉磯修補右肩關節唇。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "NBA.com：Trey Murphy III 關節唇撕裂，本季報銷",
+          "url": "https://www.nba.com/news/pelicans-forward-trey-murphy-iii-torn-labrum-out-for-season",
+          "publishedAt": "2025-03-18"
+        },
+        {
+          "title": "Pelicans：2025-03-26 Trey Murphy III 手術公告",
+          "url": "https://www.nba.com/pelicans/news/trey-murphy-iii-injury-update-successful-surgery",
+          "publishedAt": "2025-03-26"
+        },
+        {
+          "title": "WATCH: Trey Murphy talks overcoming injury, veteran leadership and previews season at Pelicans Media",
+          "url": "https://www.youtube.com/watch?v=iga4XRyd71Y",
+          "publishedAt": "2025-09-23"
+        }
+      ]
+    },
+    {
+      "slug": "paul-george-2019-shoulders",
+      "videoUrl": "https://www.youtube.com/watch?v=ZIZamcQEXRs",
+      "eventDate": null,
+      "injury": "NBA.com 刊載美聯社報導，引用雷霆球團聲明。右肩肌腱部分撕裂手術，另接受左肩關節唇小撕裂手術。",
+      "returnDate": null,
+      "returnSummary": "球團當時表示開季前再評估；影片標題提到快艇首戰，本筆未核定實際回場日。",
+      "context": "球團公告與第三方解說的用語不同，閱讀時要分開；兩側肩膀是不同傷勢，不能合併成同一診斷。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "NBA.com 刊載美聯社報導，引用雷霆球團聲明。右肩肌腱部分撕裂手術，另接受左肩關節唇小撕裂手術。",
+          "sourceIndexes": [1, 2]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Brian Sutterer MD 在 George 快艇首戰後發布的第三方回顧；頻道說明提到他缺席開季是因為兩次肩部手術，並回顧上季後段的右肩傷勢。球團公告寫的是右肩肌腱部分撕裂，旋轉肌袖是解說者的用語；解說者聲明未曾診治當事人，不能由影片確認撕裂位置或術式。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "球團公告與第三方解說的用語不同，閱讀時要分開；兩側肩膀是不同傷勢，不能合併成同一診斷。"
+      },
+      "timeline": [
+        {
+          "date": "2019-05-07",
+          "title": "右肩手術",
+          "text": "雷霆宣布完成右肩肌腱部分撕裂手術，並預告數週內處理左肩關節唇小撕裂。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2019-06-11",
+          "title": "左肩手術",
+          "text": "完成左肩關節唇小撕裂修補，球團表示恢復時程不變。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "NBA.com：Westbrook 與 George 接受手術",
+          "url": "https://www.nba.com/news/westbrook-george-opt-surgery",
+          "publishedAt": "2019-05-07"
+        },
+        {
+          "title": "NBA.com：Paul George 完成左肩手術",
+          "url": "https://www.nba.com/news/paul-george-undergoes-successful-surgery-left-shoulder",
+          "publishedAt": "2019-06-11"
+        },
+        {
+          "title": "Paul George Makes Clippers Debut! Doctor Looks Back on Rotator Cuff Tear and Surgery!",
+          "url": "https://www.youtube.com/watch?v=ZIZamcQEXRs",
+          "publishedAt": "2019-11-14"
+        }
+      ]
+    },
+    {
+      "slug": "derek-carr-2025-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=KOHoIJ7FPYY",
+      "eventDate": null,
+      "injury": "美聯社報導，引用聖徒球團公告。右肩關節唇撕裂，旋轉肌袖有明顯退化性變化。",
+      "returnDate": null,
+      "returnSummary": "球團公告指出手術會影響整個 2025 球季且無法保證恢復原有水準；本人於 2025-05-10 宣布退休，沒有回場紀錄。",
+      "context": "是否手術與是否退休是個人在特定職業條件下的決定，不能類推到一般患者；訪談不能取代臨床評估。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "美聯社報導，引用聖徒球團公告。右肩關節唇撕裂，旋轉肌袖有明顯退化性變化。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "The Dan Patrick Show 的本人訪談片段；頻道說明提到 Carr 談放棄剩餘合約、從 NFL 退休的決定。右肩關節唇撕裂與旋轉肌袖退化性變化依美聯社引述的球團公告；訪談是退休數月後的本人說法，不能由影片確認影像結果或手術適應症。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "是否手術與是否退休是個人在特定職業條件下的決定，不能類推到一般患者；訪談不能取代臨床評估。"
+      },
+      "timeline": [
+        {
+          "date": "2025-05-10",
+          "title": "宣布退休",
+          "text": "聖徒公告右肩關節唇撕裂與旋轉肌袖明顯退化性變化；休賽季加強訓練時投擲側肩膀出現疼痛，注射與復健後仍需手術才可能完全恢復，Carr 決定退休。",
+          "sourceIndexes": [1, 2]
+        },
+        {
+          "date": "2025-09-11",
+          "title": "本人受訪",
+          "text": "在節目中談退休的決定。",
+          "sourceIndexes": [3]
+        }
+      ],
+      "sources": [
+        {
+          "title": "美聯社（FOX Sports 刊載）：Derek Carr 因右肩傷勢退休",
+          "url": "https://www.foxsports.com/articles/nfl/saints-qb-derek-carr-is-retiring-because-of-significant-degenerative-changes-to-his-right-shoulder",
+          "publishedAt": "2025-05-10"
+        },
+        {
+          "title": "NFL.com：Derek Carr 因肩傷退休",
+          "url": "https://www.nfl.com/news/saints-qb-derek-carr-to-retire-from-nfl-after-dealing-with-shoulder-injury",
+          "publishedAt": "2025-05-10"
+        },
+        {
+          "title": "Derek Carr Discusses Decision To Walk Away From $30 Million And Retire From NFL | 9/11/25",
+          "url": "https://www.youtube.com/watch?v=KOHoIJ7FPYY",
+          "publishedAt": "2025-09-11"
+        }
+      ]
+    },
+    {
+      "slug": "felix-bautista-2025-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=tU0l8TNwUyQ",
+      "eventDate": null,
+      "injury": "MLB.com 報導。右肩旋轉肌袖撕裂與關節唇撕裂，已接受手術。",
+      "returnDate": null,
+      "returnSummary": "2025-08-19 手術，球團預估至少缺席 12 個月；2026-09-19 自傷兵名單啟用，首次登板日未在本筆核定。",
+      "context": "職業投手的手術與回場時程不能類推到一般患者；回到比賽不代表肩關節功能已完全恢復。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "MLB.com 報導。右肩旋轉肌袖撕裂與關節唇撕裂，已接受手術。",
+          "sourceIndexes": [1]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "金鶯轉播單位 MASN 的本人訪談；頻道說明提到 Bautista 在節目中回顧重返大聯盟投手丘。右肩旋轉肌袖與關節唇撕裂、手術與歸隊日期依 MLB.com 報導；訪談是回場後的本人說法，不能由影片確認撕裂範圍或球速恢復程度。",
+          "sourceIndexes": [1, 2, 3]
+        },
+        "limitation": "職業投手的手術與回場時程不能類推到一般患者；回到比賽不代表肩關節功能已完全恢復。"
+      },
+      "timeline": [
+        {
+          "date": "2025-07-23",
+          "title": "熱身時肩部不適",
+          "text": "在克里夫蘭熱身時告知球隊無法登板，之後多次 MRI 顯示右肩發炎。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2025-08-19",
+          "title": "手術",
+          "text": "由 Neal ElAttrache 醫師在洛杉磯修補旋轉肌袖與關節唇撕裂，預估至少缺席 12 個月。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2026-09-19",
+          "title": "自傷兵名單啟用",
+          "text": "金鶯在對釀酒人的比賽前將他自傷兵名單啟用。",
+          "sourceIndexes": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "MLB.com：Bautista 接受旋轉肌袖與關節唇手術",
+          "url": "https://www.mlb.com/news/felix-bautista-rotator-cuff-labrum-surgery",
+          "publishedAt": "2025-08-21"
+        },
+        {
+          "title": "MLB.com：Bautista 自傷兵名單啟用",
+          "url": "https://www.mlb.com/orioles/news/felix-bautista-returns-to-orioles-bullpen-2026",
+          "publishedAt": "2026-09-19"
+        },
+        {
+          "title": "The Mountain on coming back from major shoulder surgery",
+          "url": "https://www.youtube.com/watch?v=tU0l8TNwUyQ",
+          "publishedAt": "2026-09-21"
+        }
+      ]
+    },
+    {
+      "slug": "maria-sharapova-2008-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=IPmzvzH2td0",
+      "eventDate": null,
+      "injury": "美聯社 2008 年報導與 Tennis.com 2012 年報導。右肩旋轉肌袖肌腱撕裂，2008 年 10 月手術。",
+      "returnDate": null,
+      "returnSummary": "2008 年賽季提前結束；Tennis.com 於 2012 年報導她表示手術後的肩膀狀況良好，本筆未核定復出日期。",
+      "context": "本人回顧是個人經驗，不能推論其他人的治療選擇；報導對撕裂程度的描述前後不同，本頁不判定。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "美聯社 2008 年報導與 Tennis.com 2012 年報導。右肩旋轉肌袖肌腱撕裂，2008 年 10 月手術。",
+          "sourceIndexes": [1, 3]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Sharapova 本人頻道於 2014 年發布的短片，標題是肩傷背後的故事；影片沒有文字說明，本頁未核對片中內容。右肩旋轉肌袖肌腱撕裂依 2008 年美聯社報導，2008 年 10 月手術依 Tennis.com 2012 年報導；多年後的回顧不能取代當時的醫療紀錄。",
+          "sourceIndexes": [1, 2, 3, 4]
+        },
+        "limitation": "本人回顧是個人經驗，不能推論其他人的治療選擇；報導對撕裂程度的描述前後不同，本頁不判定。"
+      },
+      "timeline": [
+        {
+          "date": "2008-08-01",
+          "title": "退出奧運與美網",
+          "text": "本人在網站表示右肩傷勢將使她缺席北京奧運與美網，當時認為可能不需手術。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2008-10-02",
+          "title": "賽季結束",
+          "text": "WTA 宣布她因右肩傷勢缺席 2008 年剩餘賽事；報導提到檢查顯示她自 4 月起帶著旋轉肌袖中度撕裂出賽。",
+          "sourceIndexes": [2]
+        },
+        {
+          "date": "2008-10",
+          "title": "手術",
+          "text": "Tennis.com 日後報導她在 2008 年 10 月接受肩部手術。",
+          "sourceIndexes": [3]
+        }
+      ],
+      "sources": [
+        {
+          "title": "美聯社（Honolulu Advertiser 刊載）：Sharapova 將缺席美網",
+          "url": "https://archives-new.honoluluadvertiser.com/article/2008/Aug/02/br/hawaii80802002.html",
+          "publishedAt": "2008-08-02"
+        },
+        {
+          "title": "美聯社（Honolulu Advertiser 刊載）：Sharapova 因肩傷結束賽季",
+          "url": "https://archives-new.honoluluadvertiser.com/article/2008/Oct/02/br/hawaii81002002.html",
+          "publishedAt": "2008-10-02"
+        },
+        {
+          "title": "Tennis.com：Sharapova 表示手術後的肩膀已恢復",
+          "url": "https://www.tennis.com/news/articles/sharapova-surgically-repaired-shoulder-healed",
+          "publishedAt": "2012-04-01"
+        },
+        {
+          "title": "The story behind my shoulder injury",
+          "url": "https://www.youtube.com/watch?v=IPmzvzH2td0",
+          "publishedAt": "2014-07-09"
+        }
+      ]
+    },
+    {
+      "slug": "cam-newton-2019-right-shoulder",
+      "videoUrl": "https://www.youtube.com/watch?v=FBHLxiK3wtM",
+      "eventDate": null,
+      "injury": "NFL.com 報導，引用黑豹球團公告。右肩關節鏡手術；同一側肩膀曾於 2017 年修補旋轉肌袖部分撕裂。",
+      "returnDate": null,
+      "returnSummary": "球團公告術後立即開始復健，未公布時程；本筆未核定實際回場日。",
+      "context": "本人 vlog 呈現的是個人經驗；兩次手術的內容不同，不能把 2019 年的手術直接當成旋轉肌袖再撕裂。",
+      "mechanism": {
+        "title": "事件與影片判讀",
+        "summary": {
+          "text": "NFL.com 報導，引用黑豹球團公告。右肩關節鏡手術；同一側肩膀曾於 2017 年修補旋轉肌袖部分撕裂。",
+          "sourceIndexes": [3]
+        },
+        "steps": [
+          "先確認影片發布者、年份與所屬事件。",
+          "將來源報告、影片解說與未確認資訊分開閱讀。"
+        ],
+        "explanation": {
+          "text": "Newton 本人頻道的第一支 vlog；頻道說明提到他對肩膀與職業生涯感到不確定，並帶觀眾進醫院接受手術。影片在球團公告手術兩週後發布，本頁依發布時間與說明判斷片中是 2019 年 1 月的手術，未另行核對。2019 年右肩關節鏡手術與 2017 年旋轉肌袖部分撕裂修補依黑豹官網與 NFL.com；球團沒有公布 2019 年手術的處理項目，本頁不補寫。",
+          "sourceIndexes": [1, 2, 3, 4]
+        },
+        "limitation": "本人 vlog 呈現的是個人經驗；兩次手術的內容不同，不能把 2019 年的手術直接當成旋轉肌袖再撕裂。"
+      },
+      "timeline": [
+        {
+          "date": "2016",
+          "title": "比賽受傷與 MRI",
+          "text": "黑豹官網說明傷勢發生在 2016 球季第 14 週對電光的比賽，隔週 MRI 顯示旋轉肌袖部分撕裂。",
+          "sourceIndexes": [1]
+        },
+        {
+          "date": "2017-03-30",
+          "title": "旋轉肌袖部分撕裂修補",
+          "text": "由隊醫 Pat Connor 完成投擲側肩膀的旋轉肌袖部分撕裂修補。",
+          "sourceIndexes": [2]
+        },
+        {
+          "date": "2019-01-24",
+          "title": "右肩關節鏡手術",
+          "text": "黑豹宣布完成右肩關節鏡手術，同樣由 Pat Connor 執行；NFL.com 指出這是不到兩年內同一側肩膀的第二次手術。",
+          "sourceIndexes": [3]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Panthers：Cam Newton 等人將接受手術",
+          "url": "https://www.panthers.com/news/cam-newton-charles-johnson-damiere-byrd-undergoing-surgery-18669611",
+          "publishedAt": "2017-03-21"
+        },
+        {
+          "title": "NFL.com：Cam Newton 肩部手術後恢復中",
+          "url": "https://www.nfl.com/news/cam-newton-recovering-after-shoulder-surgery-0ap3000000796371",
+          "publishedAt": "2017-03-30"
+        },
+        {
+          "title": "NFL.com：Cam Newton 接受肩部手術",
+          "url": "https://www.nfl.com/news/panthers-cam-newton-undergoes-shoulder-surgery-0ap3000001013126",
+          "publishedAt": "2019-01-24"
+        },
+        {
+          "title": "what's wrong with my shoulder? | Cam Newton Vlogs",
+          "url": "https://www.youtube.com/watch?v=FBHLxiK3wtM",
+          "publishedAt": "2019-02-07"
+        }
+      ]
+    }
+  ]
+}

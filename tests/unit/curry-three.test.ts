@@ -32,13 +32,13 @@ describe("three user-reviewed Curry events", () => {
     expect(allObservationClips.slice(0, 193)).toEqual(
       catalog200ObservationClips,
     );
-    expect(allObservationClips).toHaveLength(196);
+    expect(allObservationClips.slice(193, 196)).toEqual(curryThree.clips);
     const inventory = loadPublicVideoInventory();
-    expect(inventory).toHaveLength(203);
-    expect(new Set(inventory.map((entry) => entry.slug)).size).toBe(203);
-    expect(new Set(inventory.map((entry) => entry.videoUrl)).size).toBe(203);
-    expect(publicVideoIds.size).toBe(202); // one existing MLB source
-    expect(eventUpdates.entries).toHaveLength(203);
+    expect(inventory).toHaveLength(218);
+    expect(new Set(inventory.map((entry) => entry.slug)).size).toBe(218);
+    expect(new Set(inventory.map((entry) => entry.videoUrl)).size).toBe(218);
+    expect(publicVideoIds.size).toBe(217); // one existing MLB source
+    expect(eventUpdates.entries).toHaveLength(218);
     for (const clip of curryThree.clips) {
       expect(inventory.find((entry) => entry.slug === clip.slug)).toMatchObject(
         { videoUrl: clip.videoUrl, path: `/videos/${clip.slug}/` },

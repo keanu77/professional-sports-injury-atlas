@@ -9,11 +9,11 @@ test.beforeEach(() =>
   ),
 );
 
-test("Curry and Chinese aliases find three distinct events within 203 videos", async ({
+test("Curry and Chinese aliases find three distinct events within 218 videos", async ({
   page,
 }) => {
   await page.goto("/?q=柯瑞");
-  await expect(page.locator("[data-discovery-slug]")).toHaveCount(203);
+  await expect(page.locator("[data-discovery-slug]")).toHaveCount(218);
   const cards = page.locator("[data-discovery-slug]:visible");
   await expect(cards).toHaveCount(3);
   const slugs = await cards.evaluateAll((nodes) =>

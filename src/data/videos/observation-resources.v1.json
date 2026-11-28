@@ -121,6 +121,18 @@
       "title": "運動傷害主題總覽",
       "url": "https://sportsmedicine.tw/content/topics/sports-injury/",
       "note": ""
+    },
+    "rotator-cuff": {
+      "kind": "article",
+      "title": "退化性旋轉肌撕裂的保守治療：運動、注射與手術時機",
+      "url": "https://sportsmedicine.tw/content/articles/2026-07-10-復健-退化性旋轉肌撕裂保守治療/",
+      "note": "說明退化性撕裂的一般處置；職業選手的撕裂成因與治療選擇可能不同。"
+    },
+    "slap": {
+      "kind": "article",
+      "title": "SLAP 肩盂唇撕裂：先保守治療，還是準備手術？",
+      "url": "https://sportsmedicine.tw/content/articles/2026-09-07-運醫-slap肩盂唇撕裂/",
+      "note": "SLAP 指關節窩上緣的肩盂唇撕裂；不表示此選手的撕裂屬於這一型。"
     }
   },
   "entries": {
@@ -907,6 +919,66 @@
     "stephen-curry-2026-right-oblique": {
       "resources": ["overview"],
       "note": "主題總覽提供一般運動傷害資訊；腹斜肌撕裂的個人程度與回場時程以球隊後續資料為準，不由其他部位的傷勢類推。"
+    },
+    "fernando-tatis-jr-2021-left-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "jung-hoo-lee-2024-left-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "ja-morant-2024-right-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "jalen-johnson-2025-left-shoulder": {
+      "resources": ["slap"],
+      "note": "延伸閱讀談的是 SLAP 型肩盂唇撕裂；來源沒有說明這位選手的撕裂位置，不代表屬於同一類型或採用相同療程。"
+    },
+    "jude-bellingham-2025-left-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "tj-dillashaw-2022-left-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "anthony-volpe-2025-left-shoulder": {
+      "resources": ["slap"],
+      "note": "延伸閱讀談的是 SLAP 型肩盂唇撕裂；來源沒有說明這位選手的撕裂位置，不代表屬於同一類型或採用相同療程。"
+    },
+    "drew-brees-2005-right-shoulder": {
+      "resources": ["shoulder"],
+      "note": "延伸閱讀說明肩關節脫位的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "kobe-bryant-2015-rotator-cuff": {
+      "resources": ["rotator-cuff"],
+      "note": "延伸閱讀談的是退化性旋轉肌撕裂的保守治療，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "trey-murphy-iii-2025-right-shoulder": {
+      "resources": ["shoulder", "rotator-cuff"],
+      "note": "延伸閱讀提供肩關節脫位與旋轉肌撕裂的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "paul-george-2019-shoulders": {
+      "resources": ["slap"],
+      "note": "延伸閱讀談的是 SLAP 型肩盂唇撕裂；來源沒有說明這位選手的撕裂位置，不代表屬於同一類型或採用相同療程。"
+    },
+    "derek-carr-2025-right-shoulder": {
+      "resources": ["rotator-cuff", "slap"],
+      "note": "延伸閱讀提供旋轉肌撕裂與肩盂唇撕裂的一般背景；來源沒有說明撕裂位置或類型，不代表選手採用相同療程。"
+    },
+    "felix-bautista-2025-right-shoulder": {
+      "resources": ["rotator-cuff", "slap"],
+      "note": "延伸閱讀提供旋轉肌撕裂與肩盂唇撕裂的一般背景；來源沒有說明撕裂位置或類型，不代表選手採用相同療程。"
+    },
+    "maria-sharapova-2008-right-shoulder": {
+      "resources": ["rotator-cuff"],
+      "note": "延伸閱讀談的是退化性旋轉肌撕裂的保守治療，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "cam-newton-2019-right-shoulder": {
+      "resources": ["rotator-cuff"],
+      "note": "延伸閱讀談的是退化性旋轉肌撕裂的保守治療，不代表選手採用相同療程，也不補充來源未確認的診斷。"
     }
   }
 }

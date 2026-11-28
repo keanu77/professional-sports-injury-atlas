@@ -11,6 +11,7 @@ import ribFractureData from "../../data/videos/rib-fracture-three.v1.json";
 import nerveFourData from "../../data/videos/nerve-four.v1.json";
 import catalog200Data from "../../data/videos/catalog-200.v1.json";
 import curryThreeData from "../../data/videos/curry-three.v1.json";
+import shoulderFifteenData from "../../data/videos/shoulder-fifteen.v1.json";
 import data from "../../data/videos/expansion.v1.json";
 import launchData from "../../data/public-launch.v1.json";
 import curationData from "../../data/videos/curation.v1.json";
@@ -1248,9 +1249,78 @@ export const curryThreeSchema = z
     }
   });
 export const curryThree = curryThreeSchema.parse(curryThreeData);
+/** Selected video, sourced event day (null when no single day is sourced) and duration. */
+const shoulderSelections = new Map<
+  string,
+  readonly [videoId: string, eventDate: string | null, seconds: number]
+>([
+  ["fernando-tatis-jr-2021-left-shoulder", ["2K1W60MS_eA", "2021-04-05", 224]],
+  ["jung-hoo-lee-2024-left-shoulder", ["5PTXP0UdHpQ", "2024-05-12", 38]],
+  ["ja-morant-2024-right-shoulder", ["BVM1vgZE52Y", "2024-01-06", 418]],
+  ["jalen-johnson-2025-left-shoulder", ["DtKN0EP8wRw", "2025-01-23", 361]],
+  ["jude-bellingham-2025-left-shoulder", ["eT3zsnf2O5U", null, 412]],
+  ["tj-dillashaw-2022-left-shoulder", ["32_dE_nWRj4", "2022-10-22", 110]],
+  ["anthony-volpe-2025-left-shoulder", ["o5iKyRzpurk", "2025-05-03", 84]],
+  ["drew-brees-2005-right-shoulder", ["hyVA3dDckCY", "2005-12-31", 481]],
+  ["kobe-bryant-2015-rotator-cuff", ["5fPZQrZwxOo", "2015-01-21", 94]],
+  ["trey-murphy-iii-2025-right-shoulder", ["iga4XRyd71Y", "2025-03-17", 667]],
+  ["paul-george-2019-shoulders", ["ZIZamcQEXRs", null, 485]],
+  ["derek-carr-2025-right-shoulder", ["KOHoIJ7FPYY", null, 183]],
+  ["felix-bautista-2025-right-shoulder", ["tU0l8TNwUyQ", null, 223]],
+  ["maria-sharapova-2008-right-shoulder", ["IPmzvzH2td0", null, 86]],
+  ["cam-newton-2019-right-shoulder", ["FBHLxiK3wtM", null, 633]],
+]);
+/** Owner-authorized shoulder batch; sources were checked, no first competitive return was. */
+export const shoulderFifteenSchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("shoulder-fifteen-2026-11-29"),
+    authorizationQuote: z.literal("都放，請你評估根檢查"),
+    exclusionQuote: z.literal("中央社：林哲瑄確定動刀不要放"),
+    eventCheckRef: z.literal(
+      "docs/reviews/2026-11-29-shoulder-integration/event-content-check.json",
+    ),
+    clips: z.array(observationClipSchema).length(15),
+  })
+  .superRefine((value, ctx) => {
+    const prior = [...catalog200ObservationClips, ...curryThree.clips];
+    const slugs = new Set(prior.map((clip) => clip.slug));
+    const ids = new Set([
+      ...prior.map((clip) => clip.videoId),
+      ...[...launchData.cases, ...expansion.cases].map((clip) =>
+        parseYouTubeVideoId(clip.videoUrl),
+      ),
+    ]);
+    for (const clip of value.clips) {
+      const expected = shoulderSelections.get(clip.slug);
+      if (
+        !expected ||
+        clip.videoId !== expected[0] ||
+        clip.eventDate !== expected[1] ||
+        clip.durationSeconds !== expected[2] ||
+        clip.returnDate !== null ||
+        clip.bodyPart !== "肩部" ||
+        clip.provider !== "youtube" ||
+        parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
+        slugs.has(clip.slug) ||
+        ids.has(clip.videoId) ||
+        clip.startSeconds >= clip.durationSeconds ||
+        clip.sources.length === 0
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Invalid shoulder event/video binding: ${clip.slug}`,
+        });
+      }
+      slugs.add(clip.slug);
+      ids.add(clip.videoId);
+    }
+  });
+export const shoulderFifteen = shoulderFifteenSchema.parse(shoulderFifteenData);
 export const allObservationClips: ObservationClip[] = [
   ...catalog200ObservationClips,
   ...curryThree.clips,
+  ...shoulderFifteen.clips,
 ];
 export const expansionEnabled = () =>
   process.env.ATLAS_PUBLIC_LAUNCH === "decision-21";

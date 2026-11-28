@@ -46,11 +46,16 @@ test("finds Chinese aliases and offers an explicit typo suggestion without rewri
   page,
 }) => {
   await page.goto("/?q=柯比");
-  await expect(page.locator(cards)).toHaveCount(1);
-  await expect(page.locator(cards)).toHaveAttribute(
-    "data-discovery-slug",
-    "kobe-bryant-2013-achilles",
-  );
+  await expect(page.locator(cards)).toHaveCount(2);
+  expect(
+    (
+      await page
+        .locator(cards)
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute("data-discovery-slug")),
+        )
+    ).sort(),
+  ).toEqual(["kobe-bryant-2013-achilles", "kobe-bryant-2015-rotator-cuff"]);
   await page.getByRole("searchbox").fill("Kobee");
   await expect(page.locator(cards)).toHaveCount(0);
   await expect(page.getByRole("searchbox")).toHaveValue("Kobee");
@@ -59,7 +64,7 @@ test("finds Chinese aliases and offers an explicit typo suggestion without rewri
     .getByRole("button", { name: "Kobe Bryant", exact: true })
     .click();
   await expect(page.getByRole("searchbox")).toHaveValue("Kobe Bryant");
-  await expect(page.locator(cards)).toHaveCount(1);
+  await expect(page.locator(cards)).toHaveCount(2);
 });
 
 test("shares a custom date range and content sorting, restores history and displays unknown dates explicitly", async ({

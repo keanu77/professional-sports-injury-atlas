@@ -13,6 +13,7 @@ import ribFractureThree from "../../data/videos/rib-fracture-three.v1.json";
 import nerveFour from "../../data/videos/nerve-four.v1.json";
 import catalog200 from "../../data/videos/catalog-200.v1.json";
 import curryThree from "../../data/videos/curry-three.v1.json";
+import shoulderFifteen from "../../data/videos/shoulder-fifteen.v1.json";
 
 /** Shared public allowlist; no research candidates or removed videos. */
 export const publicVideoIds = new Set([
@@ -34,6 +35,7 @@ export const publicVideoIds = new Set([
     ...nerveFour.clips.filter((clip) => clip.provider === "youtube"),
     ...catalog200.clips,
     ...curryThree.clips,
+    ...shoulderFifteen.clips,
   ]
     .filter((entry) => !curation.removedSlugs.includes(entry.slug))
     .map((entry) => entry.videoId),

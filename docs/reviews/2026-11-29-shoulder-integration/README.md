@@ -1,0 +1,56 @@
+# 肩部 15 事件收錄
+
+擁有者指示：「都放，請你評估根檢查」，並追加「中央社：林哲瑄確定動刀不要放」。本輪把 15 個肩關節唇、肩關節不穩定與旋轉肌袖相關事件各自綁定一支 YouTube 影片，加入既有目錄；本機候選由 203 增至 **218**（7 核心案例、211 觀察影片）。原有 203 筆沒有改動。林哲瑄事件與其來源沒有收錄。
+
+這次的事件內容由 AI 助理逐一對照來源頁面，**不是醫師審閱，也不是擁有者逐筆審核**。`event-content-check.json` 的 `checkerIsPhysician` 為 `false`。
+
+## 收錄事件
+
+| 事件                    | 來源所述傷勢                                  | 影片來源與片型                        |
+| ----------------------- | --------------------------------------------- | ------------------------------------- |
+| Fernando Tatis Jr. 2021 | 左肩半脫位，關節唇部分撕裂                    | Brian Sutterer MD，專業解說，3:44     |
+| 李政厚 2024             | 左肩脫臼合併關節唇撕裂                        | 연합뉴스TV，新聞報導，0:38            |
+| Ja Morant 2024          | 右肩半脫位，關節唇撕裂                        | Brian Sutterer MD，專業解說，6:58     |
+| Jalen Johnson 2025      | 左肩關節唇撕裂                                | Atlanta Hawks，復健與回場紀錄，6:01   |
+| Jude Bellingham 2025    | 左肩復發性脫臼手術                            | 本人頻道，紀錄片，6:52                |
+| TJ Dillashaw 2022       | 比賽中左肩脫臼                                | UFC，本人說明，1:50                   |
+| Anthony Volpe 2025      | 左肩關節唇撕裂，季後手術                      | New York Post Sports，新聞報導，1:24  |
+| Drew Brees 2005         | 右肩脫臼與關節唇撕裂                          | Bussin' With The Boys，本人說明，8:01 |
+| Kobe Bryant 2015        | 右肩旋轉肌袖撕裂                              | The Players' Tribune，紀錄片，1:34    |
+| Trey Murphy III 2025    | 右肩關節唇撕裂與旋轉肌袖部分撕裂              | WGNO，本人說明，11:07                 |
+| Paul George 2019        | 右肩肌腱部分撕裂，左肩關節唇小撕裂            | Brian Sutterer MD，專業解說，8:05     |
+| Derek Carr 2025         | 右肩關節唇撕裂，旋轉肌袖退化性變化            | Dan Patrick Show，本人說明，3:03      |
+| Félix Bautista 2025     | 右肩旋轉肌袖與關節唇撕裂手術                  | MASN Orioles，本人說明，3:43          |
+| Maria Sharapova 2008    | 右肩旋轉肌袖肌腱撕裂，同年手術                | 本人頻道，本人說明，1:26              |
+| Cam Newton 2019         | 右肩關節鏡手術，2017 年曾修補旋轉肌袖部分撕裂 | 本人頻道，紀錄片，10:33               |
+
+## 查核範圍
+
+- **事件內容**：診斷、左右側別與日期逐一對照 [event-content-check.json](event-content-check.json) 所列來源。29 個來源中 22 個直接讀原始頁面，7 個（ESPN 三則、NBA.com 與球隊官網四則）透過擷取工具的引文摘要閱讀，檔內以 `readMethod` 區分。
+- **影片**：[metadata.json](metadata.json) 是 YouTube oEmbed 的標題、發布者與原始封面。[media.json](media.json) 記錄未登入公開播放頁回報的片長、發布日、可嵌入旗標與字幕軌清單。**沒有播放任何一支影片**，也沒有審閱全片或字幕品質。
+- **片型**：依發布者、標題與上傳者自己的說明判定，沒有標記「受傷瞬間」，也沒有補造觀看時間窗。
+- **回場日**：15 筆都留空。來源提到的啟用、手術與預估時程寫在時間軸，沒有推定首次出賽日。
+
+## 沒有採用來源說法以外的內容
+
+- Paul George：球團公告是右肩「肌腱部分撕裂」，旋轉肌袖是第三方解說者的用語，頁面分開標示。
+- Jude Bellingham：球團公告只寫復發性脫臼手術，沒有列出關節唇或骨性損傷，本頁不補寫。
+- Trey Murphy III：球團手術公告只提到關節唇修補，旋轉肌袖部分撕裂的處理方式沒有公布。
+- Drew Brees：本輪讀到的來源只支持右肩脫臼與關節唇撕裂，沒有寫入旋轉肌袖。
+- Cam Newton：2019 年手術的處理項目球團沒有公布；影片對應該次手術是依發布時間與說明判斷。
+- Maria Sharapova：影片沒有文字說明，片中內容未核對。
+
+## 本輪實作
+
+- 新增獨立 `shoulder-fifteen.v1.json`、`event-shoulder-fifteen.v1.json` 批次，不改寫 catalog-200 與 Curry 批次。
+- 搜尋加入「關節唇、盂唇、labrum、labral」與「旋轉肌袖、旋轉肌、rotator cuff」兩組同義詞，既有的大谷翔平、Chloe Kim、Pacquiao 事件也會被找到。新增 Tatis、李政厚、Bellingham、Sharapova 的中文別名。
+- 使用 YouTube 原始預設封面，保留來源 URL 與 SHA-256。
+- 延伸閱讀：有脫臼或半脫位的事件連到既有肩膀脫位專文。來源確認旋轉肌袖撕裂的事件連到〈退化性旋轉肌撕裂的保守治療〉；來源確認關節唇撕裂、且沒有提到脫臼的事件連到〈SLAP 肩盂唇撕裂〉，並註明來源沒有說明撕裂位置。脫臼造成的關節唇撕裂沒有連 SLAP 專文，避免暗示屬於同一類型。
+
+## 沒有收錄
+
+擁有者排除：林哲瑄（2022）。診斷不符或片源不足而未收錄的候選見 `research/candidates/2026-11-29-shoulder-labrum-rotator-cuff.json` 的 `notIntegrated`。
+
+## 發布邊界
+
+本批提交在分支 `content/shoulder-fifteen-20261129`，沒有推送或部署。正式站仍是先前版本。全站當期播放 registry 仍 pending，本批 15 支同樣需要實播驗收；20 份其他教材核可不在本次範圍。驗證結果見 `validation.json`。

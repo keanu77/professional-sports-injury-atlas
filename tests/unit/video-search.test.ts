@@ -63,7 +63,7 @@ describe("video keyword search", () => {
         text: observationVideoSearchText(clip),
       })),
     ];
-    expect(index).toHaveLength(203);
+    expect(index).toHaveLength(218);
     const find = (query: string) =>
       index
         .filter((entry) =>

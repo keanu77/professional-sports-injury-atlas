@@ -11,6 +11,7 @@ import { discoveryFor } from "../../src/lib/videos/discovery";
 import {
   allObservationClips,
   curryThree,
+  shoulderFifteen,
   catalog200,
   catalog200Schema,
 } from "../../src/lib/videos/expansion";
@@ -121,14 +122,16 @@ describe("catalog 200 sourced expansion", () => {
   it("preserves prior events and admits the selected 42 once", () => {
     expect(catalog200.clips).toEqual(selected.clips.map(withRepairedCitations));
     expect(catalog200.clips).toHaveLength(42);
-    expect(allObservationClips).toHaveLength(196);
-    expect(eventUpdates.entries).toHaveLength(203);
-    expect(publicVideoIds.size).toBe(202);
-    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(196);
+    expect(allObservationClips).toHaveLength(211);
+    expect(eventUpdates.entries).toHaveLength(218);
+    expect(publicVideoIds.size).toBe(217);
+    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(211);
     expect(new Set(catalog200.clips.map((c) => c.videoId)).size).toBe(42);
     expect(nerveInjuryGroup(allObservationClips).count).toBe(4);
     const added = new Set(
-      [...selected.clips, ...curryThree.clips].map((c) => c.slug),
+      [...selected.clips, ...curryThree.clips, ...shoulderFifteen.clips].map(
+        (c) => c.slug,
+      ),
     );
     expect(baseline.clips).toHaveLength(151);
     expect(baseline.eventEntries).toHaveLength(158);

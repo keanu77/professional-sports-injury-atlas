@@ -40,9 +40,9 @@ describe("four named nerve cases", () => {
       "ryan-crouser-2024-ulnar-nerve",
       "rob-horne-2018-brachial-plexus",
     ]);
-    expect(allObservationClips).toHaveLength(196);
-    expect(eventUpdates.entries).toHaveLength(203);
-    expect(publicVideoIds.size).toBe(202);
+    expect(allObservationClips).toHaveLength(211);
+    expect(eventUpdates.entries).toHaveLength(218);
+    expect(publicVideoIds.size).toBe(217);
     expect(publicVideoIds.has("zack-kelly-leaves-with-injury")).toBe(false);
   });
   it("keeps nerve and plexus browsing distinct", () => {

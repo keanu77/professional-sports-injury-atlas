@@ -11,6 +11,7 @@ import ribFractureData from "../../data/videos/event-rib-fracture-three.v1.json"
 import nerveFourData from "../../data/videos/event-nerve-four.v1.json";
 import catalog200Data from "../../data/videos/event-catalog-200.v1.json";
 import curryThreeData from "../../data/videos/event-curry-three.v1.json";
+import shoulderFifteenData from "../../data/videos/event-shoulder-fifteen.v1.json";
 import newData from "../../data/videos/event-additions.v1.json";
 import { curation } from "./expansion";
 import data from "../../data/videos/event-updates.v1.json";
@@ -311,6 +312,21 @@ const curryThree = z
       .length(3),
   })
   .parse(curryThreeData);
+const shoulderFifteen = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("shoulder-fifteen-2026-11-29"),
+    checkedAt: z.iso.date(),
+    entries: z
+      .array(
+        eventUpdateEntryInputSchema.required({
+          mechanism: true,
+          timeline: true,
+        }),
+      )
+      .length(15),
+  })
+  .parse(shoulderFifteenData);
 /** Preserve the date of the batch that actually checked each entry. */
 export function normalizeEventUpdateBatches(
   batches: readonly EventUpdateBatchInput[],
@@ -339,6 +355,7 @@ const normalizedEntries = normalizeEventUpdateBatches([
   nerveFour,
   catalog200,
   curryThree,
+  shoulderFifteen,
 ]).filter((e) => !curation.removedSlugs.some((slug) => slug === e.slug));
 export const eventUpdates = eventUpdatesSchema.parse({
   ...data,
