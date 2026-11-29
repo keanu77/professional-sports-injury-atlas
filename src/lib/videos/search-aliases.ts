@@ -60,6 +60,24 @@ export const ATHLETE_SEARCH_ALIASES = [
   },
   { name: "Jude Bellingham", aliases: ["Bellingham", "貝林厄姆"] },
   { name: "Maria Sharapova", aliases: ["Sharapova", "莎拉波娃"] },
+  {
+    name: "柳賢振 Hyun Jin Ryu",
+    aliases: ["Hyun Jin Ryu", "Ryu Hyun-jin", "柳賢振", "류현진"],
+  },
+  { name: "前田健太 Kenta Maeda", aliases: ["Kenta Maeda", "前田健太"] },
+  {
+    name: "田中將大 Masahiro Tanaka",
+    aliases: ["Masahiro Tanaka", "田中將大", "田中将大"],
+  },
+  {
+    name: "達比修有 Yu Darvish",
+    aliases: ["Yu Darvish", "Darvish", "達比修有", "達比修"],
+  },
+  { name: "Gerrit Cole", aliases: ["柯爾"] },
+  { name: "Stephen Strasburg", aliases: ["Strasburg", "史特拉斯堡"] },
+  { name: "Giancarlo Stanton", aliases: ["Stanton", "史坦頓"] },
+  { name: "Rajon Rondo", aliases: ["Rondo", "朗多", "隆多"] },
+  { name: "Hugo Lloris", aliases: ["Lloris", "洛里斯"] },
 ] as const;
 
 const athleteAliasesByName = new Map(
@@ -86,6 +104,8 @@ export const INJURY_SEARCH_SYNONYMS = [
   ["concussion", "腦震盪"],
   ["labrum", "labral", "關節唇", "盂唇"],
   ["rotator cuff", "旋轉肌袖", "旋轉肌"],
+  ["ucl", "ulnar collateral ligament", "尺側副韌帶"],
+  ["tommy john", "尺側副韌帶重建"],
 ] as const;
 
 export function injurySearchAliases(attributedInjury: string): string {

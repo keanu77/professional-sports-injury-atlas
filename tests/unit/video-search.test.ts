@@ -63,7 +63,7 @@ describe("video keyword search", () => {
         text: observationVideoSearchText(clip),
       })),
     ];
-    expect(index).toHaveLength(218);
+    expect(index).toHaveLength(238);
     const find = (query: string) =>
       index
         .filter((entry) =>
@@ -93,7 +93,11 @@ describe("video keyword search", () => {
       for (const alias of group.aliases)
         expect(find(alias).sort(), `${group.name}: ${alias}`).toEqual(expected);
     }
-    expect(find("大谷 棒球")).toEqual(["shohei-ohtani-world-series-2024"]);
+    expect(find("大谷 棒球")).toEqual([
+      "shohei-ohtani-world-series-2024",
+      "shohei-ohtani-2023-right-elbow",
+    ]);
+    expect(find("大谷 世界大賽")).toEqual(["shohei-ohtani-world-series-2024"]);
     expect(find("ＫＯＢＥ achilles")).toEqual(["kobe-bryant-2013-achilles"]);
     expect(find("tatum")).toEqual(["jayson-tatum-achilles-rupture-2025"]);
     expect(find("acuna")).toEqual(

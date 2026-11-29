@@ -12,6 +12,7 @@ import nerveFourData from "../../data/videos/event-nerve-four.v1.json";
 import catalog200Data from "../../data/videos/event-catalog-200.v1.json";
 import curryThreeData from "../../data/videos/event-curry-three.v1.json";
 import shoulderFifteenData from "../../data/videos/event-shoulder-fifteen.v1.json";
+import elbowTwentyData from "../../data/videos/event-elbow-twenty.v1.json";
 import newData from "../../data/videos/event-additions.v1.json";
 import { curation } from "./expansion";
 import data from "../../data/videos/event-updates.v1.json";
@@ -327,6 +328,21 @@ const shoulderFifteen = z
       .length(15),
   })
   .parse(shoulderFifteenData);
+const elbowTwenty = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("elbow-twenty-2026-11-29"),
+    checkedAt: z.iso.date(),
+    entries: z
+      .array(
+        eventUpdateEntryInputSchema.required({
+          mechanism: true,
+          timeline: true,
+        }),
+      )
+      .length(20),
+  })
+  .parse(elbowTwentyData);
 /** Preserve the date of the batch that actually checked each entry. */
 export function normalizeEventUpdateBatches(
   batches: readonly EventUpdateBatchInput[],
@@ -356,6 +372,7 @@ const normalizedEntries = normalizeEventUpdateBatches([
   catalog200,
   curryThree,
   shoulderFifteen,
+  elbowTwenty,
 ]).filter((e) => !curation.removedSlugs.some((slug) => slug === e.slug));
 export const eventUpdates = eventUpdatesSchema.parse({
   ...data,

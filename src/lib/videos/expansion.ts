@@ -12,6 +12,7 @@ import nerveFourData from "../../data/videos/nerve-four.v1.json";
 import catalog200Data from "../../data/videos/catalog-200.v1.json";
 import curryThreeData from "../../data/videos/curry-three.v1.json";
 import shoulderFifteenData from "../../data/videos/shoulder-fifteen.v1.json";
+import elbowTwentyData from "../../data/videos/elbow-twenty.v1.json";
 import data from "../../data/videos/expansion.v1.json";
 import launchData from "../../data/public-launch.v1.json";
 import curationData from "../../data/videos/curation.v1.json";
@@ -1317,10 +1318,106 @@ export const shoulderFifteenSchema = z
     }
   });
 export const shoulderFifteen = shoulderFifteenSchema.parse(shoulderFifteenData);
+/** Selected video, sourced event day (null when no single day is sourced), duration and body part. */
+const elbowSelections = new Map<
+  string,
+  readonly [
+    videoId: string,
+    eventDate: string | null,
+    seconds: number,
+    bodyPart: string,
+  ]
+>([
+  [
+    "shohei-ohtani-2023-right-elbow",
+    ["fSW85PBehaI", "2023-08-23", 174, "肘部"],
+  ],
+  ["bryce-harper-2022-right-elbow", ["XRYuaSfCnyc", null, 62, "肘部"]],
+  ["gerrit-cole-2025-right-elbow", ["S7yiECnFqKA", null, 321, "肘部"]],
+  [
+    "stephen-strasburg-2010-right-elbow",
+    ["1h7HD5B3PWU", "2010-08-21", 127, "肘部"],
+  ],
+  ["hyun-jin-ryu-2022-left-elbow", ["yEyyiA7XLuE", null, 276, "肘部"]],
+  ["kenta-maeda-2021-right-elbow", ["r0cGazb6s1A", null, 789, "肘部"]],
+  ["spencer-strider-2024-right-elbow", ["Mh3szfnYUSM", null, 771, "肘部"]],
+  ["trevor-story-2023-right-elbow", ["-3jbbkRM6hA", null, 436, "肘部"]],
+  ["masahiro-tanaka-2014-right-elbow", ["JZgN_-2SEwQ", null, 169, "肘部"]],
+  ["yu-darvish-2025-right-elbow", ["enXUiD4d064", null, 655, "肘部"]],
+  ["brock-purdy-2023-right-elbow", ["DPKAW2Trd7k", "2023-01-29", 102, "肘部"]],
+  ["paul-george-2021-right-elbow", ["sh4p46HYHCE", "2021-12-06", 181, "肘部"]],
+  ["rajon-rondo-2011-left-elbow", ["jWe5lcXdN2I", "2011-05-07", 146, "肘部"]],
+  ["andrew-bogut-2010-right-elbow", ["oEXkgVCxT0Y", "2010-04-03", 183, "肘部"]],
+  ["hugo-lloris-2019-elbow", ["8fqCC6BhP7s", "2019-10-05", 140, "肘部"]],
+  ["giancarlo-stanton-2025-elbows", ["0M-etJXLMxo", null, 361, "肘部"]],
+  [
+    "ben-roethlisberger-2019-right-elbow",
+    ["NfJ9lv4ttQw", "2019-09-15", 383, "肘部"],
+  ],
+  [
+    "ray-lewis-2012-right-triceps",
+    ["lqrIaltn790", "2012-10-14", 182, "上臂與前臂"],
+  ],
+  ["neeraj-chopra-2019-right-elbow", ["TkiWUbb6Sso", null, 62, "肘部"]],
+  ["joel-zumaya-2010-right-elbow", ["6FITF1rYwjg", "2010-06-28", 130, "肘部"]],
+]);
+/** Owner-authorized elbow batch; sources were checked, no first competitive return was. */
+export const elbowTwentySchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("elbow-twenty-2026-11-29"),
+    authorizationQuote: z.literal(
+      "都收，除了徐若熙，改成「骨壓力性損傷（BSI）」",
+    ),
+    eventCheckRef: z.literal(
+      "docs/reviews/2026-11-29-elbow-integration/event-content-check.json",
+    ),
+    clips: z.array(observationClipSchema).length(20),
+  })
+  .superRefine((value, ctx) => {
+    const prior = [
+      ...catalog200ObservationClips,
+      ...curryThree.clips,
+      ...shoulderFifteen.clips,
+    ];
+    const slugs = new Set(prior.map((clip) => clip.slug));
+    const ids = new Set([
+      ...prior.map((clip) => clip.videoId),
+      ...[...launchData.cases, ...expansion.cases].map((clip) =>
+        parseYouTubeVideoId(clip.videoUrl),
+      ),
+    ]);
+    for (const clip of value.clips) {
+      const expected = elbowSelections.get(clip.slug);
+      if (
+        !expected ||
+        clip.videoId !== expected[0] ||
+        clip.eventDate !== expected[1] ||
+        clip.durationSeconds !== expected[2] ||
+        clip.bodyPart !== expected[3] ||
+        clip.returnDate !== null ||
+        clip.provider !== "youtube" ||
+        parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
+        slugs.has(clip.slug) ||
+        ids.has(clip.videoId) ||
+        clip.startSeconds >= clip.durationSeconds ||
+        clip.sources.length === 0
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Invalid elbow event/video binding: ${clip.slug}`,
+        });
+      }
+      slugs.add(clip.slug);
+      ids.add(clip.videoId);
+    }
+  });
+export const elbowTwenty = elbowTwentySchema.parse(elbowTwentyData);
 export const allObservationClips: ObservationClip[] = [
   ...catalog200ObservationClips,
   ...curryThree.clips,
   ...shoulderFifteen.clips,
+  ...elbowTwenty.clips,
 ];
 export const expansionEnabled = () =>
   process.env.ATLAS_PUBLIC_LAUNCH === "decision-21";

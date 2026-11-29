@@ -2111,7 +2111,7 @@
       "evidenceRefs": [
         "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/180"
       ],
-      "reviewNote": "ECB 原創本人訪談回顧重返國際賽場的經驗。右肘疲勞性骨折資訊來自官方醫療公告；訪談涵蓋多段傷病，不能將全部缺賽歸因於單次肘傷。",
+      "reviewNote": "ECB 原創本人訪談回顧重返國際賽場的經驗。右肘骨壓力性損傷（BSI）的資訊來自官方醫療公告，公告用詞為 stress fracture；訪談涵蓋多段傷病，不能將全部缺賽歸因於單次肘傷。",
       "speakerRole": "傷者本人；採訪、聲明、本人日誌或旁白的形式以引用紀錄為準"
     },
     {
@@ -2547,6 +2547,210 @@
         "docs/reviews/2026-11-29-shoulder-integration/media.json#/entries/14"
       ],
       "reviewNote": "Newton 本人頻道的第一支 vlog；頻道說明提到他對肩膀與職業生涯感到不確定，並帶觀眾進醫院接受手術。影片在球團公告手術兩週後發布，本頁依發布時間與說明判斷片中是 2019 年 1 月的手術，未另行核對。2019 年右肩關節鏡手術與 2017 年旋轉肌袖部分撕裂修補依黑豹官網與 NFL.com；球團沒有公布 2019 年手術的處理項目，本頁不補寫。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "shohei-ohtani-2023-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=fSW85PBehaI",
+      "tags": ["news-report", "expert-analysis"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/0"
+      ],
+      "reviewNote": "ABC7 的新聞訪問，受訪者是為大谷執行這次手術的 Neal ElAttrache 醫師；頻道說明提到內容談 Tommy John 手術與大谷的肘部手術。影片發布於 2024 年 4 月，不是受傷當下的畫面；受傷日期、撕裂位置與手術說明依 MLB.com 報導。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。",
+      "speakerRole": "道奇隊醫 Neal ElAttrache，本案主刀醫師"
+    },
+    {
+      "slug": "bryce-harper-2022-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=XRYuaSfCnyc",
+      "tags": ["rehab-return", "post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/1"
+      ],
+      "reviewNote": "美聯社資料影片，標題引用 Harper 回歸時的談話；片長約 1 分鐘，說明欄標示日期為 2023 年 5 月 3 日。影片是回歸後的受訪片段，不是受傷畫面；受傷月份、PRP 注射與手術日期依 MLB.com 與美聯社報導。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "gerrit-cole-2025-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=S7yiECnFqKA",
+      "tags": ["news-report"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/2"
+      ],
+      "reviewNote": "MLB 官方頻道發布的 MLB Network 節目片段；頻道說明提到內容是在球團宣布 Cole 將接受 Tommy John 手術後，討論洋基 2025 球季的選項。手術日期、主刀醫師與 internal brace 依球團新聞稿及美聯社報導；節目討論不是醫療說明。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "stephen-strasburg-2010-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=1h7HD5B3PWU",
+      "tags": ["injury-moment", "immediate-aftermath"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/3"
+      ],
+      "reviewNote": "MLB 官方頻道（MLBglobal）發布的比賽片段，標題與說明為 Strasburg 在國民對費城人的比賽中疑似受傷退場；公開縮圖序列可見投球後察看並甩動右手臂的畫面。球團起初稱為前臂屈肌腱拉傷，之後的 MRI 才顯示右肘韌帶撕裂；單看畫面不能判定受損結構。本輪依發布者、標題、上傳者說明與公開的影片縮圖序列核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "hyun-jin-ryu-2022-left-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=yEyyiA7XLuE",
+      "tags": ["rehab-return", "match-record-commentary"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/4"
+      ],
+      "reviewNote": "藍鳥官方頻道發布的比賽精華，說明欄標示為 2023 年 8 月 13 日，柳賢振在 Tommy John 手術後回歸並拿下首勝。影片是回歸後的投球畫面，不是受傷或手術畫面。標題寫的 444 天與上一場勝投（2022-05-26）到這一場的間隔相符，不是距離手術日的天數。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "kenta-maeda-2021-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=r0cGazb6s1A",
+      "tags": ["post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/5"
+      ],
+      "reviewNote": "前田健太本人頻道發布的日語影片，標題為報告已接受 Tommy John 手術；說明欄寫到這是為了延長選手生涯、朝 200 勝目標所做的決定。手術日期、主刀醫師與 internal brace 依 MLB.com 報導；本人說明不能取代醫療紀錄。影片為日語，沒有確認是否有中文字幕。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "spencer-strider-2024-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=Mh3szfnYUSM",
+      "tags": ["post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/6"
+      ],
+      "reviewNote": "亞特蘭大地方台 11Alive 發布的受訪影片，Strider 在術後一週面對媒體談肘傷；MLB.com 同日報導他說明韌帶內長出的骨碎片是這次手術的原因。影片是術後訪談，不是受傷畫面；本人轉述的手術所見不能取代醫療紀錄。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "trevor-story-2023-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=-3jbbkRM6hA",
+      "tags": ["news-report"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/7"
+      ],
+      "reviewNote": "CBS Sports HQ 的新聞節目片段，由前大聯盟球員 Will Middlebrooks 討論 Story 接受右肘尺側副韌帶手術的影響。手術日期、術式與主刀醫師依 MLB.com 引述的球團公告；節目來賓不是醫療人員，內容不是醫療說明。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "masahiro-tanaka-2014-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=JZgN_-2SEwQ",
+      "tags": ["post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/8"
+      ],
+      "reviewNote": "洋基專屬電視網 YES Network 的節目片段，總教練 Joe Girardi 談田中將大尺側副韌帶部分撕裂與球隊的因應。影片是教練受訪，不是受傷畫面；診斷與治療計畫依 MLB.com 引述的球團說明，教練的談話不是醫療說明。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。",
+      "speakerRole": "洋基總教練 Joe Girardi，非醫療人員"
+    },
+    {
+      "slug": "yu-darvish-2025-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=enXUiD4d064",
+      "tags": ["post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/9"
+      ],
+      "reviewNote": "Marty Caswell MartyTimeTV 頻道發布的受訪影片，標題為達比修有談這次手術、是否還會再投球與回饋社會；沒有找到球團或 MLB 官方發布的對應影片。手術內容與日期依 MLB.com 引述的本人聲明。公開播放頁列出的自動字幕語言為日語，沒有確認是否有中文字幕。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "brock-purdy-2023-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=DPKAW2Trd7k",
+      "tags": ["news-report"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/10"
+      ],
+      "reviewNote": "舊金山灣區 CBS 地方台 KPIX 的新聞報導，說明欄標示為 2023 年 1 月 30 日，內容是 Purdy 的尺側副韌帶傷勢與 49 人的四分衛問題。受傷場次、手術日期與術式依 CBS San Francisco 引述的球團說明；新聞片段不能用來判定撕裂程度。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "paul-george-2021-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=sh4p46HYHCE",
+      "tags": ["news-report"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/11"
+      ],
+      "reviewNote": "ESPN SportsCenter 的新聞片段，報導 George 因右肘尺側副韌帶撕裂將休息 3 至 4 週後再評估。受傷場次與球團公告依 NBA.com 刊載的美聯社報導；新聞片段不能用來判定撕裂程度。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "rajon-rondo-2011-left-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=jWe5lcXdN2I",
+      "tags": ["injury-moment", "immediate-aftermath"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/12"
+      ],
+      "reviewNote": "非官方頻道上傳的轉播片段；公開縮圖序列可見第三節倒地與隊醫上前處理的畫面，畫面較直接。左肘脫臼與同場回歸依塞爾提克官網及美聯社報導；單看畫面不能判定是否合併韌帶或骨骼損傷。上傳者不是權利方，影片日後可能下架。本輪依發布者、標題、上傳者說明與公開的影片縮圖序列核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "andrew-bogut-2010-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=oEXkgVCxT0Y",
+      "tags": ["documentary-retrospective", "injury-moment"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/13"
+      ],
+      "reviewNote": "非官方頻道 Bogut Archives 製作的回顧短片，說明欄寫到 2010 年 4 月 3 日的傷勢為手部骨折、肘關節脫臼與手腕扭傷。公開縮圖序列顯示開頭是其他比賽與人物畫面，之後才是摔落與倒地的畫面，畫面較直接。傷勢內容依 ESPN 與 Fox Sports 報導；上傳者不是權利方，影片日後可能下架。本輪依發布者、標題、上傳者說明與公開的影片縮圖序列核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "hugo-lloris-2019-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=8fqCC6BhP7s",
+      "tags": ["injury-moment", "immediate-aftermath"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/14"
+      ],
+      "reviewNote": "非官方頻道上傳的直式短片，畫面疊加英文字幕說明事發經過；公開縮圖序列可見門前落地、場邊處理與救護車的畫面，畫面較直接。片中字幕的內容（例如手臂骨折的猜測）不是球團說法。診斷依熱刺公告，公告沒有寫明左右側，本頁不補寫。上傳者不是權利方，影片日後可能下架。本輪依發布者、標題、上傳者說明與公開的影片縮圖序列核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "giancarlo-stanton-2025-elbows",
+      "videoUrl": "https://www.youtube.com/watch?v=0M-etJXLMxo",
+      "tags": ["expert-analysis"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/15"
+      ],
+      "reviewNote": "New York Post Sports 的每週節目 The Injury Report，由 NYU Langone 運動醫學中心的骨科醫師 Michael Alaia 說明 Stanton 的手肘恢復情況；影片發布於 2025 年 4 月。傷勢與 PRP 注射依 MLB.com 在 3 月的報導；節目說明沒有表示這位醫師是本案治療醫師，節目內容不能取代球團公告。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。",
+      "speakerRole": "受邀解說的骨科醫師；節目說明沒有表示他是本案治療醫師"
+    },
+    {
+      "slug": "ben-roethlisberger-2019-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=NfJ9lv4ttQw",
+      "tags": ["expert-analysis"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/16"
+      ],
+      "reviewNote": "Brian Sutterer MD 在受傷隔天發布的第三方解說，主題是 Roethlisberger 需要季末手術的肘傷。影片發布時球團只公布右肘需要手術，沒有說明受損結構；解說中的推測要和本人在 2020 年 8 月的說法分開看。解說者不是本案治療醫師。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。",
+      "speakerRole": "第三方醫師解說，非本案治療醫師"
+    },
+    {
+      "slug": "ray-lewis-2012-right-triceps",
+      "videoUrl": "https://www.youtube.com/watch?v=lqrIaltn790",
+      "tags": ["documentary-retrospective", "post-event-interview"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/17"
+      ],
+      "reviewNote": "Ray Lewis 本人頻道在 2015 年發布的回顧短片，說明欄寫到他談 2012 年烏鴉對牛仔比賽中那次可能終結生涯的傷勢。影片是事後回顧，不是當年的新聞畫面；傷勢與處置依 NFL.com 與 CBS Baltimore 當時的報導。這筆的部位是上臂後側的肱三頭肌，不是肘關節本身。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "neeraj-chopra-2019-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=TkiWUbb6Sso",
+      "tags": ["news-report"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/18"
+      ],
+      "reviewNote": "N1 Media 發布的短篇新聞影片，說明欄寫到 Chopra 近日在孟買 Kokilaben 醫院接受肘部手術。影片是新聞整理，不是受傷或手術畫面；手術內容依 ESPN 與 ANI 的報導，來源沒有說明骨碎片的成因。本輪依發布者、標題與上傳者說明核對片型，沒有播放影片，也未審閱全片或字幕品質。"
+    },
+    {
+      "slug": "joel-zumaya-2010-right-elbow",
+      "videoUrl": "https://www.youtube.com/watch?v=6FITF1rYwjg",
+      "tags": ["injury-moment", "immediate-aftermath"],
+      "reviewedAt": "2026-11-29T09:11:05.804995Z",
+      "evidenceRefs": [
+        "docs/reviews/2026-11-29-elbow-integration/media.json#/entries/19"
+      ],
+      "reviewNote": "非官方頻道上傳的轉播片段，說明欄註明畫面屬於大聯盟；公開縮圖序列可見投球後倒在投手丘、防護員與隊友上前的畫面，畫面較直接。骨折診斷依隔日的球團公告；單看畫面不能判定骨折。上傳者不是權利方，影片日後可能下架。本輪依發布者、標題、上傳者說明與公開的影片縮圖序列核對片型，沒有播放影片，也未審閱全片或字幕品質。"
     }
   ]
 }

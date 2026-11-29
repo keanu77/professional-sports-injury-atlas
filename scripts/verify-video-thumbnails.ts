@@ -92,6 +92,12 @@ export function loadVideoThumbnails(root: string): {
             "utf8",
           ),
         ).clips,
+        ...JSON.parse(
+          readFileSync(
+            join(root, "src/data/videos/elbow-twenty.v1.json"),
+            "utf8",
+          ),
+        ).clips,
       ]
         .filter(
           (clip: { slug: string; provider?: string }) =>

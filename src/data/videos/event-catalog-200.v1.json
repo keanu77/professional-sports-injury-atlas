@@ -1262,15 +1262,15 @@
       "slug": "jofra-archer-2020-elbow-stress-fracture",
       "videoUrl": "https://www.youtube.com/watch?v=VNo4qQaVNHg",
       "eventDate": null,
-      "injury": "右肘低程度疲勞性骨折；後續有 2021 年再發與手術紀錄。",
+      "injury": "右肘骨壓力性損傷（BSI），ECB 公告用詞為低程度 stress fracture；後續有 2021 年再發與手術紀錄。",
       "returnDate": null,
       "returnSummary": "尚未核定傷後首次正式復賽日期；傷後訓練、訪談或後續參賽不代表完全恢復。",
-      "context": "這段 2023 年回歸訪談涵蓋多次傷病。病例以 ECB 於 2020 年 2 月公布的右肘疲勞性骨折為主，2021 年再發與手術另外標明；確切初次發生日不明，也不以後來的背部骨折片段代替肘部傷勢。",
+      "context": "這段 2023 年回歸訪談涵蓋多次傷病。病例以 ECB 於 2020 年 2 月公布的右肘骨壓力性損傷（BSI）為主，2021 年再發與手術另外標明；確切初次發生日不明，也不以後來的背部骨折片段代替肘部傷勢。",
       "timeline": [
         {
           "date": "2020-02",
-          "title": "ECB 確認右肘疲勞性骨折",
-          "text": "官方公布右肘低程度疲勞性骨折；起始日未明。",
+          "title": "ECB 確認右肘骨壓力性損傷（BSI）",
+          "text": "官方公布右肘低程度骨壓力性損傷（BSI），公告用詞為 stress fracture；起始日未明。",
           "sourceIndexes": [1]
         },
         {
@@ -1283,12 +1283,12 @@
       "checkedAt": "2026-09-21",
       "sources": [
         {
-          "title": "ECB：Jofra Archer 右肘疲勞性骨折",
+          "title": "ECB：Jofra Archer 右肘骨壓力性損傷（BSI）",
           "url": "https://www.ecb.co.uk/news/1603176",
           "publishedAt": null
         },
         {
-          "title": "ECB：2021 年右肘疲勞性骨折再發",
+          "title": "ECB：2021 年右肘骨壓力性損傷（BSI）再發",
           "url": "https://www.ecb.co.uk/news/2207138",
           "publishedAt": null
         },
@@ -1306,7 +1306,7 @@
       "mechanism": {
         "title": "右肘公告與多次傷病的回歸訪談",
         "summary": {
-          "text": "官方公布右肘低程度疲勞性骨折；起始日未明。",
+          "text": "官方公布右肘低程度骨壓力性損傷（BSI），公告用詞為 stress fracture；起始日未明。",
           "sourceIndexes": [1]
         },
         "steps": [

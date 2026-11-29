@@ -17,7 +17,7 @@ test("labrum and rotator cuff searches reach the new shoulder events", async ({
   page,
 }) => {
   await page.goto("/?q=關節唇");
-  await expect(page.locator("[data-discovery-slug]")).toHaveCount(218);
+  await expect(page.locator("[data-discovery-slug]")).toHaveCount(238);
   const labrum = await page.locator(visible).evaluateAll(slugsOf);
   expect(labrum).toEqual(
     expect.arrayContaining([

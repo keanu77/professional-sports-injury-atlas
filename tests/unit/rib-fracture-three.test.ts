@@ -118,8 +118,8 @@ describe("three rib fracture observation cases", () => {
   );
 
   it("adds exactly three cases and preserves Tua's different injuries", () => {
-    expect(allObservationClips).toHaveLength(211);
-    expect(eventUpdates.entries).toHaveLength(218);
+    expect(allObservationClips).toHaveLength(231);
+    expect(eventUpdates.entries).toHaveLength(238);
     expect(
       allObservationClips
         .filter((c) => c.name === "Tua Tagovailoa")

@@ -63,13 +63,15 @@ describe("fifteen owner-authorized shoulder events", () => {
       ...catalog200ObservationClips,
       ...curryThree.clips,
     ]);
-    expect(allObservationClips).toHaveLength(PRIOR_OBSERVATIONS + ADDED);
+    expect(
+      allObservationClips.slice(PRIOR_OBSERVATIONS, PRIOR_OBSERVATIONS + ADDED),
+    ).toEqual(shoulderFifteen.clips);
     const inventory = loadPublicVideoInventory();
-    expect(inventory).toHaveLength(218);
-    expect(new Set(inventory.map((entry) => entry.slug)).size).toBe(218);
-    expect(new Set(inventory.map((entry) => entry.videoUrl)).size).toBe(218);
-    expect(publicVideoIds.size).toBe(217); // one existing MLB source
-    expect(eventUpdates.entries).toHaveLength(218);
+    expect(inventory).toHaveLength(238);
+    expect(new Set(inventory.map((entry) => entry.slug)).size).toBe(238);
+    expect(new Set(inventory.map((entry) => entry.videoUrl)).size).toBe(238);
+    expect(publicVideoIds.size).toBe(237); // one existing MLB source
+    expect(eventUpdates.entries).toHaveLength(238);
     for (const [index, clip] of shoulderFifteen.clips.entries()) {
       expect(inventory.find((entry) => entry.slug === clip.slug)).toMatchObject(
         { videoUrl: clip.videoUrl, path: `/videos/${clip.slug}/` },

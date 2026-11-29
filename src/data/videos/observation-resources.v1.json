@@ -133,6 +133,42 @@
       "title": "SLAP 肩盂唇撕裂：先保守治療，還是準備手術？",
       "url": "https://sportsmedicine.tw/content/articles/2026-09-07-運醫-slap肩盂唇撕裂/",
       "note": "SLAP 指關節窩上緣的肩盂唇撕裂；不表示此選手的撕裂屬於這一型。"
+    },
+    "ucl": {
+      "kind": "article",
+      "title": "棒球選手的惡夢 手肘尺側副韌帶 (UCL) 損傷",
+      "url": "https://sportsmedicine.tw/content/articles/2024-06-25-運醫-棒球選手的惡夢-手肘尺側副韌帶-ucl-損傷/",
+      "note": "說明手肘尺側副韌帶損傷的一般背景；職業選手的損傷程度與治療選擇以各自的來源為準。"
+    },
+    "elbow-dislocation": {
+      "kind": "article",
+      "title": "肘關節脫臼：急性處理、固定多久與早期活動",
+      "url": "https://sportsmedicine.tw/content/articles/2026-08-15-運醫-肘關節脫臼的急性處理與早期活動/",
+      "note": "說明肘關節脫臼的一般處置；職業選手的合併損傷與回場時程可能不同。"
+    },
+    "tennis-elbow": {
+      "kind": "article",
+      "title": "網球肘：不打網球也會得，訓練、護肘、打針怎麼選",
+      "url": "https://sportsmedicine.tw/content/articles/2026-11-26-運醫-網球肘治療選擇/",
+      "note": "談手肘外側伸腕肌腱的負荷相關疼痛；不表示此選手的診斷就是網球肘。"
+    },
+    "golfers-elbow": {
+      "kind": "article",
+      "title": "高爾夫球肘：內上髁肌腱病變的成因、診斷與實證治療",
+      "url": "https://sportsmedicine.tw/content/articles/2026-07-19-復健-高爾夫球肘/",
+      "note": "談手肘內側屈腕與旋前肌腱起點的慢性肌腱病變；急性肌腱撕裂是不同情況。"
+    },
+    "prp-rehab": {
+      "kind": "article",
+      "title": "PRP 注射後的復健安排：負荷管理與時程參考",
+      "url": "https://sportsmedicine.tw/content/articles/2026-07-10-復健-prp注射後復健計畫/",
+      "note": "說明 PRP 注射後的一般復健安排；各部位的證據強弱不同，不代表選手採用相同療程。"
+    },
+    "bsi": {
+      "kind": "article",
+      "title": "運動愛好者必知！骨壓力性損傷BSI的了解和預防",
+      "url": "https://sportsmedicine.tw/content/articles/2023-04-01-運醫-運動愛好者必知-骨壓力性損傷bsi的了解和預防/",
+      "note": "說明骨壓力性損傷（BSI）的一般背景；上肢投擲相關的個案仍以來源公告為準。"
     }
   },
   "entries": {
@@ -829,8 +865,8 @@
       "note": "延伸閱讀說明一般傷害背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
     },
     "jofra-archer-2020-elbow-stress-fracture": {
-      "resources": ["overview"],
-      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      "resources": ["bsi"],
+      "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；板球投球肘的個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "manny-pacquiao-2015-shoulder": {
       "resources": ["overview"],
@@ -979,6 +1015,86 @@
     "cam-newton-2019-right-shoulder": {
       "resources": ["rotator-cuff"],
       "note": "延伸閱讀談的是退化性旋轉肌撕裂的保守治療，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "shohei-ohtani-2023-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "bryce-harper-2022-right-elbow": {
+      "resources": ["ucl", "prp-rehab"],
+      "note": "延伸閱讀提供尺側副韌帶損傷與 PRP 注射後復健的一般背景；PRP 對各部位的證據強弱不同，不代表選手採用相同療程。"
+    },
+    "gerrit-cole-2025-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "stephen-strasburg-2010-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "hyun-jin-ryu-2022-left-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "kenta-maeda-2021-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "spencer-strider-2024-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "trevor-story-2023-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "masahiro-tanaka-2014-right-elbow": {
+      "resources": ["ucl", "prp-rehab"],
+      "note": "延伸閱讀提供尺側副韌帶損傷與 PRP 注射後復健的一般背景；PRP 對各部位的證據強弱不同，不代表選手採用相同療程。"
+    },
+    "yu-darvish-2025-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "brock-purdy-2023-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "paul-george-2021-right-elbow": {
+      "resources": ["ucl"],
+      "note": "延伸閱讀說明手肘尺側副韌帶損傷的一般背景，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "rajon-rondo-2011-left-elbow": {
+      "resources": ["elbow-dislocation"],
+      "note": "延伸閱讀說明肘關節脫臼的一般處置，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "andrew-bogut-2010-right-elbow": {
+      "resources": ["elbow-dislocation"],
+      "note": "延伸閱讀說明肘關節脫臼的一般處置，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "hugo-lloris-2019-elbow": {
+      "resources": ["elbow-dislocation"],
+      "note": "延伸閱讀說明肘關節脫臼的一般處置，不代表選手採用相同療程，也不補充來源未確認的診斷。"
+    },
+    "giancarlo-stanton-2025-elbows": {
+      "resources": ["tennis-elbow", "prp-rehab"],
+      "note": "延伸閱讀談網球肘與 PRP 注射後的一般復健安排；球團沒有公布正式診斷名稱，不代表選手的診斷就是網球肘或採用相同療程。"
+    },
+    "ben-roethlisberger-2019-right-elbow": {
+      "resources": ["golfers-elbow"],
+      "note": "延伸閱讀談手肘內側屈腕與旋前肌腱起點的慢性肌腱病變；急性肌腱撕裂是不同情況，不代表選手的診斷或療程與文中相同。"
+    },
+    "ray-lewis-2012-right-triceps": {
+      "resources": ["overview"],
+      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+    },
+    "neeraj-chopra-2019-right-elbow": {
+      "resources": ["overview"],
+      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+    },
+    "joel-zumaya-2010-right-elbow": {
+      "resources": ["overview"],
+      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
     }
   }
 }

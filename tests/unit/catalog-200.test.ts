@@ -5,6 +5,7 @@ import repairs from "../../docs/reviews/2026-10-10-source-video-health/source-re
 import dateModelChanges from "../../docs/reviews/2026-11-18-site-quality/date-model-changes.json";
 import followUpRefresh from "../../docs/reviews/2026-11-18-recent-updates/changes.json";
 import semanticCorrections from "../../docs/reviews/2026-11-18-followup/content-corrections.json";
+import terminologyCorrections from "../../docs/reviews/2026-11-29-elbow-integration/terminology-corrections.json";
 import resourceData from "../../src/data/videos/observation-resources.v1.json";
 import catalog200EventData from "../../src/data/videos/event-catalog-200.v1.json";
 import { discoveryFor } from "../../src/lib/videos/discovery";
@@ -12,6 +13,7 @@ import {
   allObservationClips,
   curryThree,
   shoulderFifteen,
+  elbowTwenty,
   catalog200,
   catalog200Schema,
 } from "../../src/lib/videos/expansion";
@@ -115,6 +117,19 @@ function withRepairedCitations<
     for (const [key, value] of Object.entries(correction.after))
       Reflect.set(item, key, value);
   }
+  // Owner-directed wording only; dates, URLs and source bindings stay frozen.
+  const wording = terminologyCorrections.changes.find(
+    (change) => change.slug === item.slug && change.kind === kind,
+  );
+  if (wording) {
+    for (const [key, value] of Object.entries(wording.before))
+      expect(
+        Reflect.get(item, key),
+        `${item.slug}.${key} before terminology correction`,
+      ).toEqual(value);
+    for (const [key, value] of Object.entries(wording.after))
+      Reflect.set(item, key, value);
+  }
   return item;
 }
 
@@ -122,16 +137,19 @@ describe("catalog 200 sourced expansion", () => {
   it("preserves prior events and admits the selected 42 once", () => {
     expect(catalog200.clips).toEqual(selected.clips.map(withRepairedCitations));
     expect(catalog200.clips).toHaveLength(42);
-    expect(allObservationClips).toHaveLength(211);
-    expect(eventUpdates.entries).toHaveLength(218);
-    expect(publicVideoIds.size).toBe(217);
-    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(211);
+    expect(allObservationClips).toHaveLength(231);
+    expect(eventUpdates.entries).toHaveLength(238);
+    expect(publicVideoIds.size).toBe(237);
+    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(231);
     expect(new Set(catalog200.clips.map((c) => c.videoId)).size).toBe(42);
     expect(nerveInjuryGroup(allObservationClips).count).toBe(4);
     const added = new Set(
-      [...selected.clips, ...curryThree.clips, ...shoulderFifteen.clips].map(
-        (c) => c.slug,
-      ),
+      [
+        ...selected.clips,
+        ...curryThree.clips,
+        ...shoulderFifteen.clips,
+        ...elbowTwenty.clips,
+      ].map((c) => c.slug),
     );
     expect(baseline.clips).toHaveLength(151);
     expect(baseline.eventEntries).toHaveLength(158);
@@ -309,7 +327,12 @@ describe("catalog 200 sourced expansion", () => {
       expect(links.find((l) => l.kind === "sport")!.href).toBe(
         "/sports/" + sport + "/",
       );
-      const expected = selected.resourceEntries[slug];
+      const relinked = terminologyCorrections.resourceChanges.find(
+        (change) => change.slug === slug,
+      );
+      if (relinked)
+        expect(selected.resourceEntries[slug]).toEqual(relinked.before);
+      const expected = relinked?.after ?? selected.resourceEntries[slug];
       expect((resourceData.entries as Record<string, unknown>)[slug]).toEqual(
         expected,
       );
