@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "scope": "owned-https-preview-playback; registry left pending for owner evidence review",
+  "recordedAt": "2026-11-29T00:25:00Z",
+  "ownerInstructions": ["commit and push ,部署", "連專文"],
+  "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+  "preview": {
+    "project": "sports-injury-atlas",
+    "environment": "Preview",
+    "branch": "preview-shoulder-20261129",
+    "deploymentId": "0f2f369f-7276-4134-afe4-6469fed2ff37",
+    "deploymentUrl": "https://0f2f369f.sports-injury-atlas.pages.dev",
+    "aliasUrl": "https://preview-shoulder-20261129.sports-injury-atlas.pages.dev",
+    "uploadedAt": "2026-11-29T00:03:26Z",
+    "artifact": "artifacts/public-preview built by npm run build:public-preview at sourceCommit: 292 HTML pages, 218 videos, every page noindex, robots.txt disallows all, playback statistics disabled",
+    "addedToArtifact": "_headers only, written from PUBLIC_HEADERS in src/lib/ui/public-security-policy.ts and byte-identical to the _headers of the 2026-11-19 production artifact, so the preview serves the production Content-Security-Policy",
+    "notInArtifact": "_redirects (removed-video redirects are written only by the release artifact checker)",
+    "versionJson": "cf6063468734e81ceb855923c06ca97b76ba5871 on both preview URLs",
+    "responseChecks": "video pages returned 200 with the production Content-Security-Policy and x-robots-tag: noindex",
+    "tool": "wrangler 4.125.0, pages deploy from the repository root so the existing Functions and the preview D1 binding apply"
+  },
+  "productionUnchanged": {
+    "url": "https://injury.sportsmedicine.tw",
+    "versionJson": "efd5aa5aca4b6754b1ca4a6440b2aed20d7a67ad",
+    "deploymentId": "9a38af65-df01-4d12-83d8-df61b0f4e4d8",
+    "checkedAfterPreviewUpload": true
+  },
+  "playback": {
+    "runner": "scripts/public-launch/verify-expansion-playback.mjs with --resume, default worklist (the whole public catalog)",
+    "browser": "Google Chrome, headless, through the Playwright chrome channel",
+    "origin": "https://0f2f369f.sports-injury-atlas.pages.dev",
+    "startedAt": "2026-11-29T00:03:56.012Z",
+    "finishedAt": "2026-11-29T00:18:48.000Z",
+    "catalogVideos": 218,
+    "attempts": 223,
+    "pathsWithAcceptedPlayedReceipt": 218,
+    "playedOnFirstAttempt": 213,
+    "playedOnSecondAttempt": 5,
+    "newBatchVideos": 15,
+    "newBatchPlayedOnFirstAttempt": 15,
+    "retried": [
+      {
+        "path": "/videos/john-tavares-2021-concussion/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T00:05:29.661Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T00:18:28.873Z",
+          "status": "played",
+          "timeAfter": 93.023072
+        }
+      },
+      {
+        "path": "/videos/pv-sindhu-2023-french-open-knee/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T00:11:23.480Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T00:18:33.656Z",
+          "status": "played",
+          "timeAfter": 1971.022798
+        }
+      },
+      {
+        "path": "/videos/wout-van-aert-2024-vuelta-knee/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T00:11:59.108Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T00:18:38.557Z",
+          "status": "played",
+          "timeAfter": 180.016959
+        }
+      },
+      {
+        "path": "/videos/jake-wightman-2023-foot/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T00:14:44.648Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T00:18:42.963Z",
+          "status": "played",
+          "timeAfter": 331.010479
+        }
+      },
+      {
+        "path": "/videos/molly-seidel-2024-patella/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T00:15:08.364Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T00:18:48.000Z",
+          "status": "played",
+          "timeAfter": 286.025011
+        }
+      }
+    ],
+    "retryNote": "The five retried videos are from earlier batches and all start at a timestamp. The first attempt ended with the player frame reloading before progress could be read. YouTube reported each as playable and embeddable, and the same runner played each on the next attempt. Both attempts stay in the receipt; no status was edited by hand.",
+    "selectorRecheck": "a further full --resume run exited 0 without re-running any video",
+    "telemetry": "POST /api/plays intercepted by the runner; the preview build also has playback statistics disabled, so no play was recorded",
+    "captions": "5 of the 218 entries require captions and the runner recorded captions enabled for each; none of the 15 new videos requires captions; caption quality was not reviewed"
+  },
+  "registryBindingDraft": {
+    "appliedToRegistry": false,
+    "why": "docs/reviews/current-playback.v1.json says owner evidence review is pending, and scripts/public-launch/release-authorization.ts lists the file as protected evidence of the consumed 2026-11-19 authorization. It was not edited.",
+    "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+    "inputTreeDigest": "41f642e3937d3140e6c25be5dce2793507046c29bdea57adbec774d0b0f9ea30",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "origin": "https://0f2f369f.sports-injury-atlas.pages.dev",
+    "receiptFiles": [
+      {
+        "path": "docs/reviews/2026-11-29-shoulder-integration/playback/receipt.json",
+        "sha256": "73c6ac8cd4222b29d46e6cb1638d1b2e015eb8d28618a04dd7de2e33ad7ce7c5"
+      }
+    ],
+    "evidenceWindow": "the release selector rejects receipts older than seven days, so the earliest of these stops counting at 2026-12-06T00:03:56Z"
+  },
+  "doesNotAttest": [
+    "physician-medical-review",
+    "video-full-content-review",
+    "caption-quality",
+    "production-release-approval",
+    "dependency-audit"
+  ]
+}

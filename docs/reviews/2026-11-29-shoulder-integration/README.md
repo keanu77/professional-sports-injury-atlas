@@ -59,6 +59,18 @@ commit 後用正式流程的同一支 runner（`verify-expansion-playback.mjs`�
 
 這份預檢**不是發布用的實播證據**：正式 registry 只接受自有 HTTPS 來源，`docs/reviews/current-playback.v1.json` 維持 pending。
 
+## 預覽部署與自有網域實播
+
+擁有者於 2026-11-29 指示「commit and push ,部署」。分支已推送，並把 `cf60634` 的預覽建置部署到 Cloudflare Pages 的預覽環境（不是正式站），紀錄在 [preview-playback.json](preview-playback.json)。
+
+- 預覽網址：<https://0f2f369f.sports-injury-atlas.pages.dev>，`/version.json` 是 `cf60634`。每頁都有 noindex，`robots.txt` 全站禁止，播放統計關閉。
+- 上傳內容是 `npm run build:public-preview` 的成品，另外只加上 `_headers`，內容與 2026-11-19 正式成品的 `_headers` 逐位元組相同，所以預覽站套用正式站的內容安全政策。
+- 部署後正式站 `/version.json` 仍是 `efd5aa5`。
+
+接著用同一支 runner 對預覽站跑完整目錄。218 支都有通過的實播紀錄，本批 15 支都是第一次就通過，李政厚那支在自有網域正常播放。另有 5 支原有影片（John Tavares、PV Sindhu、Wout van Aert、Jake Wightman、Molly Seidel，都是從指定時間點起播）第一次因播放框架重新載入而沒有讀到進度，YouTube 回報這 5 支都可播放且允許嵌入，同一支 runner 重試後通過。兩次嘗試都保留在 [playback/receipt.json](playback/receipt.json)，沒有手動改狀態。5 個需要字幕的核心案例都有字幕開啟的紀錄，字幕品質沒有審閱。
+
+`docs/reviews/current-playback.v1.json` **沒有改動，仍是 pending**：登錄檔註明要擁有者審閱證據，而且該檔被列為已使用的 2026-11-19 授權的受保護證據。要填入的值（來源 commit、輸入雜湊、目錄雜湊、來源網址、紀錄檔雜湊）已整理在 `preview-playback.json` 的 `registryBindingDraft`。發布檢查只接受 7 天內的紀錄，這批最早一筆在 2026-12-06T00:03:56Z 到期。`playback/receipt.json` 是 runner 的原始輸出，為了維持雜湊沒有用 Prettier 重排。
+
 ## 發布邊界
 
-本批提交在分支 `content/shoulder-fifteen-20261129`，沒有推送或部署。正式站仍是先前版本。全站當期播放 registry 仍 pending，本批 15 支同樣需要實播驗收；20 份其他教材核可不在本次範圍。驗證結果見 `validation.json`。
+本批提交在分支 `content/shoulder-fifteen-20261129`，已推送，只部署到預覽環境。正式站仍是先前版本（`efd5aa5`，203 支）。全站當期播放 registry 仍 pending，等擁有者審閱上述實播紀錄；依賴安全稽核、真人讀者測試與 20 份其他教材核可不在本次範圍，仍未完成。驗證結果見 `validation.json`。

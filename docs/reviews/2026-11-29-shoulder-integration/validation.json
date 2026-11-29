@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-11-28T18:41:12Z",
-  "applicationCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+  "recordedAt": "2026-11-29T00:25:00Z",
+  "applicationCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
   "baseCommit": "56c6aff",
   "branch": "content/shoulder-fifteen-20261129",
   "previousCatalogCount": 203,
@@ -11,14 +11,14 @@
   "eventContentCheck": "owner-authorized; sources checked by AI assistant; no physician review",
   "checks": {
     "typecheck": {
-      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
       "files": 455,
       "errors": 0,
       "warnings": 0,
       "hints": 17
     },
     "unit": {
-      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
       "files": 126,
       "passed": 1810,
       "failed": 0
@@ -29,7 +29,7 @@
     "semanticReceipts": "valid; existing receipts unchanged",
     "format": "all changed files pass Prettier; 166 previously unformatted tracked files under docs/reviews were not touched",
     "publicDesktopAndMobileCiList": {
-      "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
       "scope": "the ten spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
       "passed": 264,
       "skippedReviewOnly": 30,
@@ -37,7 +37,7 @@
       "flaky": 0
     },
     "publicDesktopAndMobileAllSpecs": {
-      "scope": "run in a throwaway local copy before the further-reading links were changed",
+      "scope": "run in a throwaway local copy before the first commit; not repeated at cf60634",
       "passed": 362,
       "skipped": 34,
       "failed": 76,
@@ -50,22 +50,37 @@
       "artifactType": "public-ui-preview",
       "deployable": false,
       "clinicalApproval": false,
-      "commit": "7ded6541f907881a28da76b4042b79daf454b56d",
+      "commit": "cf6063468734e81ceb855923c06ca97b76ba5871",
       "htmlPages": 292,
       "publicVideoCount": 218,
-      "builtAt": "2026-11-28T18:40:26.836Z"
+      "builtAt": "2026-11-28T23:49:24.705Z"
     },
-    "furtherReadingLinks": "both sportsmedicine.tw article URLs returned HTTP 200 when checked",
+    "furtherReadingLinks": "both sportsmedicine.tw article URLs returned HTTP 200 when checked at the earlier commit; the built pages for the five newly linked events were read and list the dislocation article first",
     "dependencies": "unchanged package and lock",
-    "environmentAndService": "no new variables, service changes or database migrations"
+    "environmentAndService": "no new variables, service changes or database migrations",
+    "ownedPreviewPlayback": {
+      "record": "preview-playback.json",
+      "receipt": "playback/receipt.json",
+      "catalogVideos": 218,
+      "pathsWithAcceptedPlayedReceipt": 218,
+      "playedOnSecondAttempt": 5,
+      "registryStatus": "pending; not edited"
+    }
   },
-  "workingTreeNote": "With uncommitted files this repository fails content:check, the public preview build and three follow-up unit tests by design. Pre-commit verification therefore ran in a throwaway local copy; the figures above were then re-run on the real commit with a clean tree.",
+  "workingTreeNote": "With uncommitted files this repository fails content:check, the public preview build and three follow-up unit tests by design. The figures above were run on the real commit with a clean tree.",
   "notDone": [
-    "push",
-    "deployment",
-    "real playback acceptance for the 15 videos",
-    "caption review",
+    "pull request",
+    "production deployment",
+    "owner review of the playback evidence and registry binding",
+    "caption quality review",
     "physician medical review",
     "dependency audit re-check"
+  ],
+  "earlierApplicationCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+  "changeSinceEarlierCommit": "five dislocation-related labral events now also link the SLAP article (owner instruction 2026-11-29); catalog, videos and event text unchanged",
+  "done": [
+    "push of content/shoulder-fifteen-20261129",
+    "Cloudflare Pages preview deployment (not production)",
+    "real playback of all 218 videos on the owned HTTPS preview"
   ]
 }
