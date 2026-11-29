@@ -1,10 +1,15 @@
 {
   "schemaVersion": 1,
-  "status": "pending",
-  "sourceCommit": null,
-  "inputTreeDigest": null,
-  "catalogDigest": null,
-  "origin": null,
-  "receiptFiles": [],
-  "note": "2026-11-18 quality implementation: current real playback and owner evidence review are pending. This registry intentionally blocks release and does not alter historical clinical approvals."
+  "status": "ready",
+  "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+  "inputTreeDigest": "41f642e3937d3140e6c25be5dce2793507046c29bdea57adbec774d0b0f9ea30",
+  "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+  "origin": "https://0f2f369f.sports-injury-atlas.pages.dev",
+  "receiptFiles": [
+    {
+      "path": "docs/reviews/2026-11-29-shoulder-integration/playback/receipt.json",
+      "sha256": "73c6ac8cd4222b29d46e6cb1638d1b2e015eb8d28618a04dd7de2e33ad7ce7c5"
+    }
+  ],
+  "note": "2026-11-29: all 218 public paths played on the owned HTTPS preview at the source commit; five earlier videos passed on a second attempt and both attempts are kept in the receipt. The owner was given this summary and replied \"可以放到正式站\". Operational playback evidence only; it does not alter clinical approvals. The previous pending registry is preserved in Git history at 149a63b."
 }
