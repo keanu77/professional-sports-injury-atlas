@@ -73,4 +73,4 @@ commit 後用正式流程的同一支 runner（`verify-expansion-playback.mjs`�
 
 ## 發布邊界
 
-本批提交在分支 `content/shoulder-fifteen-20261129`，已推送，只部署到預覽環境。正式站仍是先前版本（`efd5aa5`，203 支）。全站當期播放 registry 仍 pending，等擁有者審閱上述實播紀錄；依賴安全稽核、真人讀者測試與 20 份其他教材核可不在本次範圍，仍未完成。驗證結果見 `validation.json`。
+擁有者於 2026-11-29 回覆「可以放到正式站」後，本批已發布到正式站（`cb578f1`，218 支），走一般發布流程，沒有使用例外；紀錄見 [../2026-11-29-release/README.md](../2026-11-29-release/README.md)。上一節寫的「登錄檔仍是 pending」是發布前的狀態，發布時已依擁有者指示綁定為 ready。真人讀者測試與 20 份其他教材核可不在本次範圍，仍未完成。驗證結果見 `validation.json`。

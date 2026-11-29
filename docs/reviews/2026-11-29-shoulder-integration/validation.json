@@ -64,23 +64,23 @@
       "catalogVideos": 218,
       "pathsWithAcceptedPlayedReceipt": 218,
       "playedOnSecondAttempt": 5,
-      "registryStatus": "pending; not edited"
+      "registryStatus": "ready since cb578f1"
     }
   },
   "workingTreeNote": "With uncommitted files this repository fails content:check, the public preview build and three follow-up unit tests by design. The figures above were run on the real commit with a clean tree.",
   "notDone": [
     "pull request",
-    "production deployment",
-    "owner review of the playback evidence and registry binding",
     "caption quality review",
     "physician medical review",
-    "dependency audit re-check"
+    "reader testing and teaching-material review"
   ],
   "earlierApplicationCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
   "changeSinceEarlierCommit": "five dislocation-related labral events now also link the SLAP article (owner instruction 2026-11-29); catalog, videos and event text unchanged",
   "done": [
     "push of content/shoulder-fifteen-20261129",
     "Cloudflare Pages preview deployment (not production)",
-    "real playback of all 218 videos on the owned HTTPS preview"
+    "real playback of all 218 videos on the owned HTTPS preview",
+    "playback registry bound ready and release inputs bound at cb578f1 on owner authorization",
+    "production deployment 98dd9647 verified live; see docs/reviews/2026-11-29-release"
   ]
 }
