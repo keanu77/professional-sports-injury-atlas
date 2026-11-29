@@ -71,6 +71,12 @@ Rondo、Bogut、Lloris、Zumaya 四支影片的上傳者不是聯盟、球隊或
 
 擁有者排除：徐若熙（2022）。尚未查核來源的備選見 `research/candidates/2026-11-29-elbow-ucl-dislocation-tendon.json` 的 `notIntegrated`。
 
+## 預覽部署與實播
+
+擁有者回覆「commit、推送並部署預覽站」後，本批以 `53c45b7` 提交並推送，部署到 Cloudflare Pages 的預覽環境：<https://31d86961.sports-injury-atlas.pages.dev>（全站 noindex，播放統計停用）。
+
+在預覽站用實播程式跑完整份目錄：238 支都有播放成功的紀錄，其中 234 支第一次就成功，4 支既有影片重試後成功，20 支新影片都是第一次成功。「播放成功」指嵌入播放器在這個網域啟動且播放位置前進，沒有人看過影片內容。細節見 [preview-playback.json](preview-playback.json)，原始紀錄在 [playback/receipt.json](playback/receipt.json)。
+
 ## 發布邊界
 
-本批在分支 `content/elbow-twenty-20261129`，沒有推送或部署。正式站仍是 `cb578f1`（218 支）。發布輸入已變動，`docs/reviews/current-playback.v1.json` 與 `src/data/public-launch.v1.json` 的綁定不再相符；要上正式站得重新部署預覽、完成 238 支實播並重綁。驗證結果見 `validation.json`。
+分支 `content/elbow-twenty-20261129` 已推送，還沒有開 PR。正式站仍是 `cb578f1`（218 支），沒有變動。`docs/reviews/current-playback.v1.json` 與 `src/data/public-launch.v1.json` 仍綁定 218 支的版本；要上正式站，需要擁有者同意後用這次的實播紀錄重綁，紀錄最早一筆在 2026-12-06T12:24:28Z 到期。驗證結果見 `validation.json`。
