@@ -67,6 +67,8 @@ Rondo、Bogut、Lloris、Zumaya 四支影片的上傳者不是聯盟、球隊或
 
 目錄裡還有其他地方使用「疲勞性骨折」，不在這次指示範圍內，沒有修改：Paula Badosa 2023、Rafael Nadal 2022（肋骨）、Tiger Woods 2008（含一份教材草稿）、Aaron Judge 2026（含影片頁的一句固定文字）四個事件，以及 Rafael Nadal 2022（腹部）與 Jake Wightman 2023 兩筆的說明文字。
 
+2026-11-30 更新：擁有者同意後，上述條目已一併修改，紀錄在 [2026-11-30-bsi-terminology](../2026-11-30-bsi-terminology/README.md)。
+
 ## 沒有收錄
 
 擁有者排除：徐若熙（2022）。尚未查核來源的備選見 `research/candidates/2026-11-29-elbow-ucl-dislocation-tendon.json` 的 `notIntegrated`。

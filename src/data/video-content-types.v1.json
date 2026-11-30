@@ -1988,7 +1988,7 @@
       "evidenceRefs": [
         "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/169"
       ],
-      "reviewNote": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎疲勞性骨折的事件依據為 WTA 2023 年公告，不能將較晚的訪談理解為新骨折。",
+      "reviewNote": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎骨壓力性損傷（BSI）的事件依據為 WTA 2023 年公告，公告用詞為 stress fracture；不能將較晚的訪談理解為新骨折。",
       "speakerRole": "傷者本人；採訪、聲明、本人日誌或旁白的形式以引用紀錄為準"
     },
     {
@@ -2169,12 +2169,12 @@
       "evidenceRefs": [
         "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/185"
       ],
-      "reviewNote": "賽前已存在疲勞性骨折；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
+      "reviewNote": "賽前已存在骨壓力性損傷（BSI）；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
       "segments": [
         {
           "startSeconds": 1628,
           "typeIds": ["immediate-aftermath"],
-          "note": "帶傷比賽時的不適反應，不能指出疲勞性骨折形成的瞬間。"
+          "note": "帶傷比賽時的不適反應，不能指出骨壓力性損傷（BSI）形成的瞬間。"
         }
       ]
     },

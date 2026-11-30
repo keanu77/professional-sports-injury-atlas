@@ -106,6 +106,15 @@ export const INJURY_SEARCH_SYNONYMS = [
   ["rotator cuff", "旋轉肌袖", "旋轉肌"],
   ["ucl", "ulnar collateral ligament", "尺側副韌帶"],
   ["tommy john", "尺側副韌帶重建"],
+  // Readers still search the older Chinese names; pages show the house term.
+  [
+    "bsi",
+    "bone stress injury",
+    "stress fracture",
+    "骨壓力性損傷",
+    "疲勞性骨折",
+    "壓力性骨折",
+  ],
 ] as const;
 
 export function injurySearchAliases(attributedInjury: string): string {

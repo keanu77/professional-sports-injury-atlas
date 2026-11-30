@@ -6,6 +6,7 @@ import dateModelChanges from "../../docs/reviews/2026-11-18-site-quality/date-mo
 import followUpRefresh from "../../docs/reviews/2026-11-18-recent-updates/changes.json";
 import semanticCorrections from "../../docs/reviews/2026-11-18-followup/content-corrections.json";
 import terminologyCorrections from "../../docs/reviews/2026-11-29-elbow-integration/terminology-corrections.json";
+import bsiTerminology from "../../docs/reviews/2026-11-30-bsi-terminology/terminology-corrections.json";
 import resourceData from "../../src/data/videos/observation-resources.v1.json";
 import catalog200EventData from "../../src/data/videos/event-catalog-200.v1.json";
 import { discoveryFor } from "../../src/lib/videos/discovery";
@@ -31,6 +32,16 @@ import {
   observationResourcesFor,
 } from "../../src/lib/videos/observation-guidance";
 import { nerveInjuryGroup } from "../../src/lib/videos/nerve-categories";
+
+// Two owner-directed wording passes; each slug and kind is corrected once.
+const wordingChanges = [
+  ...terminologyCorrections.changes,
+  ...bsiTerminology.changes,
+];
+const relinkedResources = [
+  ...terminologyCorrections.resourceChanges,
+  ...bsiTerminology.resourceChanges,
+];
 
 // Keep the original review evidence immutable. Apply only the separately
 // documented citation maintenance and sourced follow-up refresh before
@@ -118,7 +129,7 @@ function withRepairedCitations<
       Reflect.set(item, key, value);
   }
   // Owner-directed wording only; dates, URLs and source bindings stay frozen.
-  const wording = terminologyCorrections.changes.find(
+  const wording = wordingChanges.find(
     (change) => change.slug === item.slug && change.kind === kind,
   );
   if (wording) {
@@ -327,9 +338,7 @@ describe("catalog 200 sourced expansion", () => {
       expect(links.find((l) => l.kind === "sport")!.href).toBe(
         "/sports/" + sport + "/",
       );
-      const relinked = terminologyCorrections.resourceChanges.find(
-        (change) => change.slug === slug,
-      );
+      const relinked = relinkedResources.find((change) => change.slug === slug);
       if (relinked)
         expect(selected.resourceEntries[slug]).toEqual(relinked.before);
       const expected = relinked?.after ?? selected.resourceEntries[slug];

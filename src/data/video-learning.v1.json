@@ -645,14 +645,14 @@
       "status": "editorial-draft",
       "clinicalApproval": "pending",
       "title": "Tiger Woods：慢性形成與比賽成績",
-      "objective": "理解比賽片段無法直接顯示疲勞性傷害形成的時間。",
+      "objective": "理解比賽片段無法直接顯示骨壓力性損傷（BSI）形成的時間。",
       "observationQuestions": [
         "這支片段能顯示傷害形成，還是只能提供參賽或不適的線索？",
         "本頁如何區分已知傷害、其他舊傷與不能分辨的疼痛來源？"
       ],
       "selfChecks": [
         {
-          "question": "可以在影片中指出疲勞性骨折形成的瞬間嗎？",
+          "question": "可以在影片中指出骨壓力性損傷（BSI）形成的瞬間嗎？",
           "answer": "不可以。頁面明示畫面無法指出形成瞬間，也無法分配膝部舊傷與脛骨痛的比例。",
           "basisFields": ["mechanism.limitation"]
         },
@@ -665,12 +665,12 @@
       "comparison": {
         "slug": "aaron-judge-2026-rib",
         "videoUrl": "https://www.youtube.com/watch?v=-M5v2OSrnEY",
-        "prompt": "比較兩頁對疲勞性骨折起點及回場資訊的限制。"
+        "prompt": "比較兩頁對骨壓力性損傷（BSI）起點及回場資訊的限制。"
       },
       "basis": [
         {
           "field": "mechanism.summary",
-          "text": "本人官方年表記載高爾夫訓練時左脛骨兩處疲勞性骨折。",
+          "text": "本人官方年表記載高爾夫訓練時左脛骨兩處骨壓力性損傷（BSI），年表用詞為 double stress fracture。",
           "sourceIndexes": [1, 2],
           "sourceUrls": [
             "https://news.tigerwoods.com/about-tiger/",
@@ -679,7 +679,7 @@
         },
         {
           "field": "mechanism.limitation",
-          "text": "畫面無法指出疲勞性骨折形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。",
+          "text": "畫面無法指出骨壓力性損傷（BSI）形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。",
           "sourceIndexes": [],
           "sourceUrls": []
         }

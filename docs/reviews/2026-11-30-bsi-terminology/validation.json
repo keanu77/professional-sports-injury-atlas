@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T15:45:00Z",
+  "state": "application change verified before commit; preview, playback and production release are recorded separately",
+  "baseCommit": "2815cd02a638337bcda8b58d14f8541004eb2379",
+  "branch": "content/elbow-twenty-20261129",
+  "catalogCount": 238,
+  "catalogCountChanged": false,
+  "eventsReworded": 4,
+  "contextMentionsReworded": 2,
+  "releaseInputFilesChanged": [
+    "src/data/video-content-types.v1.json",
+    "src/data/video-learning.v1.json",
+    "src/data/videos/catalog-200.v1.json",
+    "src/data/videos/event-catalog-200.v1.json",
+    "src/data/videos/event-judge-rib.v1.json",
+    "src/data/videos/judge-rib.v1.json",
+    "src/data/videos/observation-resources.v1.json",
+    "src/lib/videos/search-aliases.ts",
+    "src/pages/videos/[slug].astro"
+  ],
+  "contentCheck": "wording only, by an AI assistant under the owner's terminology rule; source wording re-read for six sources; no physician review",
+  "checks": {
+    "where": "a throwaway clone whose tree held exactly the files of this change; this validation file was added afterwards",
+    "typecheck": { "files": 459, "errors": 0, "warnings": 0, "hints": 17 },
+    "unit": { "files": 128, "passed": 1841, "failed": 0 },
+    "content": "passed: 26 cases, 3 overviews, 1 update",
+    "plan": "passed: 45 bound documents",
+    "brand": "passed",
+    "semanticReceipts": "valid; the 32 existing receipts do not cover the reworded events",
+    "dependencyAudit": "passed: zero advisories",
+    "format": "all changed and new files pass Prettier",
+    "teachingDraftBinding": "the Tiger Woods draft still matches the event text word for word and stays an unapproved draft",
+    "previewBuild": { "htmlPages": 312, "publicVideoCount": 238 },
+    "builtPagesScan": "no older term in the visible text of any of the 312 pages; the older names appear only inside the search-text attribute of the five matching cards",
+    "publicDesktopAndMobileCiList": {
+      "scope": "the twelve spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
+      "passed": 326,
+      "skippedReviewOnly": 30,
+      "failed": 0,
+      "firstRun": "323 passed and 3 failed. Two failures were the new search test on both projects: it asserted that the whole page lacked the older name, but the page echoes the typed query; the assertion now covers the listed cards. The third was the existing mobile contribution-form accessibility check (target-size on two radio inputs), which this change does not touch; it passed 8 of 8 when repeated alone and passed in the full rerun.",
+      "knownIntermittent": "e2e/contributions.spec.ts:284 on mobile-chromium failed once in this session"
+    },
+    "furtherReadingLink": "the sportsmedicine.tw bone stress injury article returned HTTP 200 on 2026-11-30"
+  },
+  "notDone": [
+    "physician review of the reworded text",
+    "re-checking dates, sides and other facts of the six entries; only the source wording was re-read",
+    "browser specs outside the CI list were not rerun"
+  ]
+}

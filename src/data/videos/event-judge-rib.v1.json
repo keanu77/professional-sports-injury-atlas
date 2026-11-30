@@ -8,7 +8,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=-M5v2OSrnEY",
       "eventDate": "2026-04-26",
       "eventDateCertainty": "reported",
-      "injury": "洋基公布右側第一肋骨疲勞性骨折（stress fracture）。",
+      "injury": "洋基公布右側第一肋骨骨壓力性損傷（BSI），公告用詞為 stress fracture。",
       "returnDate": "2026-09-08",
       "returnSummary": "AP 報導 Judge 於 2026-09-08 對洛磯的 MLB 例行賽先發守右外野、打第三棒；自 5 月 31 日最後出賽後缺席 84 場。這是實際出賽紀錄，並非一般患者的回場標準。",
       "context": "4 月 26 日是球員回溯的可能受傷起點，因此不呈現確定的傷後天數。2019／2020 年舊傷另列於歷史背景來源，與本頁的 2026 年事件分開。",
@@ -24,7 +24,7 @@
           "傷勢名稱以球隊醫療公告為依據，後續進展分別看影像評估與正式出賽紀錄。"
         ],
         "explanation": {
-          "text": "第一肋骨與肩帶周圍肌肉的拉力有關。棒球揮棒相關的個案報告提出，反覆肌肉牽拉與剪力可能形成疲勞性骨折；一次撞擊造成的外傷性骨折則是另一種機制。這些一般原理不能直接判定 Judge 的個別成因。",
+          "text": "第一肋骨與肩帶周圍肌肉的拉力有關。棒球揮棒相關的個案報告提出，反覆肌肉牽拉與剪力可能形成骨壓力性損傷（BSI）；一次撞擊造成的外傷性骨折則是另一種機制。這些一般原理不能直接判定 Judge 的個別成因。",
           "sourceIndexes": [6, 7]
         },
         "research": {
@@ -43,7 +43,7 @@
         {
           "date": "2026-06-05",
           "title": "官方公告傷勢與複查計畫",
-          "text": "右側第一肋骨疲勞性骨折；先休息、限制活動，約 4–6 週後重新影像評估。複查時間不等於可復賽時間。",
+          "text": "右側第一肋骨骨壓力性損傷（BSI），公告用詞為 stress fracture；先休息、限制活動，約 4–6 週後重新影像評估。複查時間不等於可復賽時間。",
           "sourceIndexes": [1]
         },
         {
@@ -67,7 +67,7 @@
       ],
       "sources": [
         {
-          "title": "洋基官方：右側第一肋骨疲勞性骨折及複查計畫",
+          "title": "洋基官方：右側第一肋骨骨壓力性損傷（BSI）及複查計畫",
           "url": "https://www.mlb.com/press-release/update-on-of-aaron-judge",
           "publishedAt": "2026-06-05"
         },
@@ -92,7 +92,7 @@
           "publishedAt": "2026-09-08"
         },
         {
-          "title": "Kawashima 等：揮棒相關第一肋骨疲勞性骨折兩例（PMID 26657823）",
+          "title": "Kawashima 等：揮棒相關第一肋骨骨壓力性損傷（BSI）兩例（PMID 26657823）",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26657823/",
           "publishedAt": null
         },

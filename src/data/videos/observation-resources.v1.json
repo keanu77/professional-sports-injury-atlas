@@ -168,7 +168,7 @@
       "kind": "article",
       "title": "運動愛好者必知！骨壓力性損傷BSI的了解和預防",
       "url": "https://sportsmedicine.tw/content/articles/2023-04-01-運醫-運動愛好者必知-骨壓力性損傷bsi的了解和預防/",
-      "note": "說明骨壓力性損傷（BSI）的一般背景；上肢投擲相關的個案仍以來源公告為準。"
+      "note": "說明骨壓力性損傷（BSI）的一般背景；個別選手的部位、嚴重程度與處置仍以來源公告為準。"
     }
   },
   "entries": {
@@ -201,8 +201,8 @@
       "note": "胸部傷害的一般資訊與警訊請見本頁來源；此案例不是腦震盪或肋軟骨傷勢。"
     },
     "aaron-judge-2026-rib": {
-      "resources": ["overview"],
-      "note": "主題總覽提供一般運動傷害資訊；第一肋骨的研究與胸部傷害處理來源請見本頁，不以其他部位的復健時程代用。"
+      "resources": ["bsi"],
+      "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；第一肋骨的研究與胸部傷害處理來源請見本頁，不以其他部位的復健時程代用。"
     },
     "zverev-roland-garros-2022": {
       "resources": ["ankle", "cai"],
@@ -821,12 +821,12 @@
       "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "paula-badosa-2023-spinal-stress-fracture": {
-      "resources": ["overview"],
-      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      "resources": ["bsi"],
+      "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；脊椎的個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "rafael-nadal-2022-rib-stress-fracture": {
-      "resources": ["overview"],
-      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      "resources": ["bsi"],
+      "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；肋骨的個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "jake-wightman-2023-foot": {
       "resources": ["overview"],
@@ -885,8 +885,8 @@
       "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "tiger-woods-2008-tibial-stress-fractures": {
-      "resources": ["overview"],
-      "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      "resources": ["bsi"],
+      "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；脛骨的個別診斷與處置仍以本頁來源及專業評估為準。"
     },
     "mirabai-chanu-2023-hip": {
       "resources": ["overview"],
