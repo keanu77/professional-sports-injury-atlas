@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
-  "inputTreeDigest": "41f642e3937d3140e6c25be5dce2793507046c29bdea57adbec774d0b0f9ea30",
-  "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
-  "origin": "https://0f2f369f.sports-injury-atlas.pages.dev",
+  "sourceCommit": "543c7e2a2c2393135920e800b889161ee70bca7e",
+  "inputTreeDigest": "9b00c49fe2b0177703de497d4f768b116ce4cd58178f3896ac8f009632ba0905",
+  "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
+  "origin": "https://a67696b1.sports-injury-atlas.pages.dev",
   "receiptFiles": [
     {
-      "path": "docs/reviews/2026-11-29-shoulder-integration/playback/receipt.json",
-      "sha256": "73c6ac8cd4222b29d46e6cb1638d1b2e015eb8d28618a04dd7de2e33ad7ce7c5"
+      "path": "docs/reviews/2026-12-01-release/playback/receipt.json",
+      "sha256": "855a887a181c6cb6c789bbdb6b9dfdacf7c523168c5932ee6dea6e475b3a5ef3"
     }
   ],
-  "note": "2026-11-29: all 218 public paths played on the owned HTTPS preview at the source commit; five earlier videos passed on a second attempt and both attempts are kept in the receipt. The owner was given this summary and replied \"可以放到正式站\". Operational playback evidence only; it does not alter clinical approvals. The previous pending registry is preserved in Git history at 149a63b."
+  "note": "2026-12-01: all 238 public paths played on the owned HTTPS preview at the source commit; two earlier videos passed on a second attempt and both attempts are kept in the receipt. The owner had replied \"1.放上正式站  2.改 3.開\" after the summary of the previous 238-video run; this run repeats it for the reworded revision the same reply asked for. Operational playback evidence only; it does not alter clinical approvals. The previous ready registry is preserved in Git history at cb578f1."
 }
