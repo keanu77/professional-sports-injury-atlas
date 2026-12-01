@@ -1,58 +1,97 @@
 {
   "schemaVersion": 1,
   "scope": "owned-https-preview-playback used for this release",
-  "recordedAt": "2026-12-01T15:43:59Z",
-  "sourceCommit": "543c7e2a2c2393135920e800b889161ee70bca7e",
+  "recordedAt": "2026-12-01T18:15:47Z",
+  "sourceCommit": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8",
   "preview": {
     "project": "sports-injury-atlas",
     "environment": "Preview",
-    "branch": "preview-bsi-20261130",
-    "deploymentUrl": "https://a67696b1.sports-injury-atlas.pages.dev",
-    "aliasUrl": "https://preview-bsi-20261130.sports-injury-atlas.pages.dev",
-    "uploadedAt": "2026-12-01T15:30:16Z",
+    "branch": "preview-bsi-20261201",
+    "deploymentUrl": "https://98bc09ae.sports-injury-atlas.pages.dev",
+    "aliasUrl": "https://preview-bsi-20261201.sports-injury-atlas.pages.dev",
+    "uploadedAt": "2026-12-01T18:02:31Z",
     "artifact": "artifacts/public-preview built by npm run build:public-preview at sourceCommit: 312 HTML pages, 238 videos, every page noindex, playback statistics disabled",
     "addedToArtifact": "_headers only, written from PUBLIC_HEADERS in src/lib/ui/public-security-policy.ts; sha256 d848d943a6589609be3fd26e8bea01c1611228d766a4e8335924d4ecf1b8ee9d, the same bytes as on the two earlier previews",
-    "versionJson": "543c7e2a2c2393135920e800b889161ee70bca7e on both preview URLs",
+    "versionJson": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8 on both preview URLs",
     "responseChecks": "a video page returned 200 with the production Content-Security-Policy and x-robots-tag: noindex; the home page lists 238 distinct videos; the four reworded event pages and the earlier cricket elbow page show the owner's term, link the site's bone stress injury article and show none of the older names in visible text",
-    "tool": "wrangler 4.125.0, pages deploy from the repository root"
+    "tool": "wrangler 4.125.0, pages deploy from the repository root",
+    "earlierPreviewOfThisCycle": "https://a67696b1.sports-injury-atlas.pages.dev (543c7e2), superseded; see binding.json"
   },
   "playback": {
-    "runner": "scripts/public-launch/verify-expansion-playback.mjs, default worklist (the whole public catalog), then --resume with one slug for each retry, then --resume over the whole catalog as a selector recheck (no new attempts)",
+    "runner": "scripts/public-launch/verify-expansion-playback.mjs, default worklist (the whole public catalog), then --resume with one slug for each of the four retries (three played, one failed again), then --resume over the whole catalog, which retried the remaining video and played it; a second whole-catalog --resume added no attempts",
     "browser": "Google Chrome, headless, through the Playwright chrome channel",
-    "origin": "https://a67696b1.sports-injury-atlas.pages.dev",
-    "startedAt": "2026-12-01T15:30:58.797Z",
-    "finishedAt": "2026-12-01T15:42:48.211Z",
+    "origin": "https://98bc09ae.sports-injury-atlas.pages.dev",
+    "startedAt": "2026-12-01T18:02:51.231Z",
+    "finishedAt": "2026-12-01T18:15:10.405Z",
     "catalogVideos": 238,
-    "attempts": 240,
+    "attempts": 243,
     "pathsWithAcceptedPlayedReceipt": 238,
-    "playedOnFirstAttempt": 236,
-    "playedOnSecondAttempt": 2,
+    "playedOnFirstAttempt": 234,
+    "playedAfterRetry": 4,
+    "mostAttemptsForOnePath": 3,
     "elbowBatchVideos": 20,
     "elbowBatchPlayedOnFirstAttempt": 20,
     "retried": [
       {
-        "path": "/videos/jaylon-smith-2016-peroneal-nerve/",
-        "firstAttempt": {
-          "checkedAt": "2026-12-01T15:37:52.125Z",
-          "status": "unverified",
-          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
-        },
-        "secondAttempt": {
-          "checkedAt": "2026-12-01T15:42:43.569Z",
-          "status": "played"
-        }
+        "path": "/videos/adam-peaty-2022-foot/",
+        "attempts": [
+          {
+            "checkedAt": "2026-12-01T18:10:12.036Z",
+            "status": "unverified",
+            "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+          },
+          {
+            "checkedAt": "2026-12-01T18:14:52.582Z",
+            "status": "played"
+          }
+        ]
       },
       {
-        "path": "/videos/missy-franklin-2016-shoulder/",
-        "firstAttempt": {
-          "checkedAt": "2026-12-01T15:38:27.802Z",
-          "status": "unverified",
-          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
-        },
-        "secondAttempt": {
-          "checkedAt": "2026-12-01T15:42:48.211Z",
-          "status": "played"
-        }
+        "path": "/videos/jake-wightman-2023-foot/",
+        "attempts": [
+          {
+            "checkedAt": "2026-12-01T18:10:44.599Z",
+            "status": "unverified",
+            "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+          },
+          {
+            "checkedAt": "2026-12-01T18:14:57.542Z",
+            "status": "played"
+          }
+        ]
+      },
+      {
+        "path": "/videos/jj-watt-2019-pectoral/",
+        "attempts": [
+          {
+            "checkedAt": "2026-12-01T18:09:46.245Z",
+            "status": "unverified",
+            "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+          },
+          {
+            "checkedAt": "2026-12-01T18:14:30.591Z",
+            "status": "unverified",
+            "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+          },
+          {
+            "checkedAt": "2026-12-01T18:15:10.405Z",
+            "status": "played"
+          }
+        ]
+      },
+      {
+        "path": "/videos/tom-aspinall-2022-knee/",
+        "attempts": [
+          {
+            "checkedAt": "2026-12-01T18:11:19.592Z",
+            "status": "unverified",
+            "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+          },
+          {
+            "checkedAt": "2026-12-01T18:15:03.698Z",
+            "status": "played"
+          }
+        ]
       }
     ],
     "requiredCaptionRows": 5,
@@ -60,7 +99,7 @@
     "telemetry": "POST /api/plays is intercepted by the runner; no play was recorded",
     "receipt": {
       "path": "docs/reviews/2026-12-01-release/playback/receipt.json",
-      "sha256": "855a887a181c6cb6c789bbdb6b9dfdacf7c523168c5932ee6dea6e475b3a5ef3"
+      "sha256": "47daedf4854facf473c8b165414ca1706072abab6324539fcab9ab9e58af6433"
     },
     "meaningOfPlayed": "the embedded player started on this origin and its position advanced; nobody watched the videos and caption quality was not reviewed"
   }
