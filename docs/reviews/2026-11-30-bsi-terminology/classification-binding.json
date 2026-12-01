@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01",
+  "scope": "Carry one reviewed video-type row forward with the owner's bone stress injury wording. Labels, segment start time and segment types are the reviewed ones; only the segment note's wording differs. No new viewing, classification or clinical approval.",
+  "authorizationQuote": "1.放上正式站  2.改 3.開",
+  "sourceReviewFile": "docs/reviews/2026-09-21-video-types/classification-review.json",
+  "sourceReviewSha256": "910702fa67ceafc83e332446591bd09045c65cf2e70eca9dfaa388a25700894c",
+  "entries": [
+    {
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "videoUrl": "https://www.youtube.com/watch?v=kb_9JHJu1oo",
+      "originalEvidenceRef": "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/185",
+      "tags": [
+        "immediate-aftermath",
+        "documentary-retrospective",
+        "match-record-commentary"
+      ],
+      "segments": [
+        {
+          "startSeconds": 1628,
+          "typeIds": ["immediate-aftermath"],
+          "note": "帶傷比賽時的不適反應，不能指出骨壓力性損傷（BSI）形成的瞬間。"
+        }
+      ],
+      "wordingChange": {
+        "field": "segments[0].note",
+        "before": "帶傷比賽時的不適反應，不能指出疲勞性骨折形成的瞬間。",
+        "after": "帶傷比賽時的不適反應，不能指出骨壓力性損傷（BSI）形成的瞬間。"
+      }
+    }
+  ]
+}

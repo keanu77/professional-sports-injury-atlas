@@ -1,8 +1,13 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import curryBinding from "../../docs/reviews/2026-11-19-release/curry-classification-binding.json";
+import originalTypeReview from "../../docs/reviews/2026-09-21-video-types/classification-review.json";
+import typeBinding from "../../docs/reviews/2026-11-30-bsi-terminology/classification-binding.json";
 import record from "../../docs/reviews/2026-11-30-bsi-terminology/terminology-corrections.json";
 import contentTypes from "../../src/data/video-content-types.v1.json";
 import resourceData from "../../src/data/videos/observation-resources.v1.json";
+import { videoContentTypes } from "../../src/lib/videos/content-types";
 import { allObservationClips } from "../../src/lib/videos/expansion";
 import {
   eventUpdateFor,
@@ -179,5 +184,72 @@ describe("owner's bone stress injury term across the catalog", () => {
     expect(draft.status).toBe("editorial-draft");
     expect(draft.clinicalApproval).toBe("pending");
     expect(JSON.stringify(draft)).toContain(TERM);
+  });
+});
+
+type ReviewRow = {
+  slug: string;
+  videoUrl: string;
+  tags?: string[];
+  segments?: unknown[];
+};
+function reviewRowFor(reference: string): ReviewRow {
+  const [file, pointer] = reference.split("#");
+  let value: unknown = JSON.parse(readFileSync(file!, "utf8"));
+  for (const part of pointer!.slice(1).split("/"))
+    value = (value as Record<string, unknown>)[part];
+  return value as ReviewRow;
+}
+
+describe("video-type labels stay bound to their review rows", () => {
+  // The release checker makes this comparison; failing here is much cheaper.
+  it("matches every cited row for labels and segments", () => {
+    for (const entry of videoContentTypes.entries)
+      for (const reference of entry.evidenceRefs) {
+        let row = reviewRowFor(reference);
+        if (row.tags === undefined) {
+          const extra = curryBinding.entries.find(
+            (item) => item.slug === row.slug && item.videoUrl === row.videoUrl,
+          )!;
+          row = { ...row, tags: extra.tags, segments: extra.segments };
+        }
+        expect(row.slug, reference).toBe(entry.slug);
+        expect(row.videoUrl, reference).toBe(entry.videoUrl);
+        expect(row.tags, reference).toEqual(entry.tags);
+        expect(row.segments ?? [], reference).toEqual(entry.segments ?? []);
+      }
+  });
+
+  it("carries the Tiger Woods row forward with only the note reworded", () => {
+    expect(typeBinding.sourceReviewSha256).toBe(
+      createHash("sha256")
+        .update(readFileSync(typeBinding.sourceReviewFile))
+        .digest("hex"),
+    );
+    expect(typeBinding.entries).toHaveLength(1);
+    const carried = typeBinding.entries[0]!;
+    const original = originalTypeReview.entries[185]!;
+    expect(carried.originalEvidenceRef).toBe(
+      `${typeBinding.sourceReviewFile}#/entries/185`,
+    );
+    expect(original.slug).toBe(carried.slug);
+    expect(original.videoUrl).toBe(carried.videoUrl);
+    expect(carried.tags).toEqual(original.tags);
+    expect(carried.segments).toEqual(
+      original.segments!.map((segment) => ({
+        ...segment,
+        note: carried.wordingChange.after,
+      })),
+    );
+    expect(original.segments![0]!.note).toBe(carried.wordingChange.before);
+    expect(carried.wordingChange.before).toMatch(OLDER_TERMS);
+    expect(carried.wordingChange.after).toContain(TERM);
+    const entry = videoContentTypes.entries.find(
+      (item) => item.slug === carried.slug,
+    )!;
+    expect(entry.evidenceRefs).toEqual([
+      "docs/reviews/2026-11-30-bsi-terminology/classification-binding.json#/entries/0",
+    ]);
+    expect(entry.reviewedAt).toBe(original.editorialReviewedAt);
   });
 });

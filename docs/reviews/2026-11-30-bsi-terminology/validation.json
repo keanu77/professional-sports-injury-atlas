@@ -22,8 +22,17 @@
   "contentCheck": "wording only, by an AI assistant under the owner's terminology rule; source wording re-read for six sources; no physician review",
   "checks": {
     "where": "a throwaway clone whose tree held exactly the files of this change; this validation file was added afterwards",
-    "typecheck": { "files": 459, "errors": 0, "warnings": 0, "hints": 17 },
-    "unit": { "files": 128, "passed": 1841, "failed": 0 },
+    "typecheck": {
+      "files": 459,
+      "errors": 0,
+      "warnings": 0,
+      "hints": 17
+    },
+    "unit": {
+      "files": 128,
+      "passed": 1841,
+      "failed": 0
+    },
     "content": "passed: 26 cases, 3 overviews, 1 update",
     "plan": "passed: 45 bound documents",
     "brand": "passed",
@@ -31,7 +40,10 @@
     "dependencyAudit": "passed: zero advisories",
     "format": "all changed and new files pass Prettier",
     "teachingDraftBinding": "the Tiger Woods draft still matches the event text word for word and stays an unapproved draft",
-    "previewBuild": { "htmlPages": 312, "publicVideoCount": 238 },
+    "previewBuild": {
+      "htmlPages": 312,
+      "publicVideoCount": 238
+    },
     "builtPagesScan": "no older term in the visible text of any of the 312 pages; the older names appear only inside the search-text attribute of the five matching cards",
     "publicDesktopAndMobileCiList": {
       "scope": "the twelve spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
@@ -47,5 +59,23 @@
     "physician review of the reworded text",
     "re-checking dates, sides and other facts of the six entries; only the source wording was re-read",
     "browser specs outside the CI list were not rerun"
-  ]
+  ],
+  "releaseGateFinding": {
+    "foundAt": "2026-12-01T15:45:03Z",
+    "command": "npm run release:public at 9436331 (application commit 543c7e2)",
+    "result": "stopped by the release checker: the reworded Tiger Woods segment note no longer equalled its review row (classification-review.json entry 185). Nothing was built or deployed to production.",
+    "fix": "the entry now cites classification-binding.json in this directory, which carries the reviewed labels, segment time and segment types forward and records the wording change; the original review file is untouched",
+    "consequence": "release inputs changed again, so the preview deployment and the 238-video playback at 543c7e2 were superseded and repeated on the fixed commit",
+    "afterFix": {
+      "where": "throwaway clone holding the fixed tree",
+      "unit": {
+        "files": 128,
+        "passed": 1843,
+        "failed": 0
+      },
+      "typecheck": "0 errors",
+      "productionBuildRehearsal": "311 pages; the artifact checker passed (7 cases, 17199 local links). A rehearsal only: built with a local digest binding that was never pushed.",
+      "newParityTest": "tests/unit/bsi-terminology.test.ts compares every video-type entry with its cited review row the way the release checker does; it fails when the old binding is restored"
+    }
+  }
 }

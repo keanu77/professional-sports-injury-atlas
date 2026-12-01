@@ -823,6 +823,9 @@
       "slug": "tiger-woods-2008-tibial-stress-fractures",
       "file": "src/data/video-content-types.v1.json",
       "before": {
+        "evidenceRefs": [
+          "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/185"
+        ],
         "reviewNote": "賽前已存在疲勞性骨折；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
         "segments": [
           {
@@ -833,6 +836,9 @@
         ]
       },
       "after": {
+        "evidenceRefs": [
+          "docs/reviews/2026-11-30-bsi-terminology/classification-binding.json#/entries/0"
+        ],
         "reviewNote": "賽前已存在骨壓力性損傷（BSI）；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
         "segments": [
           {
@@ -844,6 +850,7 @@
       }
     }
   ],
+  "contentTypeEvidenceNote": "發布檢查會把片型標籤與片段逐字對照審閱紀錄。Tiger Woods 的片段註記改了用詞，所以改綁到本目錄的 classification-binding.json；該檔保留原審閱列的標籤、片段時間與片段類型，並記下原審閱檔的雜湊。原審閱檔沒有修改。",
   "learningDraftChanges": [
     {
       "slug": "tiger-woods-2008-tibial-stress-fractures",
