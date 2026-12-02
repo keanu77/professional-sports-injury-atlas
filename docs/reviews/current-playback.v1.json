@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "sourceCommit": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8",
-  "inputTreeDigest": "708619728c594317bbe6ee2f5fb85331ab6ac94c6f681b79856c12b5fcc908cd",
+  "sourceCommit": "e995d0bc57cbbaf5a78bfc73e967e3fd5a974c32",
+  "inputTreeDigest": "a351f43a1714020019eeed3a1f0681198dc10be76f8448b18550e1b77bed2d44",
   "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
-  "origin": "https://98bc09ae.sports-injury-atlas.pages.dev",
+  "origin": "https://98cb9ca1.sports-injury-atlas.pages.dev",
   "receiptFiles": [
     {
-      "path": "docs/reviews/2026-12-01-release/playback/receipt.json",
-      "sha256": "47daedf4854facf473c8b165414ca1706072abab6324539fcab9ab9e58af6433"
+      "path": "docs/reviews/2026-12-02-return-reports/playback.json",
+      "sha256": "b72cb5257f5ec693ea293cb694240d1a35f357efcc0afd7bf0e08ef6ef26dba5"
     }
   ],
-  "note": "2026-12-01: all 238 public paths played on the owned HTTPS preview at the source commit; four earlier videos passed on a later attempt (one on its third) and every attempt is kept in the receipt. The owner had replied \"1.放上正式站  2.改 3.開\" after the summary of the previous 238-video run; this run repeats it for the reworded revision the same reply asked for. Operational playback evidence only; it does not alter clinical approvals. The previous ready registries are preserved in Git history at cb578f1 and 9436331."
+  "note": "本次更新逐案整理至 2026-11-03 的公開賽事與報導。全站影片已在本次內容版本的預覽站完成實播。"
 }
