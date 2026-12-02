@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-02T00:46:00.874757+00:00",
+  "contentCutoff": "2026-11-03",
+  "productionOrigin": "https://injury.sportsmedicine.tw",
+  "productionDeployment": "https://7bdc15bb.sports-injury-atlas.pages.dev",
+  "productionCommit": "3c6a6769b0a3dd347a56785a5da537730289550e",
+  "previousProductionCommit": "6ba5cc19e7e56da4241812fd60f34c5edee978e5",
+  "localBranch": "content/return-reports-20261103-release",
+  "productionArtifactHtmlPages": 311,
+  "allPublicReportsCheckedOnCustomDomain": 238,
+  "referencesPerReportSummed": 565,
+  "sourceHttpStatus": {
+    "200": 451,
+    "000": 9,
+    "403": 81,
+    "502": 3,
+    "406": 2
+  },
+  "previewPlaybackVerified": 238,
+  "previewPlaybackAttempts": 253,
+  "productionPlaybackSample": [
+    {
+      "url": "https://www.youtube.com/watch?v=uw0GVL3nfN8",
+      "path": "/videos/juju-watkins-2025-knee/",
+      "provider": "youtube",
+      "startSeconds": 5,
+      "origin": "https://injury.sportsmedicine.tw",
+      "sourceCommit": "3c6a6769b0a3dd347a56785a5da537730289550e",
+      "sourceDirty": false,
+      "deploymentCommit": "3c6a6769b0a3dd347a56785a5da537730289550e",
+      "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
+      "checkedAt": "2026-12-02T00:45:34.994Z",
+      "status": "played",
+      "telemetry": "POST /api/plays intercepted; media requests unmodified",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/uw0GVL3nfN8?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw&start=5",
+      "before": {
+        "time": 0,
+        "paused": true,
+        "readyState": 0
+      },
+      "after": {
+        "time": 6.01041,
+        "paused": false,
+        "readyState": 4
+      },
+      "captionControls": [
+        "字幕/CC 已關閉"
+      ]
+    }
+  ],
+  "productionBrowserWidths": [
+    390,
+    1280
+  ],
+  "productionBrowserCases": [
+    "jayson-tatum-achilles-rupture-2025",
+    "juju-watkins-2025-knee",
+    "stephen-curry-2026-right-oblique"
+  ],
+  "testFiles": 129,
+  "unitTestsPassed": 1844,
+  "typeErrors": 0,
+  "typeWarnings": 0,
+  "dependencyAuditCount": 0
+}
