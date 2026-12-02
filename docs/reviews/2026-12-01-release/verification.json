@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02T00:20:52Z",
+  "deployedCommit": "6ba5cc19e7e56da4241812fd60f34c5edee978e5",
+  "applicationCommit": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8",
+  "deploymentId": "889d0909-cd97-4417-9dd4-a69cb616d848",
+  "productionUrl": "https://injury.sportsmedicine.tw",
+  "status": "passed",
+  "preRelease": {
+    "sourceCommit": "6ba5cc19e7e56da4241812fd60f34c5edee978e5",
+    "typecheck": "459 files, 0 errors, 0 warnings, 17 hints",
+    "unit": "128 files, 1843 passed, 0 failed",
+    "contentCheck": "passed",
+    "planBinding": "passed: 45 bound documents",
+    "brand": "passed",
+    "semanticReceipts": "valid",
+    "browserTests": "326 passed, 30 skipped, 0 failed on the twelve CI spec files (chromium and mobile-chromium), run on the public preview build in a throwaway clone whose application inputs equal this commit; not repeated in the working tree",
+    "firstReleaseAttempt": "npm run release:public at 9436331 stopped at the release checker (reworded Tiger Woods segment note against its review row); nothing was built or deployed. Fixed in 90fc2e8, preview and playback repeated, rebound in 6ba5cc1."
+  },
+  "releaseGates": {
+    "command": "npm run release:public with ATLAS_RELEASE_AUTHORIZATION unset",
+    "dependencyAudit": "passed: zero advisories at every severity",
+    "checkRelease": "passed: 5 approved native embeds, patient approval, source provenance, D20 facts and input hashes; current playback 238 public paths at source revision 90fc2e8; 238 event bindings; 238 content-type bindings",
+    "build": "311 pages",
+    "checkArtifact": "passed: 311 pages, 7 cases, 17199 local links; no review routes or preactivation embeds"
+  },
+  "artifactComparedWithPreviousProduction": {
+    "addedHtml": 20,
+    "removedHtml": 0,
+    "changedHtml": 81,
+    "unchangedHtml": 210,
+    "addedHtmlAreTheNewVideoPages": true,
+    "changedHtmlByArea": {
+      "sports": 30,
+      "videos": 20,
+      "body-parts": 14,
+      "video-types": 8,
+      "situations": 7,
+      "index.html": 1,
+      "nerve-injuries": 1
+    },
+    "removedFiles": "three hashed script bundles replaced by rebuilt ones: _astro/VideoDiscovery.astro_astro_type_script_index_0_lang.Cs8Q_h1f.js, _astro/index.astro_astro_type_script_index_0_lang.BHZMlSje.js, _astro/video-discovery.Mvp89XZb.js",
+    "headersRedirectsRoutes": "_headers, _redirects and _routes.json byte-identical to the previous production artifact",
+    "olderTermInVisibleText": 0,
+    "teachingDraftsShown": 0,
+    "functionsMigrationsConfig": "unchanged since the previous production commit"
+  },
+  "live": {
+    "versionJson": "6ba5cc19e7e56da4241812fd60f34c5edee978e5",
+    "deploymentUrlFiles": {
+      "compared": 942,
+      "identical": 942,
+      "htmlIdentical": 310
+    },
+    "customDomainNonHtmlFiles": {
+      "compared": 632,
+      "identical": 632
+    },
+    "customDomainHtml": {
+      "compared": 310,
+      "identicalAfterRemovingInjectedAgentMeta": 310
+    },
+    "edgeInjection": "As on 2026-11-29, Cloudflare inserts four meta tags (agent:instructions, agent:endpoint, agent:method, agent:documentation) into every HTML page on the custom domain. They are not in the artifact or on the pages.dev deployment URL. The advertised /.well-known/search endpoint returned 200 this time (503 on 2026-11-29); what it serves was not examined.",
+    "headers": "Content-Security-Policy present on all 310 pages; no x-robots-tag; robots.txt allows crawling; the sitemap lists 310 URLs including the new pages",
+    "api": "GET /api/popular returned 200; no POST was sent to /api/plays or /api/contributions",
+    "playback": {
+      "file": "production-playback.json",
+      "sha256": "a4d2476f1b93e0452d7a53633955ba257bdbca71f7580fb459a4250157e90354",
+      "videos": 22,
+      "played": 22,
+      "scope": "the 20 new elbow videos and two reworded existing events (Tiger Woods 2008, Aaron Judge 2026), official runner, headless Chrome",
+      "telemetry": "POST /api/plays intercepted by the runner; no play was recorded"
+    },
+    "browserSmoke": "desktop 1440 and mobile 390, same results on both: 238 catalog cards; 尺側副韌帶 search shows 12; Tommy John shows 6; 疲勞性骨折 and BSI each show the same 5 events and none of those cards displays an older name; 大谷 shows 2; the elbow category lists 25; five reworded pages show the term, link the bone stress injury article and show no teaching draft; cover images loaded; no frame before a click; no horizontal overflow; no page errors; no write request left the browser"
+  },
+  "notChecked": [
+    "full 238-video playback on the production origin (done on the owned preview at 90fc2e8)",
+    "Lighthouse",
+    "accessibility scan on production (covered by browser tests on the preview build)",
+    "caption quality",
+    "physician medical review of the 20 new events and of the reworded text"
+  ],
+  "remainingLimits": [
+    "reader testing has zero participants",
+    "20 teaching drafts and the A01/T03 core windows remain unreviewed",
+    "the release checker does not gate on those items"
+  ]
+}
