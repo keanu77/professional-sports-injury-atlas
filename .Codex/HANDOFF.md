@@ -1,4 +1,4 @@
-# HANDOFF - 2026-11-30 Asia/Taipei
+# HANDOFF - 2026-12-05 Asia/Taipei
 
 目前共用交接入口為 [`.claude/HANDOFF.md`](../.claude/HANDOFF.md)。請完整讀取該檔後繼續。
 
