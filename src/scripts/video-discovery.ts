@@ -178,6 +178,10 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
   );
   const scope = root.querySelector<HTMLElement>("[data-video-search-scope]");
   const empty = root.querySelector<HTMLElement>("[data-video-search-empty]");
+  const nerveResults = root.querySelector<HTMLElement>("[data-nerve-search]");
+  const nerveTopics = Array.from(
+    root.querySelectorAll<HTMLElement>("[data-nerve-keywords]"),
+  );
   const cards = Array.from(
     grid.querySelectorAll<HTMLElement>("[data-discovery-slug]"),
   );
@@ -293,6 +297,20 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
     const to = dateTo?.value ?? "";
     const sort = (sortFilter?.value ?? "editorial") as DiscoverySort;
     const today = taipeiToday();
+    let matchedTopics = 0;
+    for (const topic of nerveTopics) {
+      const show =
+        searching &&
+        mode === "all" &&
+        !sport &&
+        !body &&
+        !period &&
+        !contentType &&
+        matchesVideoSearch(topic.dataset.nerveKeywords ?? "", terms);
+      setHidden(topic, !show);
+      if (show) matchedTopics++;
+    }
+    setHidden(nerveResults, matchedTopics === 0);
     const recent = recentTwoYearRange(today);
     const invalidRange =
       period === "custom" && Boolean(from && to && from > to);
@@ -438,7 +456,10 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
     setHidden(searchAll, !(searching && mode !== "all"));
     const unavailable = mode === "popular" && popularityState !== "ready";
     if (empty) {
-      setHidden(empty, !narrowed || selected.length > 0 || unavailable);
+      setHidden(
+        empty,
+        !narrowed || selected.length > 0 || unavailable || matchedTopics > 0,
+      );
       if (!empty.hidden)
         setText(
           empty,
@@ -501,7 +522,9 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
         .join("、");
       setText(
         status,
-        `${label}中找到 ${selected.length} 支符合${filters}的影片。`,
+        matchedTopics > 0
+          ? `符合${filters}的個案影片有 ${selected.length} 支，另有 ${matchedTopics} 個相關神經傷害專題。`
+          : `${label}中找到 ${selected.length} 支符合${filters}的影片。`,
       );
     } else if (mode === "all") {
       setText(

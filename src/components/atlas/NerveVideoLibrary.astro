@@ -1,0 +1,105 @@
+---
+import topics from "../../data/videos/sports-nerve-topics.json";
+const groups = [...new Set(topics.map((topic) => topic.group))];
+const videoCount = topics.reduce((sum, topic) => sum + topic.videos.length, 0);
+---
+
+<section
+  id="learning-videos"
+  aria-labelledby="nerve-library-title"
+  class="library"
+>
+  <h2 id="nerve-library-title">運動相關神經傷害專題影片</h2>
+  <p>
+    {videoCount} 支原始影片，含運動員自述、患者動作、影像與手術教學。影片連結開啟發布者的觀看頁面。
+  </p>
+  <nav aria-label="神經專題目錄">
+    {
+      groups.map((group, index) => (
+        <a href={`#nerve-region-${index + 1}`}>{group}</a>
+      ))
+    }
+  </nav>
+  {
+    groups.map((group, index) => (
+      <section id={`nerve-region-${index + 1}`}>
+        <h3>{group}</h3>
+        <ul class="topics" role="list">
+          {topics
+            .filter((topic) => topic.group === group)
+            .map((topic) => (
+              <li id={topic.id}>
+                <h4>{topic.title}</h4>
+                <p>{topic.note}</p>
+                {topic.videos.map((video) => (
+                  <p class="watch">
+                    <small>{video.kind}</small>
+                    <a href={video.url} data-nerve-video rel="external">
+                      {video.label}
+                    </a>
+                  </p>
+                ))}
+                {topic.references.map((reference) => (
+                  <p class="reference">
+                    <small>
+                      {reference.url.startsWith("/") ? "站內個案" : "延伸閱讀"}
+                    </small>
+                    <a href={reference.url}>{reference.label}</a>
+                  </p>
+                ))}
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</section>
+<style>
+  .library {
+    margin-block: 3rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  nav a {
+    padding-block: 0.6rem;
+  }
+  .topics {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+  }
+  .topics li {
+    padding: 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 0.65rem;
+    background: var(--color-surface-raised);
+  }
+  .topics h4 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+  .topics p {
+    margin-block: 0.6rem;
+  }
+  .library [id] {
+    scroll-margin-top: 5rem;
+  }
+  .topics li:target {
+    outline: 2px solid var(--color-brand-primary);
+  }
+  .watch,
+  .reference {
+    display: grid;
+  }
+  small {
+    color: var(--color-ink-muted);
+  }
+  .watch a {
+    font-weight: 650;
+  }
+</style>
