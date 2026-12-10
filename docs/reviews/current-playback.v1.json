@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "status": "ready",
-  "sourceCommit": "e995d0bc57cbbaf5a78bfc73e967e3fd5a974c32",
-  "inputTreeDigest": "a351f43a1714020019eeed3a1f0681198dc10be76f8448b18550e1b77bed2d44",
+  "status": "pending",
+  "sourceCommit": "09bcae7a971e7829f4b28f3d1359356515448d3e",
+  "inputTreeDigest": "351c66bf33e10803b22563fb592a4ecd2457bb21339b24476ead9021fe27becb",
   "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
-  "origin": "https://98cb9ca1.sports-injury-atlas.pages.dev",
+  "origin": "https://ef7e4a61.sports-injury-atlas.pages.dev",
   "receiptFiles": [
     {
-      "path": "docs/reviews/2026-12-02-return-reports/playback.json",
-      "sha256": "b72cb5257f5ec693ea293cb694240d1a35f357efcc0afd7bf0e08ef6ef26dba5"
+      "path": "docs/reviews/2026-12-10-nerve-release/playback.json",
+      "sha256": "75209ce5ca8bd5247111f0834c4a12f9d95535684977533f854eb4091bedb417"
     }
   ],
-  "note": "本次更新逐案整理至 2026-11-03 的公開賽事與報導。全站影片已在本次內容版本的預覽站完成實播。"
+  "note": "238 個站內個案中，有 204 個驗證通過，34 個仍待確認指定時間點播放。"
 }
