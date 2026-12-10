@@ -330,7 +330,13 @@ const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 );
 const expectedSitemapLocations = htmlFiles
   .filter((path) => !path.endsWith("/404.html"))
-  .map((path) => new URL(path.slice("dist".length).replace(/index\.html$/, ""), publicDomain.origin).href)
+  .map(
+    (path) =>
+      new URL(
+        path.slice("dist".length).replace(/index\.html$/, ""),
+        publicDomain.origin,
+      ).href,
+  )
   .sort();
 assert.deepEqual(
   [...sitemapLocations].sort(),
