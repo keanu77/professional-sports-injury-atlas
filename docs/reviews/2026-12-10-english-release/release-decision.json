@@ -1,0 +1,796 @@
+{
+  "sourceCommit": "147bb0d61b0e87245bbe5f3bb0456c1112221d83",
+  "origin": "https://78286c66.sports-injury-atlas.pages.dev",
+  "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
+  "decision": "接受這 34 支的限制，現在發布英文版",
+  "scope": "This bilingual release of the tested candidate only.",
+  "recordedAt": "2026-12-10T14:24:43.309Z",
+  "desktopVerifiedPerLanguage": 204,
+  "mobileVerifiedForDesktopLimitPerLanguage": 34,
+  "desktopLimitations": [
+    {
+      "path": "/videos/zverev-roland-garros-2022/",
+      "startSeconds": 1340
+    },
+    {
+      "path": "/videos/john-tavares-2021-concussion/",
+      "startSeconds": 92
+    },
+    {
+      "path": "/videos/steve-smith-2019-concussion/",
+      "startSeconds": 150
+    },
+    {
+      "path": "/videos/george-north-2015-concussion/",
+      "startSeconds": 119
+    },
+    {
+      "path": "/videos/dominic-thiem-2021-wrist/",
+      "startSeconds": 172
+    },
+    {
+      "path": "/videos/mikaela-shiffrin-2024-abdomen/",
+      "startSeconds": 100
+    },
+    {
+      "path": "/videos/connor-bedard-jaw-2024/",
+      "startSeconds": 100
+    },
+    {
+      "path": "/videos/grigor-dimitrov-2025-wimbledon-pectoral/",
+      "startSeconds": 310
+    },
+    {
+      "path": "/videos/pv-sindhu-2023-french-open-knee/",
+      "startSeconds": 1970
+    },
+    {
+      "path": "/videos/wout-van-aert-2024-vuelta-knee/",
+      "startSeconds": 179
+    },
+    {
+      "path": "/videos/trinity-rodman-2024-back/",
+      "startSeconds": 98
+    },
+    {
+      "path": "/videos/adam-fantilli-2024-calf/",
+      "startSeconds": 102
+    },
+    {
+      "path": "/videos/tua-tagovailoa-2024-concussion/",
+      "startSeconds": 120
+    },
+    {
+      "path": "/videos/jaylon-smith-2016-peroneal-nerve/",
+      "startSeconds": 60
+    },
+    {
+      "path": "/videos/nathan-florence-2023-t12-fracture/",
+      "startSeconds": 450
+    },
+    {
+      "path": "/videos/billy-kemper-2020-pelvis-knee/",
+      "startSeconds": 740
+    },
+    {
+      "path": "/videos/missy-franklin-2016-shoulder/",
+      "startSeconds": 130
+    },
+    {
+      "path": "/videos/jj-watt-2019-pectoral/",
+      "startSeconds": 100
+    },
+    {
+      "path": "/videos/zoey-clark-2023-disc-nerve/",
+      "startSeconds": 95
+    },
+    {
+      "path": "/videos/adam-peaty-2022-foot/",
+      "startSeconds": 690
+    },
+    {
+      "path": "/videos/paula-badosa-2023-spinal-stress-fracture/",
+      "startSeconds": 250
+    },
+    {
+      "path": "/videos/jake-wightman-2023-foot/",
+      "startSeconds": 330
+    },
+    {
+      "path": "/videos/molly-seidel-2024-patella/",
+      "startSeconds": 285
+    },
+    {
+      "path": "/videos/jamahal-hill-2021-elbow/",
+      "startSeconds": 63
+    },
+    {
+      "path": "/videos/antonio-rodrigo-nogueira-2011-arm/",
+      "startSeconds": 120
+    },
+    {
+      "path": "/videos/tim-sylvia-2004-arm/",
+      "startSeconds": 530
+    },
+    {
+      "path": "/videos/ronaldo-jacare-souza-2021-humerus/",
+      "startSeconds": 125
+    },
+    {
+      "path": "/videos/tom-aspinall-2022-knee/",
+      "startSeconds": 925
+    },
+    {
+      "path": "/videos/sky-brown-2024-shoulder/",
+      "startSeconds": 90
+    },
+    {
+      "path": "/videos/tony-hawk-2022-femur/",
+      "startSeconds": 250
+    },
+    {
+      "path": "/videos/helen-maroulis-2018-concussion/",
+      "startSeconds": 145
+    },
+    {
+      "path": "/videos/tiger-woods-2008-tibial-stress-fractures/",
+      "startSeconds": 1620
+    },
+    {
+      "path": "/videos/annemiek-van-vleuten-2022-elbow/",
+      "startSeconds": 273
+    },
+    {
+      "path": "/videos/connor-fields-2021-brain-hemorrhage/",
+      "startSeconds": 1475
+    }
+  ],
+  "publisherChecks": [
+    {
+      "path": "/videos/george-north-2015-concussion/",
+      "targetSeconds": 119,
+      "url": "https://www.youtube.com/watch?v=5EclrKrPNvI&t=119s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 119.295938,
+        "ready": 4,
+        "duration": 440.001,
+        "paused": false
+      },
+      "after": {
+        "time": 121.601319,
+        "ready": 4,
+        "duration": 440.001,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/john-tavares-2021-concussion/",
+      "targetSeconds": 92,
+      "url": "https://www.youtube.com/watch?v=Gnhby06KpyQ&t=92s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 92.018075,
+        "ready": 4,
+        "duration": 296.081,
+        "paused": false
+      },
+      "after": {
+        "time": 94.348064,
+        "ready": 4,
+        "duration": 296.081,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/steve-smith-2019-concussion/",
+      "targetSeconds": 150,
+      "url": "https://www.youtube.com/watch?v=A_Wnlt1RP38&t=150s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 150.364823,
+        "ready": 4,
+        "duration": 222.981,
+        "paused": false
+      },
+      "after": {
+        "time": 152.736826,
+        "ready": 4,
+        "duration": 222.981,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/zverev-roland-garros-2022/",
+      "targetSeconds": 1340,
+      "url": "https://www.youtube.com/watch?v=7tpaxZTTi2w&t=1340s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 1340.120944,
+        "ready": 4,
+        "duration": 1405.821,
+        "paused": false
+      },
+      "after": {
+        "time": 1342.561377,
+        "ready": 4,
+        "duration": 1405.821,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/mikaela-shiffrin-2024-abdomen/",
+      "targetSeconds": 100,
+      "url": "https://www.youtube.com/watch?v=nFbLC6Dv6Xk&t=100s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 100.018379,
+        "ready": 4,
+        "duration": 258.621,
+        "paused": false
+      },
+      "after": {
+        "time": 102.303612,
+        "ready": 4,
+        "duration": 258.621,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/grigor-dimitrov-2025-wimbledon-pectoral/",
+      "targetSeconds": 310,
+      "url": "https://www.youtube.com/watch?v=HWKf4g01YWY&t=310s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 310,
+        "ready": 4,
+        "duration": 386.621,
+        "paused": false
+      },
+      "after": {
+        "time": 312.244088,
+        "ready": 4,
+        "duration": 386.621,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/dominic-thiem-2021-wrist/",
+      "targetSeconds": 172,
+      "url": "https://www.youtube.com/watch?v=dnEbS6xmiLA&t=172s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 172.312627,
+        "ready": 4,
+        "duration": 529.281,
+        "paused": false
+      },
+      "after": {
+        "time": 174.848392,
+        "ready": 4,
+        "duration": 529.281,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/connor-bedard-jaw-2024/",
+      "targetSeconds": 100,
+      "url": "https://www.youtube.com/watch?v=bLxN2RZYgds&t=100s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 100.29249,
+        "ready": 4,
+        "duration": 434.641,
+        "paused": false
+      },
+      "after": {
+        "time": 102.6029,
+        "ready": 4,
+        "duration": 434.641,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/pv-sindhu-2023-french-open-knee/",
+      "targetSeconds": 1970,
+      "url": "https://www.youtube.com/watch?v=igzfkBo1mpw&t=1970s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 1970.003345,
+        "ready": 4,
+        "duration": 2450.041,
+        "paused": false
+      },
+      "after": {
+        "time": 1972.260465,
+        "ready": 4,
+        "duration": 2450.041,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/trinity-rodman-2024-back/",
+      "targetSeconds": 98,
+      "url": "https://www.youtube.com/watch?v=4WeLwd2-YhA&t=98s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 98.357072,
+        "ready": 4,
+        "duration": 1138.721,
+        "paused": false
+      },
+      "after": {
+        "time": 100.66243,
+        "ready": 4,
+        "duration": 1138.721,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/adam-fantilli-2024-calf/",
+      "targetSeconds": 102,
+      "url": "https://www.youtube.com/watch?v=PS2qTdAV2Lc&t=102s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 102.342361,
+        "ready": 4,
+        "duration": 127.501,
+        "paused": false
+      },
+      "after": {
+        "time": 104.698101,
+        "ready": 4,
+        "duration": 127.501,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/wout-van-aert-2024-vuelta-knee/",
+      "targetSeconds": 179,
+      "url": "https://www.youtube.com/watch?v=-2-Chylawx8&t=179s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 179.020985,
+        "ready": 4,
+        "duration": 410.141,
+        "paused": false
+      },
+      "after": {
+        "time": 181.304715,
+        "ready": 4,
+        "duration": 410.141,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/nathan-florence-2023-t12-fracture/",
+      "targetSeconds": 450,
+      "url": "https://www.youtube.com/watch?v=lqlkP27TXvA&t=450s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 450.018618,
+        "ready": 4,
+        "duration": 939.501,
+        "paused": false
+      },
+      "after": {
+        "time": 451.39324,
+        "ready": 4,
+        "duration": 939.501,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/billy-kemper-2020-pelvis-knee/",
+      "targetSeconds": 740,
+      "url": "https://www.youtube.com/watch?v=gGGMvPtjtZo&t=740s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 740,
+        "ready": 4,
+        "duration": 826.241,
+        "paused": false
+      },
+      "after": {
+        "time": 741.041289,
+        "ready": 4,
+        "duration": 826.241,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/jaylon-smith-2016-peroneal-nerve/",
+      "targetSeconds": 60,
+      "url": "https://www.youtube.com/watch?v=GCWl3Qk3fEQ&t=60s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 60.145084,
+        "ready": 4,
+        "duration": 237.761,
+        "paused": false
+      },
+      "after": {
+        "time": 62.454478,
+        "ready": 4,
+        "duration": 237.761,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/jj-watt-2019-pectoral/",
+      "targetSeconds": 100,
+      "url": "https://www.youtube.com/watch?v=D8492O0ciGY&t=100s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 100.018186,
+        "ready": 4,
+        "duration": 942.961,
+        "paused": false
+      },
+      "after": {
+        "time": 102.312547,
+        "ready": 4,
+        "duration": 942.961,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/missy-franklin-2016-shoulder/",
+      "targetSeconds": 130,
+      "url": "https://www.youtube.com/watch?v=WevF13bkLAM&t=130s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 130.37135,
+        "ready": 4,
+        "duration": 1820.381,
+        "paused": false
+      },
+      "after": {
+        "time": 132.678291,
+        "ready": 4,
+        "duration": 1820.381,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/zoey-clark-2023-disc-nerve/",
+      "targetSeconds": 95,
+      "url": "https://www.youtube.com/watch?v=7_GZg1qIZLQ&t=95s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 95.43268,
+        "ready": 4,
+        "duration": 495.181,
+        "paused": false
+      },
+      "after": {
+        "time": 97.738382,
+        "ready": 4,
+        "duration": 495.181,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/jake-wightman-2023-foot/",
+      "targetSeconds": 330,
+      "url": "https://www.youtube.com/watch?v=IpYzdWZ80CE&t=330s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 330.330212,
+        "ready": 4,
+        "duration": 1645.861,
+        "paused": false
+      },
+      "after": {
+        "time": 332.637004,
+        "ready": 4,
+        "duration": 1645.861,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/adam-peaty-2022-foot/",
+      "targetSeconds": 690,
+      "url": "https://www.youtube.com/watch?v=7oFg7YmMgtI&t=690s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 691.866353,
+        "ready": 4,
+        "duration": 719.641,
+        "paused": false
+      },
+      "after": {
+        "time": 694.173807,
+        "ready": 4,
+        "duration": 719.641,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/paula-badosa-2023-spinal-stress-fracture/",
+      "targetSeconds": 250,
+      "url": "https://www.youtube.com/watch?v=X8X7Xg7UwD0&t=250s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 251.854912,
+        "ready": 4,
+        "duration": 410.041,
+        "paused": false
+      },
+      "after": {
+        "time": 254.160127,
+        "ready": 4,
+        "duration": 410.041,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/molly-seidel-2024-patella/",
+      "targetSeconds": 285,
+      "url": "https://www.youtube.com/watch?v=F-KkglTfq3Y&t=285s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 285.750914,
+        "ready": 4,
+        "duration": 547.001,
+        "paused": false
+      },
+      "after": {
+        "time": 288.056632,
+        "ready": 4,
+        "duration": 547.001,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/jamahal-hill-2021-elbow/",
+      "targetSeconds": 63,
+      "url": "https://www.youtube.com/watch?v=hvH4AnAD5eg&t=63s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 64.889271,
+        "ready": 4,
+        "duration": 133.201,
+        "paused": false
+      },
+      "after": {
+        "time": 67.193927,
+        "ready": 4,
+        "duration": 133.201,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/antonio-rodrigo-nogueira-2011-arm/",
+      "targetSeconds": 120,
+      "url": "https://www.youtube.com/watch?v=XdGi7XI5Y_c&t=120s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 121.863282,
+        "ready": 4,
+        "duration": 202.241,
+        "paused": false
+      },
+      "after": {
+        "time": 124.168436,
+        "ready": 4,
+        "duration": 202.241,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/tim-sylvia-2004-arm/",
+      "targetSeconds": 530,
+      "url": "https://www.youtube.com/watch?v=XEBZ9lSa8fM&t=530s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 531.863633,
+        "ready": 4,
+        "duration": 765.721,
+        "paused": false
+      },
+      "after": {
+        "time": 534.175757,
+        "ready": 4,
+        "duration": 765.721,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/tua-tagovailoa-2024-concussion/",
+      "targetSeconds": 120,
+      "url": "https://www.youtube.com/watch?v=mNbDeYmDUbg&t=120s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 120.342794,
+        "ready": 4,
+        "duration": 603.221,
+        "paused": false
+      },
+      "after": {
+        "time": 122.655908,
+        "ready": 4,
+        "duration": 603.221,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/ronaldo-jacare-souza-2021-humerus/",
+      "targetSeconds": 125,
+      "url": "https://www.youtube.com/watch?v=rkiD3kLGIvU&t=125s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 125.45254,
+        "ready": 4,
+        "duration": 207.521,
+        "paused": false
+      },
+      "after": {
+        "time": 127.7593,
+        "ready": 4,
+        "duration": 207.521,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/sky-brown-2024-shoulder/",
+      "targetSeconds": 90,
+      "url": "https://www.youtube.com/watch?v=5qWBA8MuN_4&t=90s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 90.533813,
+        "ready": 4,
+        "duration": 296.161,
+        "paused": false
+      },
+      "after": {
+        "time": 92.849654,
+        "ready": 4,
+        "duration": 296.161,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/tom-aspinall-2022-knee/",
+      "targetSeconds": 925,
+      "url": "https://www.youtube.com/watch?v=sM8zlrTLroE&t=925s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 925.22509,
+        "ready": 4,
+        "duration": 2471.641,
+        "paused": false
+      },
+      "after": {
+        "time": 927.529407,
+        "ready": 4,
+        "duration": 2471.641,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/tony-hawk-2022-femur/",
+      "targetSeconds": 250,
+      "url": "https://www.youtube.com/watch?v=Kvm-WXQ2w2Y&t=250s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 250.482169,
+        "ready": 4,
+        "duration": 3362.561,
+        "paused": false
+      },
+      "after": {
+        "time": 252.788608,
+        "ready": 4,
+        "duration": 3362.561,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/helen-maroulis-2018-concussion/",
+      "targetSeconds": 145,
+      "url": "https://www.youtube.com/watch?v=6dGzpQHXQsM&t=145s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 145.473711,
+        "ready": 4,
+        "duration": 212.661,
+        "paused": false
+      },
+      "after": {
+        "time": 147.778949,
+        "ready": 4,
+        "duration": 212.661,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/tiger-woods-2008-tibial-stress-fractures/",
+      "targetSeconds": 1620,
+      "url": "https://www.youtube.com/watch?v=kb_9JHJu1oo&t=1620s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 1621.449436,
+        "ready": 4,
+        "duration": 11470.421,
+        "paused": false
+      },
+      "after": {
+        "time": 1623.755723,
+        "ready": 4,
+        "duration": 11470.421,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/annemiek-van-vleuten-2022-elbow/",
+      "targetSeconds": 273,
+      "url": "https://www.youtube.com/watch?v=T7-DAQANyho&t=273s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 274.855866,
+        "ready": 4,
+        "duration": 478.281,
+        "paused": false
+      },
+      "after": {
+        "time": 277.162333,
+        "ready": 4,
+        "duration": 478.281,
+        "paused": false
+      }
+    },
+    {
+      "path": "/videos/connor-fields-2021-brain-hemorrhage/",
+      "targetSeconds": 1475,
+      "url": "https://www.youtube.com/watch?v=kti0XvZn0KQ&t=1475s",
+      "result": "played-at-target",
+      "http": 200,
+      "before": {
+        "time": 1476.850209,
+        "ready": 4,
+        "duration": 3284.221,
+        "paused": false
+      },
+      "after": {
+        "time": 1479.155137,
+        "ready": 4,
+        "duration": 3284.221,
+        "paused": false
+      }
+    }
+  ]
+}

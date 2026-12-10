@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "status": "pending",
-  "sourceCommit": "47e7d9983f590b4dd3e90de55e8623ffc1b967ce",
-  "inputTreeDigest": "1009b2f29b0b786ea1055d343d9b353cdad8e11a4358cb57e731ff069465e875",
+  "status": "ready",
+  "sourceCommit": "147bb0d61b0e87245bbe5f3bb0456c1112221d83",
+  "inputTreeDigest": "bf836735b9b470d2c68059fcbaf05c8c9c00767b6b2b1691ef803c0c8b3dea6c",
   "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
-  "origin": "https://ef7e4a61.sports-injury-atlas.pages.dev",
+  "origin": "https://78286c66.sports-injury-atlas.pages.dev",
   "receiptFiles": [
     {
-      "path": "docs/reviews/2026-12-10-nerve-release/playback.json",
-      "sha256": "75209ce5ca8bd5247111f0834c4a12f9d95535684977533f854eb4091bedb417"
+      "path": "docs/reviews/2026-12-10-english-release/playback-zh.json",
+      "sha256": "f8e1ebb751812ddbeb5f1a3a2d6095780fb6ac0d547ba256d9a16c8e43abd6ab"
     }
   ],
-  "note": "238 個站內個案中，有 204 個驗證通過，34 個仍待確認指定時間點播放。"
+  "note": "本次英文版發布接受 34 支影片的桌機站內指定時間點播放限制。中英文各 204 支桌機實播通過，34 支在 Chrome 的 iPhone 13 模擬環境實播通過；這 34 支的桌機 YouTube 原始頁皆已驗證。"
 }
