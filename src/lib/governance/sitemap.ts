@@ -1,10 +1,11 @@
 import { compareCodePoints } from "../contracts/canonical";
 
 function isIndexableHtmlPath(pathname: string): boolean {
+  const sourcePath = pathname.replace(/^\/en(?=\/)/u, "");
   return (
     (pathname === "/" || pathname.endsWith("/")) &&
-    pathname !== "/404/" &&
-    !pathname.startsWith("/review/")
+    sourcePath !== "/404/" &&
+    !/^\/(?:review|review-candidates)\//u.test(sourcePath)
   );
 }
 
@@ -35,11 +36,23 @@ export function renderPublicSitemap(
   builtPathnames: readonly string[],
   origin: string,
 ): string {
-  const urls = publicSitemapPathnames(builtPathnames)
-    .map(
-      (pathname) =>
-        `  <url><loc>${escapeXml(new URL(pathname, origin).href)}</loc></url>`,
-    )
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const paths = publicSitemapPathnames(builtPathnames);
+  const emittedPaths = new Set(paths);
+  const entries = paths.map((pathname) => {
+    const source = pathname.replace(/^\/en(?=\/)/u, "");
+    const english = "/en" + source;
+    const location = `<loc>${escapeXml(new URL(pathname, origin).href)}</loc>`;
+    if (!emittedPaths.has(source) || !emittedPaths.has(english))
+      return `  <url>${location}</url>`;
+    const alternates = [
+      ["zh-Hant", source],
+      ["en", english],
+      ["x-default", source],
+    ].map(
+      ([lang, path]) =>
+        `<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(new URL(path!, origin).href)}"/>`,
+    );
+    return `  <url>${location}${alternates.join("")}</url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
 }

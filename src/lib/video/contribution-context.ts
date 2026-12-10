@@ -1,24 +1,25 @@
 /** Known course context only; never fetch submitted URLs or redirect to arbitrary hosts. */
-const COURSES: Record<string, string> = {
-  "hip-imaging-course.pages.dev": "髖關節",
-  "ankle-foot-imaging-course.pages.dev": "踝與足",
-  "shoulder-imaging.sportsmedicine.tw": "肩部",
-  "shoulder-imaging-course.pages.dev": "肩部",
-  "cervical-imaging-course.pages.dev": "頸椎",
-  "lumbar-imaging-course.pages.dev": "腰椎",
-  "wrist-hand-imaging-course.pages.dev": "腕與手",
-  "knee-imaging.sportsmedicine.tw": "膝關節",
-  "knee-ultrasound-course.pages.dev": "膝關節",
-  "imaging-course-hub.sportsmedicine.tw": "課程總覽",
-  "imaging-course-hub.pages.dev": "課程總覽",
+const COURSES: Record<string, readonly [string, string]> = {
+  "hip-imaging-course.pages.dev": ["髖關節", "Hip"],
+  "ankle-foot-imaging-course.pages.dev": ["踝與足", "Ankle and foot"],
+  "shoulder-imaging.sportsmedicine.tw": ["肩部", "Shoulder"],
+  "shoulder-imaging-course.pages.dev": ["肩部", "Shoulder"],
+  "cervical-imaging-course.pages.dev": ["頸椎", "Cervical spine"],
+  "lumbar-imaging-course.pages.dev": ["腰椎", "Lumbar spine"],
+  "wrist-hand-imaging-course.pages.dev": ["腕與手", "Wrist and hand"],
+  "knee-imaging.sportsmedicine.tw": ["膝關節", "Knee"],
+  "knee-ultrasound-course.pages.dev": ["膝關節", "Knee"],
+  "imaging-course-hub.sportsmedicine.tw": ["課程總覽", "Course overview"],
+  "imaging-course-hub.pages.dev": ["課程總覽", "Course overview"],
 };
 export function contributionContext(
   value: unknown,
+  language: "zh" | "en" = "zh",
 ): { url: string; label: string } | null {
   if (typeof value !== "string" || value.length > 2048) return null;
   try {
     const url = new URL(value);
-    const label = COURSES[url.hostname];
+    const label = COURSES[url.hostname]?.[language === "en" ? 1 : 0];
     if (
       !label ||
       url.protocol !== "https:" ||

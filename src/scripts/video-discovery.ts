@@ -1,3 +1,4 @@
+import { isEnglishPage, syncLanguageSwitch, uiText } from "./page-language";
 import {
   hasDiscoveryScope,
   readDiscoveryState,
@@ -65,6 +66,7 @@ export function readPopularVideos(
 
 /** Render the most familiar ranks in Chinese; larger ranks stay compact. */
 function rankLabel(rank: number): string {
+  if (isEnglishPage()) return `Ranked #${rank} by plays in the past 30 days`;
   const digits = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
   const label =
     rank < 10
@@ -170,7 +172,8 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
   const fixedSituation = root.dataset.fixedSituation ?? "";
   const fixedScope = { fixedType, fixedSport, fixedBody, fixedSituation };
   const scoped = hasDiscoveryScope(fixedScope);
-  const scopeLabel = root.dataset.scopeLabel || "本分類影片";
+  const scopeLabel =
+    root.dataset.scopeLabel || uiText("本分類影片", "Videos in this category");
   const pageSize = 24;
   let visibleLimit = pageSize;
   const searchAll = root.querySelector<HTMLButtonElement>(
@@ -269,6 +272,7 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
     );
     if (url.href !== window.location.href)
       window.history[replace ? "replaceState" : "pushState"]({}, "", url);
+    syncLanguageSwitch();
   };
   const restoreLocation = () => {
     const state = readDiscoveryState(new URL(window.location.href), urlOptions);
@@ -316,24 +320,38 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
       period === "custom" && Boolean(from && to && from > to);
     const periodLabel =
       period === "recent-2y"
-        ? `近兩年（${recent.from} 至 ${recent.to}）`
+        ? uiText(
+            `近兩年（${recent.from} 至 ${recent.to}）`,
+            `Past two years (${recent.from} to ${recent.to})`,
+          )
         : period === "custom"
-          ? `事件日期：${from || "不限起日"} 至 ${to || "不限迄日"}`
+          ? uiText(
+              `事件日期：${from || "不限起日"} 至 ${to || "不限迄日"}`,
+              `Event dates: ${from || "any start date"} to ${to || "any end date"}`,
+            )
           : period === "unknown"
-            ? "確切日期不詳"
+            ? uiText("確切日期不詳", "Exact date unknown")
             : "";
     setHidden(dateRange, period !== "custom");
     setHidden(dateError, !invalidRange);
     setText(
       dateError,
-      invalidRange ? "開始日期不能晚於結束日期，請修改日期範圍。" : "",
+      invalidRange
+        ? uiText(
+            "開始日期不能晚於結束日期，請修改日期範圍。",
+            "Choose a start date on or before the end date.",
+          )
+        : "",
     );
     setAttribute(dateFrom, "aria-invalid", String(invalidRange));
     setAttribute(dateTo, "aria-invalid", String(invalidRange));
     if (sortFilter) sortFilter.disabled = mode === "popular";
     setText(
       dateHelp,
-      `近兩年：${recent.from} 至 ${recent.to}（台灣日期）。確切日期不詳者不列入日期區間，依日期排序時放在最後。內容整理日期不是影片上架或每個來源重新查核的日期。${mode === "popular" ? "本站熱門維持播放次數排序。" : ""}`,
+      uiText(
+        `近兩年：${recent.from} 至 ${recent.to}（台灣日期）。確切日期不詳者不列入日期區間，依日期排序時放在最後。內容整理日期不是影片上架或每個來源重新查核的日期。${mode === "popular" ? "本站熱門維持播放次數排序。" : ""}`,
+        `Past two years: ${recent.from} to ${recent.to} (Taiwan time). Videos with unknown event dates are excluded from date ranges and listed last when sorted by date. The content update date refers to editorial work and can differ from the video upload or source review date.${mode === "popular" ? " Popular videos are ranked by plays." : ""}`,
+      ),
     );
     const narrowed =
       searching ||
@@ -341,15 +359,17 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
       (sport && !fixedSport) ||
       (body && !fixedBody) ||
       period;
-    const typeLabel = typeFilter?.selectedOptions[0]?.textContent ?? "全部類型";
+    const typeLabel =
+      typeFilter?.selectedOptions[0]?.textContent ??
+      uiText("全部類型", "All types");
     const label =
       mode === "all"
         ? scoped
           ? scopeLabel
-          : "全部影片"
+          : uiText("全部影片", "All videos")
         : mode === "curated"
-          ? "精選影片"
-          : "本站熱門前 10 名";
+          ? uiText("精選影片", "Featured videos")
+          : uiText("本站熱門前 10 名", "Top 10 on this site");
     const modeOrdered =
       mode === "all"
         ? cards
@@ -407,7 +427,7 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
         "aria-pressed",
         String(button.dataset.discoveryMode === mode),
       );
-    setText(scope, `搜尋範圍：${label}`);
+    setText(scope, uiText(`搜尋範圍：${label}`, `Searching: ${label}`));
     setHidden(clearSearch, !query);
     const updateChip = (
       button: HTMLButtonElement | null,
@@ -417,18 +437,32 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
       if (!button) return;
       setHidden(button, !value);
       setText(button, `${label} ×`);
-      setAttribute(button, "aria-label", `移除${label}`);
+      setAttribute(
+        button,
+        "aria-label",
+        uiText(`移除${label}`, `Remove ${label}`),
+      );
     };
-    updateChip(clearType, fixedType ? "" : contentType, `類型：${typeLabel}`);
+    updateChip(
+      clearType,
+      fixedType ? "" : contentType,
+      uiText(`類型：${typeLabel}`, `Type: ${typeLabel}`),
+    );
     updateChip(
       clearSport,
       fixedSport ? "" : sport,
-      `運動：${sportFilter?.selectedOptions[0]?.textContent ?? ""}`,
+      uiText(
+        `運動：${sportFilter?.selectedOptions[0]?.textContent ?? ""}`,
+        `Sport: ${sportFilter?.selectedOptions[0]?.textContent ?? ""}`,
+      ),
     );
     updateChip(
       clearBody,
       fixedBody ? "" : body,
-      `部位：${bodyFilter?.selectedOptions[0]?.textContent ?? ""}`,
+      uiText(
+        `部位：${bodyFilter?.selectedOptions[0]?.textContent ?? ""}`,
+        `Body part: ${bodyFilter?.selectedOptions[0]?.textContent ?? ""}`,
+      ),
     );
     updateChip(clearPeriod, period, periodLabel);
     setHidden(
@@ -451,7 +485,12 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
     setAttribute(
       advancedToggle,
       "aria-label",
-      selectedFacets ? `更多篩選（已選 ${selectedFacets} 項）` : "更多篩選",
+      selectedFacets
+        ? uiText(
+            `更多篩選（已選 ${selectedFacets} 項）`,
+            `More filters (${selectedFacets} selected)`,
+          )
+        : uiText("更多篩選", "More filters"),
     );
     setHidden(searchAll, !(searching && mode !== "all"));
     const unavailable = mode === "popular" && popularityState !== "ready";
@@ -464,8 +503,14 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
         setText(
           empty,
           searching
-            ? `目前篩選條件中沒有符合「${query}」的影片；可清除搜尋、運動、部位或日期後瀏覽。`
-            : `目前沒有符合篩選條件的影片；可清除運動、部位、日期或影片類型後瀏覽。`,
+            ? uiText(
+                `目前篩選條件中沒有符合「${query}」的影片；可清除搜尋、運動、部位或日期後瀏覽。`,
+                `No videos match “${query}” with these filters. Clear the search or a filter to see more videos.`,
+              )
+            : uiText(
+                `目前沒有符合篩選條件的影片；可清除運動、部位、日期或影片類型後瀏覽。`,
+                "No videos match these filters. Clear a sport, body part, date or video type to see more videos.",
+              ),
         );
     }
     if (suggestionButtons) {
@@ -495,23 +540,35 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
     setHidden(more, displayed.length >= selected.length);
     setText(
       pageStatus,
-      `已顯示 ${displayed.length} / ${selected.length} 支符合條件的影片`,
+      uiText(
+        `已顯示 ${displayed.length} / ${selected.length} 支符合條件的影片`,
+        `Showing ${displayed.length} of ${selected.length} matching videos`,
+      ),
     );
     if (mode === "popular" && popularityState === "loading") {
       setAttribute(grid, "aria-busy", "true");
-      setText(status, "正在讀取本站近 30 天的熱門排行…");
+      setText(
+        status,
+        uiText(
+          "正在讀取本站近 30 天的熱門排行…",
+          "Loading the most-played videos from the past 30 days…",
+        ),
+      );
       return;
     }
     if (grid.hasAttribute("aria-busy")) grid.removeAttribute("aria-busy");
     if (mode === "popular" && popularityState === "error") {
       setText(
         status,
-        "目前無法讀取本站熱門，請稍後再試。也可以先看精選或全部影片。",
+        uiText(
+          "目前無法讀取本站熱門，請稍後再試。也可以先看精選或全部影片。",
+          "Popular videos are temporarily unavailable. Try again later or browse the featured videos or full catalog.",
+        ),
       );
     } else if (narrowed) {
       const filters = [
         contentType && !fixedType ? typeLabel : "",
-        searching ? `「${query}」` : "",
+        searching ? uiText(`「${query}」`, `“${query}”`) : "",
         sport && !fixedSport
           ? sportFilter?.selectedOptions[0]?.textContent
           : "",
@@ -519,31 +576,52 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
         periodLabel,
       ]
         .filter(Boolean)
-        .join("、");
+        .join(uiText("、", ", "));
       setText(
         status,
         matchedTopics > 0
-          ? `符合${filters}的個案影片有 ${selected.length} 支，另有 ${matchedTopics} 個相關神經傷害專題。`
-          : `${label}中找到 ${selected.length} 支符合${filters}的影片。`,
+          ? uiText(
+              `符合${filters}的個案影片有 ${selected.length} 支，另有 ${matchedTopics} 個相關神經傷害專題。`,
+              `Matching case videos: ${selected.length}. Related nerve injury topics: ${matchedTopics}. Filters: ${filters}.`,
+            )
+          : uiText(
+              `${label}中找到 ${selected.length} 支符合${filters}的影片。`,
+              `${label}: ${selected.length} matching ${selected.length === 1 ? "video" : "videos"} for ${filters}.`,
+            ),
       );
     } else if (mode === "all") {
       setText(
         status,
-        `${scoped ? scopeLabel : "全部"} ${cards.length} 支影片。`,
+        uiText(
+          `${scoped ? scopeLabel : "全部"} ${cards.length} 支影片。`,
+          `${scoped ? scopeLabel : "All videos"}: ${cards.length}.`,
+        ),
       );
     } else if (mode === "curated") {
       setText(
         status,
         curated.length
-          ? `精選 ${curated.length} 支：以畫面清楚、傷勢與回場資料完整，並涵蓋不同運動的影片為優先。`
-          : "精選影片整理中，可先瀏覽全部影片。",
+          ? uiText(
+              `精選 ${curated.length} 支：以畫面清楚、傷勢與回場資料完整，並涵蓋不同運動的影片為優先。`,
+              `${curated.length} featured videos selected for clear footage, injury and return-to-sport documentation, and coverage of different sports.`,
+            )
+          : uiText(
+              "精選影片整理中，可先瀏覽全部影片。",
+              "The featured selection is being prepared. Browse all videos in the meantime.",
+            ),
       );
     } else {
       setText(
         status,
         ranking.length
-          ? "依本站近 30 天實際播放次數排序，最多顯示前 10 名，每小時整點更新；不包含 YouTube 平台的累計觀看數。"
-          : "截至上一個整點，本站近 30 天尚無播放紀錄；每小時更新。也可以先看精選或全部影片。",
+          ? uiText(
+              "依本站近 30 天實際播放次數排序，最多顯示前 10 名，每小時整點更新；不包含 YouTube 平台的累計觀看數。",
+              "Ranked by plays on this site over the past 30 days. The top 10 update hourly. YouTube's lifetime view counts are excluded.",
+            )
+          : uiText(
+              "截至上一個整點，本站近 30 天尚無播放紀錄；每小時更新。也可以先看精選或全部影片。",
+              "No plays were recorded on this site in the past 30 days as of the last hourly update. Browse the featured videos or full catalog.",
+            ),
       );
     }
   };
@@ -702,10 +780,7 @@ export function initializeVideoDiscovery(root: HTMLElement): void {
         : null;
     if (!link || !grid.contains(link)) return;
     const destination = new URL(link.href);
-    if (
-      destination.origin === window.location.origin &&
-      /^\/(?:cases|videos)\/[a-z0-9-]+\/$/.test(destination.pathname)
-    ) {
+    if (destination.origin === window.location.origin) {
       rememberCatalogReturn(
         new URL(window.location.href),
         destination.pathname,

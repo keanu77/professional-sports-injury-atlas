@@ -9,8 +9,9 @@ const escapeXml = (value: string): string =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export async function renderDetailShareImage(
-  card: DetailShareCard,
+  card: Pick<DetailShareCard, "title" | "subtitle" | "category" | "label">,
   projectRoot: string = process.cwd(),
+  language: "zh-Hant" | "en" = "zh-Hant",
 ): Promise<Buffer> {
   // Sharp's Linux font stack does not reliably load the browser WOFF2 subset.
   // Keep fontconfig isolated, but use Ubuntu's native CJK font on Linux.
@@ -75,6 +76,7 @@ export async function renderDetailShareImage(
       );
       child.stdin?.end(
         JSON.stringify({
+          language,
           title: card.title,
           subtitle: card.subtitle,
           category: card.category,

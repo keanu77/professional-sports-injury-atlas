@@ -1,3 +1,4 @@
+import { isEnglishPage, syncLanguageSwitch, uiText } from "./page-language";
 /**
  * Progressive case filtering. The pure engine below is unit-tested with
  * fictional in-memory fixtures; `initCaseFilters()` enhances the static
@@ -326,21 +327,40 @@ async function ensureIndex(
   return entries;
 }
 
-function renderEntry(entry: CaseIndexEntry): HTMLLIElement {
+function renderEntry(
+  entry: CaseIndexEntry,
+  form: HTMLFormElement,
+): HTMLLIElement {
+  const options = (
+    form.elements.namedItem("injury") as HTMLSelectElement | null
+  )?.options;
+  const injuryLabel =
+    Array.from(options ?? []).find(
+      (option) => option.value === entry.injuryCode,
+    )?.textContent ?? entry.injuryCode;
   const item = document.createElement("li");
   item.className = "filter-result";
   const link = document.createElement("a");
-  link.href = `/cases/${entry.slug}/`;
-  link.textContent = `${entry.athleteName}｜${entry.teamName}`;
+  link.href = `${isEnglishPage() ? "/en" : ""}/cases/${entry.slug}/`;
+  link.textContent = uiText(
+    `${entry.athleteName}｜${entry.teamName}`,
+    `${entry.athleteName} | ${entry.teamName}`,
+  );
   const facts = document.createElement("p");
-  facts.textContent = `${entry.season} 球季（${entry.eventYear} 年）｜傷種：${entry.injuryCode}`;
+  facts.textContent = uiText(
+    `${entry.season} 球季（${entry.eventYear} 年）｜傷種：${entry.injuryCode}`,
+    `${entry.season} season (${entry.eventYear}) | Injury: ${injuryLabel}`,
+  );
   item.append(link, facts);
   if (entry.isClassic) {
     const classic = document.createElement("p");
     classic.textContent =
       entry.classicReason === null
-        ? "經典案例"
-        : `經典案例：${entry.classicReason}`;
+        ? uiText("經典案例", "Classic case")
+        : uiText(
+            `經典案例：${entry.classicReason}`,
+            `Classic case: ${entry.classicReason}`,
+          );
     item.append(classic);
   }
   return item;
@@ -358,7 +378,7 @@ function renderResults(controller: FilterController, reset: boolean): void {
     controller.renderedCount + FILTER_RESULT_PAGE_SIZE,
   );
   for (const entry of nextSlice) {
-    controller.results.append(renderEntry(entry));
+    controller.results.append(renderEntry(entry, controller.form));
   }
   controller.renderedCount += nextSlice.length;
   if (controller.renderedCount < controller.matches.length) {
@@ -367,7 +387,10 @@ function renderResults(controller: FilterController, reset: boolean): void {
     button.type = "button";
     button.setAttribute("data-filter-more", "");
     button.className = "filter-more-button";
-    button.textContent = `顯示更多結果（已顯示 ${controller.renderedCount}／${controller.matches.length} 筆）`;
+    button.textContent = uiText(
+      `顯示更多結果（已顯示 ${controller.renderedCount}／${controller.matches.length} 筆）`,
+      `Show more results (${controller.renderedCount} of ${controller.matches.length} shown)`,
+    );
     button.addEventListener("click", () => {
       renderResults(controller, false);
     });
@@ -386,8 +409,9 @@ async function applyFromForm(controller: FilterController): Promise<void> {
   window.history.replaceState(
     null,
     "",
-    `${window.location.pathname}${serializeFilterQuery(state)}`,
+    `${window.location.pathname}${serializeFilterQuery(state)}${window.location.hash}`,
   );
+  syncLanguageSwitch();
   try {
     const entries = await ensureIndex(controller, state);
     controller.matches = applyCaseFilters(entries, state);
@@ -395,9 +419,21 @@ async function applyFromForm(controller: FilterController): Promise<void> {
     if (controller.staticListing !== null) {
       controller.staticListing.hidden = true;
     }
-    announce(controller, `符合條件的案例共 ${controller.matches.length} 筆。`);
+    announce(
+      controller,
+      uiText(
+        `符合條件的案例共 ${controller.matches.length} 筆。`,
+        `Matching cases: ${controller.matches.length}.`,
+      ),
+    );
   } catch {
-    announce(controller, "篩選索引載入失敗；下方靜態列表與分頁仍完整可用。");
+    announce(
+      controller,
+      uiText(
+        "篩選索引載入失敗；下方靜態列表與分頁仍完整可用。",
+        "The filter index could not load. Use the list and page links below.",
+      ),
+    );
   }
 }
 
@@ -411,8 +447,19 @@ function resetFilters(controller: FilterController): void {
   if (controller.staticListing !== null) {
     controller.staticListing.hidden = false;
   }
-  window.history.replaceState(null, "", window.location.pathname);
-  announce(controller, "已重設全部篩選；顯示完整靜態列表。");
+  window.history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.hash,
+  );
+  syncLanguageSwitch();
+  announce(
+    controller,
+    uiText(
+      "已重設全部篩選；顯示完整靜態列表。",
+      "All filters were cleared. Showing the full list.",
+    ),
+  );
 }
 
 /** Enhances every `[data-case-filters]` block on the page. */

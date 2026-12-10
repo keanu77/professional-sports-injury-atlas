@@ -1,6 +1,8 @@
 // Pages remain static; the two same-origin playback statistics endpoints
 // are handled separately by Cloudflare Pages Functions after public launch.
 import { defineConfig } from "astro/config";
+import { buildEnglishAtlas } from "./scripts/i18n/build.mjs";
+import publicDomain from "./src/data/public-domain.v1.json" with { type: "json" };
 import { writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -26,16 +28,14 @@ const publicSitemap = {
         });
       }
     },
-    "astro:build:done": async ({ pages, dir }) => {
+    "astro:build:done": async ({ dir }) => {
       if (
         process.env.ATLAS_BUILD_MODE !== "public" ||
         process.env.ATLAS_PUBLIC_LAUNCH !== "decision-21"
       )
         return;
-      const sitemap = renderPublicSitemap(
-        pages.map((page) => page.pathname),
-        "https://injury.sportsmedicine.tw",
-      );
+      const paths = buildEnglishAtlas(fileURLToPath(dir), publicDomain.origin);
+      const sitemap = renderPublicSitemap(paths, publicDomain.origin);
       await writeFile(new URL("sitemap.xml", dir), sitemap, "utf8");
       const commit = execFileSync("git", ["rev-parse", "HEAD"], {
         encoding: "utf8",
