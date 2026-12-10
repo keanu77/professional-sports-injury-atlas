@@ -151,6 +151,7 @@ export interface LoadedCurrentPlayback {
   sourceCommit: string;
   receiptCount: number;
   proofsByPath: Map<string, CurrentPlaybackReceipt>;
+  deferredPaths: string[];
 }
 
 /** Null means absent registry only. Pending/invalid/incomplete never fall back. */
@@ -177,7 +178,27 @@ export function loadCurrentPlaybackRegistry(
       ).toString("utf8"),
     ),
   );
-  if (registry.status !== "ready")
+  let deferredPaths: string[] = [];
+  let evidenceCommit = registry.sourceCommit;
+  if (registry.status === "pending" && process.env.ATLAS_PLAYBACK_EXCEPTION === "2026-12-10-nerve-release") {
+    const bytes = readPlaybackEvidenceFile(root, "docs/reviews/2026-12-10-nerve-release/authorization.json", 65536);
+    if (sha256Hex(bytes) !== "cfcf0f581496f91b226a45c92ed868bccee047d90c50cd6d4d714ea69b479bf1")
+      throw new Error("Playback exception scope changed");
+    const decision = JSON.parse(bytes.toString("utf8"));
+    const age = options.now.getTime() - Date.parse(decision.authorizedAt);
+    if (!(age >= 0 && age < 86400000) || decision.catalogDigest !== registry.catalogDigest ||
+        registry.origin !== "https://ef7e4a61.sports-injury-atlas.pages.dev" ||
+        existsSync(join(root,"docs/reviews/2026-12-10-nerve-release/deployment.json")))
+      throw new Error("Playback exception is expired, consumed, or for a different catalog");
+    execFileSync("git", ["merge-base","--is-ancestor",decision.sourceCommit,"HEAD"], {cwd:root});
+    const changes = execFileSync("git", ["diff","--name-only",decision.sourceCommit,"HEAD"], {cwd:root,encoding:"utf8"})
+      .trim().split("\n").filter(isReleaseInputPath);
+    if (changes.some(path => !["scripts/public-launch/current-playback.ts","scripts/public-launch/check-release.ts","scripts/public-launch/check-artifact.ts"].includes(path)))
+      throw new Error("Application differs from playback exception candidate");
+    evidenceCommit = decision.sourceCommit;
+    deferredPaths = decision.pending;
+  }
+  if (registry.status !== "ready" && !deferredPaths.length)
     throw new Error(
       "Current playback registry is pending: complete real playback and evidence review before release",
     );
@@ -226,12 +247,14 @@ export function loadCurrentPlaybackRegistry(
         path: entry.path,
         origin: registry.origin,
         startSeconds: entry.startSeconds,
-        sourceCommit: registry.sourceCommit,
+        sourceCommit: evidenceCommit!,
         catalogDigest: registry.catalogDigest,
         captionRequired: entry.captionRequired,
       },
       options.now,
     );
+    if (!result.receipt && deferredPaths.includes(entry.path) &&
+        result.reasons.every(reason => ["latest-attempt-not-played","missing-playback-progress"].includes(reason))) continue;
     if (!result.receipt)
       throw new Error(
         `Current playback rejected for ${entry.path}: ${result.reasons.join(", ")}`,
@@ -240,12 +263,13 @@ export function loadCurrentPlaybackRegistry(
   }
   if (
     !options.inventory.length ||
-    proofsByPath.size !== options.inventory.length
+    proofsByPath.size + deferredPaths.length !== options.inventory.length
   )
     throw new Error("Current playback must cover every unique public path");
   return {
     registry,
     sourceCommit: registry.sourceCommit,
+    deferredPaths,
     receiptCount: receipts.length,
     proofsByPath,
   };

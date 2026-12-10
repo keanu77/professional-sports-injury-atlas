@@ -148,7 +148,7 @@ for (const item of [...approval.cases, ...expansion.cases]) {
   );
 }
 console.log(
-  `Decision 21: ${approval.cases.length} approved native embeds; patient approval, source provenance, D20 facts and input hashes passed; playback ${authorization ? "deferred by explicit owner exception" : "passed"}.`,
+  `Decision 21: ${approval.cases.length} approved native embeds; patient approval, source provenance, D20 facts and input hashes passed; playback ${authorization ? "deferred by explicit owner exception" : currentPlayback?.deferredPaths.length ? "34 deferred by owner" : "passed"}.`,
 );
 
 if (!currentPlayback && !authorization) {

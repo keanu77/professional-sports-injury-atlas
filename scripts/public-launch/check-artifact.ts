@@ -367,7 +367,14 @@ assert.deepEqual(
   { schemaVersion: 1, commit },
   "Public version marker must identify the exact build commit",
 );
+const partialPlayback = process.env.ATLAS_PLAYBACK_EXCEPTION
+  ? (await import("./current-playback")).loadCurrentPlaybackRegistry(process.cwd(), {
+        inventory: (await import("../lib/public-video-inventory")).loadPublicVideoInventory(),
+        now: new Date(),
+      })
+  : null;
 const receipt = {
+  ...(partialPlayback ? { playback: { verified: partialPlayback.proofsByPath.size, deferred: partialPlayback.deferredPaths } } : {}),
   schemaVersion: 1,
   decision: "decision-21",
   mode: "public",
