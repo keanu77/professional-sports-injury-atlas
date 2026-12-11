@@ -58,13 +58,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Temporary diagnostic, build with the environment Playwright gives the preview server
-        run: FORCE_COLOR=1 DEBUG_COLORS=1 BROWSER=none npm run build:public-preview
       - name: Test actual public catalog UI with mocked external services
-        env:
-          # Temporary: keep the preview build's output while a CI-only start failure is diagnosed.
-          DEBUG: pw:webserver
-          ATLAS_E2E_SERVER_LOG: ${{ runner.temp }}/atlas-preview-build.log
         run: npm run test:e2e:public -- --project=chromium --project=mobile-chromium e2e/catalog-200.spec.ts e2e/catalog-ux.spec.ts e2e/video-types.spec.ts e2e/contributions.spec.ts e2e/video-player.spec.ts e2e/discovery-quality.spec.ts e2e/learning-quality.spec.ts e2e/curry-three.spec.ts e2e/shoulder-fifteen.spec.ts e2e/elbow-twenty.spec.ts e2e/bsi-terminology.spec.ts e2e/video-search.spec.ts
       - name: Measure public preview performance and accessibility
         run: ATLAS_LIGHTHOUSE_MODE=public-preview npm run test:lighthouse
@@ -74,7 +68,6 @@ jobs:
         with:
           name: public-ui-verification
           path: |
-            ${{ runner.temp }}/atlas-preview-build.log
             artifacts/public-preview/PREVIEW_ONLY.json
             artifacts/lighthouse-public-preview.json
             test-results/
