@@ -7,6 +7,7 @@ import followUpRefresh from "../../docs/reviews/2026-11-18-recent-updates/change
 import semanticCorrections from "../../docs/reviews/2026-11-18-followup/content-corrections.json";
 import terminologyCorrections from "../../docs/reviews/2026-11-29-elbow-integration/terminology-corrections.json";
 import bsiTerminology from "../../docs/reviews/2026-11-30-bsi-terminology/terminology-corrections.json";
+import kildeNerve from "../../docs/reviews/2026-12-11-kilde-nerve/content-corrections.json";
 import resourceData from "../../src/data/videos/observation-resources.v1.json";
 import catalog200EventData from "../../src/data/videos/event-catalog-200.v1.json";
 import { discoveryFor } from "../../src/lib/videos/discovery";
@@ -42,6 +43,8 @@ const relinkedResources = [
   ...terminologyCorrections.resourceChanges,
   ...bsiTerminology.resourceChanges,
 ];
+// Later owner-directed fact additions, each with its own review record.
+const laterCorrections = [...kildeNerve.changes];
 
 // Keep the original review evidence immutable. Apply only the separately
 // documented citation maintenance and sourced follow-up refresh before
@@ -139,6 +142,17 @@ function withRepairedCitations<
         `${item.slug}.${key} before terminology correction`,
       ).toEqual(value);
     for (const [key, value] of Object.entries(wording.after))
+      Reflect.set(item, key, value);
+  }
+  for (const change of laterCorrections.filter(
+    (entry) => entry.slug === item.slug && entry.kind === kind,
+  )) {
+    for (const [key, value] of Object.entries(change.before))
+      expect(
+        Reflect.get(item, key),
+        `${item.slug}.${key} before later correction`,
+      ).toEqual(value);
+    for (const [key, value] of Object.entries(change.after))
       Reflect.set(item, key, value);
   }
   return item;
