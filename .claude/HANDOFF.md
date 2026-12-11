@@ -1,10 +1,18 @@
-# HANDOFF - 2026-12-05 07:30 Asia/Taipei
+# HANDOFF - 2026-12-11 11:20 Asia/Taipei
 
 本檔是交接入口；`.Codex/HANDOFF.md` 指向本檔。上一版全文在 `git show 2815cd0:.claude/HANDOFF.md`。
 
-## 先讀這段：同一個工作樹有兩個工作階段
+## 先讀這段：這個 repo 同時有其他工作階段在發布
 
-2026-12-02 08:20（台灣時間），另一個工作階段在這個工作樹執行了 `checkout -b content/return-reports-20261103`，之後在別處的分支 `content/return-reports-20261103-release` 提交「回場報告」的內容，並在 2026-12-02T00:46Z 發布到正式站。寫這份交接的工作階段（手肘批次與用詞修正）沒有做也沒有驗證那一批內容。
+2026-12-02 08:20（台灣時間），另一個工作階段在這個工作樹執行了 `checkout -b content/return-reports-20261103`，之後在別處接續提交並發布了三批內容，都疊在手肘分支的 `06a54fb` 之上：
+
+| 分支（origin）                            | 最新 commit             | 內容                           |
+| ----------------------------------------- | ----------------------- | ------------------------------ |
+| `content/return-reports-20261103-release` | `944401b`（2026-12-03） | 238 支的回場報告               |
+| `content/sports-nerve-videos-20261210`    | `bcfa256`（2026-12-10） | 運動相關神經傷害影片與教學主題 |
+| `feat/english-atlas-20261210`             | `5db20b4`（2026-12-10） | 英文版                         |
+
+寫這份交接的工作階段（手肘批次與用詞修正）沒有做也沒有驗證這三批內容。這三個分支上的 `.claude/HANDOFF.md` 都還是 2026-11-30 的舊版，接手時以各分支的 `docs/reviews/` 紀錄為準。
 
 - **每次 commit 與 push 之前先跑 `git status -sb` 確認分支**。這次有一個 commit（`06a54fb`）因為分支被換掉而落在別的分支名稱上。
 - push 時寫明來源與目的，例如 `git push origin <SHA>:refs/heads/<分支>`，不要依賴目前所在分支。
@@ -20,9 +28,8 @@ git status -sb
 
 - 工作樹目前在本機分支 `content/return-reports-20261103`（沒有上游），內容是手肘分支的最新 commit。
 - 手肘分支 `content/elbow-twenty-20261129`：已推送，內容到本交接檔的 commit 為止。對 `main` 的 PR 見下方「當前狀態」。
-- 另一個工作階段的分支 `content/return-reports-20261103-release`（origin，`944401b`）：疊在手肘分支的 `06a54fb` 之上，是正式站現況所在。它的 `.claude/HANDOFF.md` 還是 2026-11-30 的舊版。
-- 正式站 <https://injury.sportsmedicine.tw/>：`/version.json` = `3c6a6769b0a3dd347a56785a5da537730289550e`，238 支影片，部署網址 <https://7bdc15bb.sports-injury-atlas.pages.dev>，由另一個工作階段發布，紀錄在該分支的 `docs/reviews/2026-12-02-return-reports/`。
-- 這個工作階段的正式部署：`6ba5cc1`，Cloudflare production `889d0909-cd97-4417-9dd4-a69cb616d848`，2026-12-01T23:12:53Z 上線，約一個半小時後被上面那次發布取代。
+- 正式站 <https://injury.sportsmedicine.tw/>：2026-12-11 的 `/version.json` = `5db20b4405537655dd95e5beec6498910275203b`（`feat/english-atlas-20261210`），由其他工作階段發布。
+- 這個工作階段的正式部署：`6ba5cc1`，Cloudflare production `889d0909-cd97-4417-9dd4-a69cb616d848`，2026-12-01T23:12:53Z 上線，約一個半小時後被回場報告那次發布（`3c6a676`）取代。
 - 遠端 `main` = `4bfef22`，落後正式站很多。
 - 原 checkout `/Users/ethanstudio/Documents/Vibe coding/professional-sports injury` 停在 `feat/repo-launch-20261020`，有既有未提交檔案，保持原樣，不 reset、不 clean。
 
@@ -45,7 +52,7 @@ git status -sb
 - `6ba5cc1`：單元測試 128 檔 1,843 項通過；型別檢查 459 檔 0 錯誤；內容檢查、計畫綁定 45 份、品牌資產、語意收據、依賴稽核都通過；`npm run release:public` 通過（311 頁）。
 - 瀏覽器測試（CI 清單 12 個規格檔）326 通過、30 略過、0 失敗，在暫存複本跑，應用輸入與 `6ba5cc1` 相同。
 - PR：`content/elbow-twenty-20261129` → `main`，編號與 CI 結果以 `gh pr list --head content/elbow-twenty-20261129` 為準。
-- 正式站現況（`3c6a676`）仍有 238 支、20 個手肘頁面與 BSI 用詞（2026-12-04 UTC 抽查四頁）。
+- 正式站現況（`5db20b4`）首頁仍列出 238 支，手肘頁面與 BSI 用詞都在（2026-12-11 抽查四頁）。
 
 ## 下一個 Session 的前 3 步
 
@@ -58,8 +65,8 @@ git status -sb
    gh pr list --head content/elbow-twenty-20261129
    ```
 
-2. **請擁有者決定 PR 怎麼收**：手肘分支的 PR 合併後 `main` 會到手肘發布為止；正式站現況還要再合 `content/return-reports-20261103-release`。可以另開一個疊在上面的 PR，或把現有 PR 關掉改從 release 分支開。合併與否都要等擁有者說。
-3. **請擁有者決定四個預覽部署是否刪除**：`98bc09ae`（`90fc2e8`）、`a67696b1`（`543c7e2`）、`31d86961`（`53c45b7`）、`0f2f369f`（`cf60634`）。另一個工作階段另有預覽 `98cb9ca1`。
+2. **請擁有者決定 PR 怎麼收**：手肘分支的 PR 合併後 `main` 會到手肘發布為止；要讓 `main` 跟上正式站，還要再合上面表格的三個分支（最新的 `feat/english-atlas-20261210` 已包含前兩個）。可以另開疊在上面的 PR，或把現有 PR 關掉改從最新分支開。合併與否都要等擁有者說。
+3. **請擁有者決定四個預覽部署是否刪除**：`98bc09ae`（`90fc2e8`）、`a67696b1`（`543c7e2`）、`31d86961`（`53c45b7`）、`0f2f369f`（`cf60634`）。其他工作階段另有自己的預覽部署。
 
 ## 已知 Blocker / Bug
 
