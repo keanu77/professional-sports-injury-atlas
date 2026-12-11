@@ -12,7 +12,7 @@ const origin = `http://127.0.0.1:${port}`;
 const serverLog = process.env.ATLAS_E2E_SERVER_LOG;
 const logged = (build: string): string =>
   serverLog
-    ? `{ ${build} > "${serverLog}" 2>&1 || { tail -n 120 "${serverLog}"; sleep 5; exit 1; }; }`
+    ? `{ { nproc; free -m; ulimit -a; } > "${serverLog}" 2>&1; ${build} >> "${serverLog}" 2>&1 || { code=$?; echo "build exit status $code" >> "${serverLog}"; tail -n 60 "${serverLog}"; sleep 5; exit 1; }; }`
     : build;
 
 // The review artifact is built before preview so browser tests always run

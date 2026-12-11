@@ -74,6 +74,7 @@ jobs:
         with:
           name: public-ui-verification
           path: |
+            ${{ runner.temp }}/atlas-preview-build.log
             artifacts/public-preview/PREVIEW_ONLY.json
             artifacts/lighthouse-public-preview.json
             test-results/
