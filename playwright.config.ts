@@ -7,6 +7,13 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) {
   throw new Error("ATLAS_E2E_PORT must be an integer between 1024 and 65535");
 }
 const origin = `http://127.0.0.1:${port}`;
+// Temporary diagnostic: Playwright drops the last lines a failing server prints.
+// When a log path is given, keep the build output in that file and replay it before exiting.
+const serverLog = process.env.ATLAS_E2E_SERVER_LOG;
+const logged = (build: string): string =>
+  serverLog
+    ? `{ ${build} > "${serverLog}" 2>&1 || { tail -n 120 "${serverLog}"; sleep 5; exit 1; }; }`
+    : build;
 
 // The review artifact is built before preview so browser tests always run
 // against the exact static output, never a dev server.
@@ -20,8 +27,8 @@ export default defineConfig({
   retries: 0,
   webServer: {
     command: publicPreview
-      ? `npm run build:public-preview && ATLAS_PUBLIC_PREVIEW=1 npm run preview -- --ignore-lock --host 127.0.0.1 --port ${port}`
-      : `npm run build:review && npm run preview -- --ignore-lock --host 127.0.0.1 --port ${port}`,
+      ? `${logged("npm run build:public-preview")} && ATLAS_PUBLIC_PREVIEW=1 npm run preview -- --ignore-lock --host 127.0.0.1 --port ${port}`
+      : `${logged("npm run build:review")} && npm run preview -- --ignore-lock --host 127.0.0.1 --port ${port}`,
     url: `${origin}/`,
     reuseExistingServer: false,
     timeout: 300000,
