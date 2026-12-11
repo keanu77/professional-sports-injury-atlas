@@ -124,7 +124,7 @@
       "footageKind": "athlete-interview",
       "eventDate": "2025-01-09",
       "returnDate": null,
-      "returnText": "回歸訪談顯示他已再次參與巡迴賽活動；本頁未核定首次正式出賽日，不將原先預估休養時間當成實際康復期。",
+      "returnText": "2026 年 4 月已重返 Bells Beach 巡迴賽並晉級四強。現有來源未核定他的首場出賽日，保留月份，不將參賽邀請或原先預估休養時間當成精確回場日期。",
       "videoUrl": "https://www.youtube.com/watch?v=z6KNabUBA88",
       "publisher": "World Surf League",
       "sourceTitle": "Gabriel Medina’s magnificent return to the CT: \"I’ve been here before\" | [Inside Pro Surfing]",
@@ -139,6 +139,10 @@
         {
           "title": "Gabriel Medina’s magnificent return to the CT: \"I’ve been here before\" | [Inside Pro Surfing]",
           "url": "https://www.youtube.com/watch?v=z6KNabUBA88"
+        },
+        {
+          "title": "SURFER：Medina 傷後回歸 Bells Beach 並晉級四強",
+          "url": "https://www.surfer.com/news/gabriel-medina-is-back-in-form-and-the-season-is-just-getting-started"
         }
       ]
     },
@@ -224,8 +228,8 @@
       "observation": "NBC News 短片報導 Kim 的訓練肩傷公告，包含簡短跌落畫面，並非連續的完整事故回放。左側與盂唇資訊來自後續本人更新及記者會。",
       "footageKind": "news-analysis",
       "eventDate": null,
-      "returnDate": null,
-      "returnText": "本人後續說明備戰與參賽意願；本頁未核定首次回場日，也不將樂觀預期寫成醫師放行。",
+      "returnDate": "2026-02-11",
+      "returnText": "2026-02-11 已在冬奧女子半管資格賽實際出賽，以 90.25 分晉級；NBC 記載這是肩傷後首次參賽。確切受傷日仍未確認，不計算受傷至回場間隔，也不將出賽視為盂唇已癒合。",
       "videoUrl": "https://www.youtube.com/watch?v=iRo0jHPhr2I",
       "publisher": "NBC News",
       "sourceTitle": "Olympic gold medalist Chloe Kim announces she dislocated her shoulder",
@@ -248,6 +252,14 @@
         {
           "title": "Olympic gold medalist Chloe Kim announces she dislocated her shoulder",
           "url": "https://www.youtube.com/watch?v=iRo0jHPhr2I"
+        },
+        {
+          "title": "NBC Olympics：Chloe Kim 肩傷後重返半管資格賽",
+          "url": "https://www.nbcolympics.com/news/chloe-kim-unfazed-injury-crushes-halfpipe-qualifier-roar-final-mastro-3rd"
+        },
+        {
+          "title": "FIS：確認 2 月 11 日女子半管資格賽賽程",
+          "url": "https://www.fis-ski.com/snowboard-park-and-pipe/news/2025-26/kim-begins-snowboard-halfpipe-three-peat-bid-facing-her-reflection-"
         }
       ]
     },
@@ -386,9 +398,9 @@
       "eventYear": "2023",
       "name": "Paula Badosa",
       "sport": "網球",
-      "event": "2023 羅馬網球賽｜脊椎疲勞性骨折",
+      "event": "2023 羅馬網球賽｜脊椎骨壓力性損傷（BSI）",
       "bodyPart": "軀幹",
-      "observation": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎疲勞性骨折的事件依據為 WTA 2023 年公告，不能將較晚的訪談理解為新骨折。",
+      "observation": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎骨壓力性損傷（BSI）的事件依據為 WTA 2023 年公告，公告用詞為 stress fracture；不能將較晚的訪談理解為新骨折。",
       "footageKind": "athlete-interview",
       "eventDate": null,
       "returnDate": null,
@@ -401,7 +413,7 @@
       "durationSeconds": 410,
       "sources": [
         {
-          "title": "WTA：Badosa 公布羅馬賽期間脊椎疲勞性骨折",
+          "title": "WTA：Badosa 公布羅馬賽期間脊椎骨壓力性損傷（BSI）",
           "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury"
         },
         {
@@ -421,7 +433,7 @@
       "eventYear": "2022",
       "name": "Rafael Nadal",
       "sport": "網球",
-      "event": "2022 Indian Wells｜左側肋骨疲勞性骨折",
+      "event": "2022 Indian Wells｜左側肋骨骨壓力性損傷（BSI）",
       "bodyPart": "軀幹",
       "observation": "Nadal 在馬德里賽前記者會談肋骨傷後的檢查與回歸，影片由 CGTN Sports Scene 發布。傷勢位置依醫師公開說明，不把本人對當下狀態的評估當成通用回場準則。",
       "footageKind": "athlete-interview",
@@ -436,7 +448,7 @@
       "durationSeconds": 42,
       "sources": [
         {
-          "title": "RTVE：醫師確認 Nadal 左第三肋骨疲勞性裂傷",
+          "title": "RTVE：醫師確認 Nadal 左第三肋骨骨壓力性損傷（BSI）",
           "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml"
         },
         {
@@ -767,9 +779,9 @@
       "eventYear": "2020",
       "name": "Jofra Archer",
       "sport": "板球",
-      "event": "2020 板球投球肘｜右肘疲勞性骨折",
+      "event": "2020 板球投球肘｜右肘骨壓力性損傷（BSI）",
       "bodyPart": "肘部",
-      "observation": "ECB 原創本人訪談回顧重返國際賽場的經驗。右肘疲勞性骨折資訊來自官方醫療公告；訪談涵蓋多段傷病，不能將全部缺賽歸因於單次肘傷。",
+      "observation": "ECB 原創本人訪談回顧重返國際賽場的經驗。右肘骨壓力性損傷（BSI）的資訊來自官方醫療公告，公告用詞為 stress fracture；訪談涵蓋多段傷病，不能將全部缺賽歸因於單次肘傷。",
       "footageKind": "athlete-interview",
       "eventDate": null,
       "returnDate": null,
@@ -782,11 +794,11 @@
       "durationSeconds": 195,
       "sources": [
         {
-          "title": "ECB：Jofra Archer 右肘疲勞性骨折",
+          "title": "ECB：Jofra Archer 右肘骨壓力性損傷（BSI）",
           "url": "https://www.ecb.co.uk/news/1603176"
         },
         {
-          "title": "ECB：2021 年右肘疲勞性骨折再發",
+          "title": "ECB：2021 年右肘骨壓力性損傷（BSI）再發",
           "url": "https://www.ecb.co.uk/news/2207138"
         },
         {
@@ -954,9 +966,9 @@
       "eventYear": "2008",
       "name": "Tiger Woods",
       "sport": "高爾夫",
-      "event": "2008 高爾夫訓練｜左脛骨疲勞性骨折",
+      "event": "2008 高爾夫訓練｜左脛骨骨壓力性損傷（BSI）",
       "bodyPart": "小腿",
-      "observation": "USGA 官方回顧呈現 2008 美國公開賽帶傷參賽及談下肢疼痛的片段。左脛骨疲勞性骨折在賽前已發生，畫面不能指出骨折形成的瞬間，也不能區分當時膝部舊傷與脛骨痛的比例。",
+      "observation": "USGA 官方回顧呈現 2008 美國公開賽帶傷參賽及談下肢疼痛的片段。左脛骨骨壓力性損傷（BSI）在賽前已發生，畫面不能指出骨折形成的瞬間，也不能區分當時膝部舊傷與脛骨痛的比例。",
       "footageKind": "aftermath",
       "eventDate": null,
       "returnDate": null,
@@ -969,7 +981,7 @@
       "durationSeconds": 11470,
       "sources": [
         {
-          "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨疲勞性骨折",
+          "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨骨壓力性損傷（BSI）",
           "url": "https://news.tigerwoods.com/about-tiger/"
         },
         {

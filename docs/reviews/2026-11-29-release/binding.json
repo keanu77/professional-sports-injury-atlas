@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "shoulder-fifteen-content-release",
+  "recordedAt": "2026-11-29T06:30:38Z",
+  "authorization": {
+    "quote": "可以放到正式站",
+    "context": "Reply to the assistant's report that the branch was pushed, the preview was deployed, all 218 videos had accepted playback receipts, and that production release still depended on the consumed one-time exception, the dependency audit, reader testing and teaching-material review.",
+    "earlierQuotes": [
+      "都放，請你評估根檢查",
+      "中央社：林哲瑄確定動刀不要放",
+      "commit and push ,部署",
+      "連專文"
+    ],
+    "scope": "Release the 218-video catalog (203 existing plus 15 owner-authorized, source-checked shoulder events) to production. No new clinical approval is claimed."
+  },
+  "releasePath": "ordinary npm run release:public gates; ATLAS_RELEASE_AUTHORIZATION is not set and the consumed 2026-11-19 exception is not reused",
+  "previousProduction": "efd5aa5aca4b6754b1ca4a6440b2aed20d7a67ad",
+  "previousProductionInputTreeDigest": "d6cb38ca6ba1390b78cad902f148fed6af2a0b582c9e21cf527e8a45b9557e97",
+  "previousApprovalInputTreeDigest": "bca01cd2b1b8292fd9674d2cdca59ab7d0beacff81f17657b4726847d5bbda09",
+  "inputTreeDigest": "41f642e3937d3140e6c25be5dce2793507046c29bdea57adbec774d0b0f9ea30",
+  "changedReleaseInputFilesSinceProduction": [
+    "scripts/verify-video-thumbnails.ts",
+    "src/assets/videos/2K1W60MS_eA.jpg",
+    "src/assets/videos/32_dE_nWRj4.jpg",
+    "src/assets/videos/5PTXP0UdHpQ.jpg",
+    "src/assets/videos/5fPZQrZwxOo.jpg",
+    "src/assets/videos/BVM1vgZE52Y.jpg",
+    "src/assets/videos/DtKN0EP8wRw.jpg",
+    "src/assets/videos/FBHLxiK3wtM.jpg",
+    "src/assets/videos/IPmzvzH2td0.jpg",
+    "src/assets/videos/KOHoIJ7FPYY.jpg",
+    "src/assets/videos/ZIZamcQEXRs.jpg",
+    "src/assets/videos/eT3zsnf2O5U.jpg",
+    "src/assets/videos/hyVA3dDckCY.jpg",
+    "src/assets/videos/iga4XRyd71Y.jpg",
+    "src/assets/videos/o5iKyRzpurk.jpg",
+    "src/assets/videos/provenance.json",
+    "src/assets/videos/tU0l8TNwUyQ.jpg",
+    "src/data/video-content-types.v1.json",
+    "src/data/videos/discovery.v1.json",
+    "src/data/videos/event-shoulder-fifteen.v1.json",
+    "src/data/videos/observation-resources.v1.json",
+    "src/data/videos/shoulder-fifteen.v1.json",
+    "src/lib/videos/event-updates.ts",
+    "src/lib/videos/expansion.ts",
+    "src/lib/videos/public-video-ids.ts",
+    "src/lib/videos/search-aliases.ts"
+  ],
+  "unchangedSinceProduction": [
+    "src/components",
+    "src/pages",
+    "src/scripts",
+    "src/styles",
+    "src/content",
+    "public",
+    "astro.config.mjs",
+    "package.json",
+    "package-lock.json",
+    "functions",
+    "migrations",
+    "wrangler.jsonc"
+  ],
+  "clinicalApprovalFieldsSha256": "8bc9b80a86187c9358ab28e7782ae44f262e9b3acf6efdbfa00f9fa7fc083836",
+  "clinicalApproval": "Only the release-input binding changes. Existing reviewer, quote, timestamp, patient packet, case digests, diagnoses, conclusions, video identities and approval status are preserved; the hash above equals the one recorded on 2026-10-21.",
+  "dependencyAudit": {
+    "command": "npm run security:check",
+    "result": "passed with zero advisories at every severity when run on 2026-11-29; the 2026-11-19 picomatch exception is therefore not needed",
+    "rerunBeforeBuild": true
+  },
+  "playback": {
+    "registry": "docs/reviews/current-playback.v1.json",
+    "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+    "origin": "https://0f2f369f.sports-injury-atlas.pages.dev",
+    "receipt": {
+      "path": "docs/reviews/2026-11-29-shoulder-integration/playback/receipt.json",
+      "sha256": "73c6ac8cd4222b29d46e6cb1638d1b2e015eb8d28618a04dd7de2e33ad7ce7c5"
+    },
+    "publicPaths": 218,
+    "acceptedOnSecondAttempt": 5,
+    "requiredCaptionsPassed": 5,
+    "oldestCheckedAt": "2026-11-29T00:03:56.012Z",
+    "newestCheckedAt": "2026-11-29T00:18:48.000Z",
+    "ownerEvidenceReview": "The owner received the result summary, including the five retried videos, and then authorized production. The owner did not inspect the raw receipt file."
+  },
+  "limitations": [
+    "This input-binding record is not an artifact receipt or proof of deployment.",
+    "The 15 new events were source-checked by an AI assistant under owner authorization; no physician medical review and no full-video review took place.",
+    "Reader testing still has zero participants and the 20 teaching drafts and the A01/T03 core windows remain unreviewed; the release checker does not gate on them.",
+    "Caption quality was not reviewed."
+  ]
+}

@@ -21,6 +21,7 @@ const FICTIONAL_ID = "fIcTiOnAl01";
 const WATCH_URL = `https://www.youtube.com/watch?v=${FICTIONAL_ID}`;
 const IFRAME_API_URL = "https://www.youtube.com/iframe_api";
 const PAGE_ORIGIN = `http://127.0.0.1:${process.env.ATLAS_E2E_PORT ?? "4321"}`;
+const PUBLIC_PREVIEW = process.env.ATLAS_E2E_MODE === "public-preview";
 const GOVERNED_YOUTUBE_CASES = [
   {
     caseId: "CASE-NBAANKLE-2023-001",
@@ -345,6 +346,10 @@ async function readStub(page: Page): Promise<StubState> {
 }
 
 test.describe("component lab before enhancement", () => {
+  test.skip(
+    PUBLIC_PREVIEW,
+    "Component lab is intentionally absent from public builds; run in review mode",
+  );
   test("initial DOM and network log contain no YouTube artifacts", async ({
     page,
   }) => {
@@ -418,7 +423,7 @@ test.describe("component lab before enhancement", () => {
 });
 
 test.describe("governed case facades", () => {
-  test("all seven embeddable YouTube cases use their registry v7 local photo facade and make zero pre-click requests", async ({
+  test("all seven embeddable YouTube cases use the governed local facade for their build mode and make zero pre-click requests", async ({
     page,
   }) => {
     const log = await stubYouTubeRoutes(page);
@@ -469,21 +474,44 @@ test.describe("governed case facades", () => {
         "data-video-orientation",
         entry.orientation,
       );
-      const cover = card.locator("[data-video-facade] [data-case-cover]");
-      await expect(cover).toHaveAttribute("data-case-cover", entry.injuryCode);
-      const selection = selectionByCaseId.get(entry.caseId);
-      expect(
-        selection,
-        `missing registry v7 photo selection for ${entry.caseId}`,
-      ).toBeDefined();
-      await expectLocalResponsiveCover(cover, {
-        athleteName: entry.athleteName,
-        injuryLabel: entry.injuryLabel,
-        selection,
-      });
-      await expect(
-        cover.locator(`[data-cover-illustration="${entry.injuryCode}"]`),
-      ).toHaveCount(1);
+      const cover = card.locator(
+        PUBLIC_PREVIEW
+          ? "[data-video-facade] [data-video-thumbnail]"
+          : "[data-video-facade] [data-case-cover]",
+      );
+      if (PUBLIC_PREVIEW) {
+        await expect(cover).toHaveAttribute(
+          "data-video-thumbnail",
+          entry.videoId,
+        );
+        const thumbnail = cover.locator("img");
+        await expect(thumbnail).toHaveAttribute("alt", "");
+        const src = await thumbnail.getAttribute("src");
+        expect(new URL(src!, PAGE_ORIGIN).origin).toBe(PAGE_ORIGIN);
+        await expect
+          .poll(() =>
+            thumbnail.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+          )
+          .toBeGreaterThan(0);
+      } else {
+        await expect(cover).toHaveAttribute(
+          "data-case-cover",
+          entry.injuryCode,
+        );
+        const selection = selectionByCaseId.get(entry.caseId);
+        expect(
+          selection,
+          `missing registry v7 photo selection for ${entry.caseId}`,
+        ).toBeDefined();
+        await expectLocalResponsiveCover(cover, {
+          athleteName: entry.athleteName,
+          injuryLabel: entry.injuryLabel,
+          selection,
+        });
+        await expect(
+          cover.locator(`[data-cover-illustration="${entry.injuryCode}"]`),
+        ).toHaveCount(1);
+      }
       await expect(card.locator("[data-video-load]")).toContainText(
         "載入 YouTube 播放器",
       );
@@ -506,17 +534,23 @@ test.describe("governed case facades", () => {
         "data-caption-status",
         entry.captionStatus,
       );
-      await expect(card.locator("[data-review-state]")).toContainText(
-        "presentation=click-to-load",
-      );
-      if (entry.captionStatus === "unavailable") {
+      if (PUBLIC_PREVIEW) {
+        await expect(card.locator("[data-review-state]")).toHaveCount(0);
+      } else {
+        await expect(card.locator("[data-review-state]")).toContainText(
+          "presentation=click-to-load",
+        );
+      }
+      if (entry.captionStatus === "unavailable" && !PUBLIC_PREVIEW) {
         await expect(card.locator("[data-caption-warning]")).toContainText(
           "公開版將降級為原始平台連結",
         );
       } else {
         await expect(card.locator("[data-caption-warning]")).toHaveCount(0);
       }
-      await expect(page.locator("[data-case-cover]")).toHaveCount(1);
+      await expect(page.locator("[data-case-cover]")).toHaveCount(
+        PUBLIC_PREVIEW ? 0 : 1,
+      );
       await expect(page.locator("iframe")).toHaveCount(0);
       await expect(page.locator("link[rel='preconnect']")).toHaveCount(0);
       await expect(page.locator("link[rel='dns-prefetch']")).toHaveCount(0);
@@ -570,6 +604,10 @@ test.describe("governed case facades", () => {
   test("the Taiwan-blocked Anthony Edwards video is a labeled external link with no facade or request", async ({
     page,
   }) => {
+    test.skip(
+      PUBLIC_PREVIEW,
+      "This governed case is intentionally outside the public catalog",
+    );
     const log = await stubYouTubeRoutes(page);
     const thirdPartyRequests: string[] = [];
     page.on("request", (request) => {
@@ -608,6 +646,10 @@ test.describe("governed case facades", () => {
   test("a real NBA case uses its registry v7 photo facade and complete plain-text citation", async ({
     page,
   }) => {
+    test.skip(
+      PUBLIC_PREVIEW,
+      "This governed NBA case is intentionally outside the public catalog",
+    );
     const log = await stubYouTubeRoutes(page);
     const thirdPartyRequests: string[] = [];
     page.on("request", (request) => {
@@ -669,6 +711,10 @@ test.describe("governed case facades", () => {
 });
 
 test.describe("component lab without JavaScript", () => {
+  test.skip(
+    PUBLIC_PREVIEW,
+    "Component lab is intentionally absent from public builds; run in review mode",
+  );
   test.use({ javaScriptEnabled: false });
 
   test("the source anchor remains a normal link and the removed timeline stays absent", async ({
@@ -688,6 +734,10 @@ test.describe("component lab without JavaScript", () => {
 });
 
 test.describe("click-to-load player", () => {
+  test.skip(
+    PUBLIC_PREVIEW,
+    "Component lab is intentionally absent from public builds; run in review mode",
+  );
   test("first click creates one validated no-cookie iframe and one player", async ({
     page,
   }) => {
@@ -900,6 +950,10 @@ test.describe("click-to-load player", () => {
 });
 
 test.describe("non-embedded states and caption policy", () => {
+  test.skip(
+    PUBLIC_PREVIEW,
+    "Component lab is intentionally absent from public builds; run in review mode",
+  );
   test("NBA external-link-only renders a complete plain-text citation and no player", async ({
     page,
   }) => {

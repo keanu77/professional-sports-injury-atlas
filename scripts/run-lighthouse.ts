@@ -11,7 +11,7 @@
  */
 
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import * as chromeLauncher from "chrome-launcher";
@@ -23,7 +23,10 @@ const PORT = 4331;
 const BASE_URL = `http://${HOST}:${PORT}`;
 const MIN_ACCESSIBILITY_SCORE = 0.95;
 const MAX_LCP_MS = 2500;
-const ARTIFACT_PATH = "artifacts/lighthouse-review.json";
+const publicPreview = process.env.ATLAS_LIGHTHOUSE_MODE === "public-preview";
+const ARTIFACT_PATH = publicPreview
+  ? "artifacts/lighthouse-public-preview.json"
+  : "artifacts/lighthouse-review.json";
 
 interface RouteTarget {
   path: string;
@@ -32,6 +35,20 @@ interface RouteTarget {
 }
 
 function routeTargets(): RouteTarget[] {
+  if (publicPreview)
+    return [
+      { path: "/", identityMarker: "data-discovery-slug" },
+      { path: "/body-parts/knee/", identityMarker: "data-discovery-slug" },
+      {
+        path: "/cases/tyrese-haliburton-achilles-rupture-2025/",
+        identityMarker: "data-event-follow-up",
+      },
+      {
+        path: "/videos/tony-hawk-2022-femur/",
+        identityMarker: "data-video-embed",
+      },
+      { path: "/contribute/", identityMarker: "data-contribution-form" },
+    ];
   return [
     { path: "/", identityMarker: "data-total-reviewed-count" },
     ...INJURIES.map((injury) => ({
@@ -73,8 +90,15 @@ async function main(): Promise<number> {
   try {
     preview = spawn(
       join("node_modules", ".bin", "astro"),
-      ["preview", "--host", HOST, "--port", String(PORT)],
-      { stdio: "ignore", detached: true },
+      ["preview", "--ignore-lock", "--host", HOST, "--port", String(PORT)],
+      {
+        stdio: "ignore",
+        detached: true,
+        env: {
+          ...process.env,
+          ...(publicPreview ? { ATLAS_PUBLIC_PREVIEW: "1" } : {}),
+        },
+      },
     );
     await waitForServer(`${BASE_URL}/`, 60_000);
 
@@ -101,6 +125,7 @@ async function main(): Promise<number> {
     });
 
     const results = [];
+    const diagnostics = [];
     let failed = false;
     for (const target of targets) {
       const run = await lighthouse(`${BASE_URL}${target.path}`, {
@@ -116,18 +141,35 @@ async function main(): Promise<number> {
       const lcpMs =
         run.lhr.audits["largest-contentful-paint"]?.numericValue ??
         Number.POSITIVE_INFINITY;
+      const cls =
+        run.lhr.audits["cumulative-layout-shift"]?.numericValue ??
+        Number.POSITIVE_INFINITY;
+      const tbt = run.lhr.audits["total-blocking-time"]?.numericValue ?? null;
       const pass =
-        accessibility >= MIN_ACCESSIBILITY_SCORE && lcpMs <= MAX_LCP_MS;
+        accessibility >= MIN_ACCESSIBILITY_SCORE &&
+        lcpMs <= MAX_LCP_MS &&
+        cls <= 0.1;
       if (!pass) failed = true;
+      diagnostics.push({
+        path: target.path,
+        audits: Object.fromEntries(
+          Object.entries(run.lhr.audits).filter(([key]) =>
+            /layout|cls|font/.test(key),
+          ),
+        ),
+      });
       results.push({
         path: target.path,
         accessibilityScore: accessibility,
         largestContentfulPaintMs: Math.round(lcpMs),
+        cumulativeLayoutShift: cls,
+        totalBlockingTimeMs: tbt,
+        interactionToNextPaint: null,
         pass,
       });
       console.log(
         `${pass ? "PASS" : "FAIL"} ${target.path} ` +
-          `a11y=${accessibility.toFixed(2)} lcp=${Math.round(lcpMs)}ms`,
+          `a11y=${accessibility.toFixed(2)} lcp=${Math.round(lcpMs)}ms cls=${cls.toFixed(3)}`,
       );
     }
 
@@ -137,10 +179,32 @@ async function main(): Promise<number> {
       `${JSON.stringify(
         {
           schemaVersion: 1,
-          artifactType: "lighthouse-review",
+          artifactType: publicPreview
+            ? "lighthouse-public-preview"
+            : "lighthouse-review",
+          measuredAt: new Date().toISOString(),
+          environment: "local mobile lab; not field Core Web Vitals",
+          fieldVerified: false,
+          artifactVersion: existsSync(
+            join(
+              publicPreview ? "artifacts/public-preview" : "dist",
+              "version.json",
+            ),
+          )
+            ? JSON.parse(
+                readFileSync(
+                  join(
+                    publicPreview ? "artifacts/public-preview" : "dist",
+                    "version.json",
+                  ),
+                  "utf8",
+                ),
+              )
+            : null,
           thresholds: {
             minAccessibilityScore: MIN_ACCESSIBILITY_SCORE,
             maxLargestContentfulPaintMs: MAX_LCP_MS,
+            maxCumulativeLayoutShift: 0.1,
           },
           results,
         },
@@ -148,9 +212,14 @@ async function main(): Promise<number> {
         2,
       )}\n`,
     );
+    mkdirSync("output/site-quality-validation", { recursive: true });
+    writeFileSync(
+      "output/site-quality-validation/lighthouse-diagnostics.json",
+      JSON.stringify(diagnostics, null, 2) + "\n",
+    );
     if (failed) {
       console.error(
-        `at least one route missed the Accessibility ${MIN_ACCESSIBILITY_SCORE} / LCP ${MAX_LCP_MS}ms budget`,
+        `at least one route missed the Accessibility ${MIN_ACCESSIBILITY_SCORE} / LCP ${MAX_LCP_MS}ms / CLS 0.1 budget`,
       );
       return 1;
     }

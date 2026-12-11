@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T17:45:00Z",
+  "state": "committed and pushed; preview deployed; production not released",
+  "baseCommit": "665e3eede094f6d95bf511a7c6832b7e59783e3f",
+  "branch": "content/elbow-twenty-20261129",
+  "previousCatalogCount": 218,
+  "addedVideos": 20,
+  "catalogCount": 238,
+  "originalCatalogPreserved": "218 earlier events kept; one earlier event (jofra-archer-2020-elbow-stress-fracture) reworded per the owner, recorded in terminology-corrections.json",
+  "eventContentCheck": "owner-authorized; sources checked by AI assistant; no physician review",
+  "checks": {
+    "typecheck": {
+      "files": 457,
+      "errors": 0,
+      "warnings": 0,
+      "hints": 17,
+      "note": "rerun in the working tree after the commit"
+    },
+    "unit": {
+      "sourceCommit": "53c45b72454b643de608f6deb22348e924c5ac26",
+      "files": 127,
+      "passed": 1835,
+      "failed": 0
+    },
+    "content": "passed at the commit: 26 cases, 3 overviews, 1 update",
+    "plan": "passed at the commit: 45 bound documents",
+    "brand": "passed: all 20 new original covers have provenance",
+    "semanticReceipts": "valid; existing receipts unchanged",
+    "dependencyAudit": "passed at the commit: zero advisories",
+    "format": "all changed and new files pass Prettier",
+    "publicDesktopAndMobileCiList": {
+      "scope": "the eleven spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
+      "passed": 310,
+      "skippedReviewOnly": 30,
+      "failed": 0,
+      "flaky": 0,
+      "firstRun": "4 failures from two expectations that the batch itself changes (injury-moment category 135 to 140, Ohtani search 1 to 2); updated and rerun",
+      "note": "run in a throwaway clone before the commit; its tree differed from the committed tree only in the two handoff files and this validation file. Every other check in this file ran on a tree identical to the commit (895de3f) or on the commit itself."
+    },
+    "previewArtifact": {
+      "artifactType": "public-ui-preview",
+      "deployable": false,
+      "clinicalApproval": false,
+      "commit": "53c45b72454b643de608f6deb22348e924c5ac26",
+      "htmlPages": 312,
+      "publicVideoCount": 238,
+      "builtAt": "2026-11-29T10:07:03.642Z"
+    },
+    "furtherReadingLinks": "the six sportsmedicine.tw article URLs returned HTTP 200 on 2026-11-29; built pages for three events were read",
+    "dependencies": "unchanged package and lock",
+    "environmentAndService": "no new variables, service changes or database migrations",
+    "previewDeploymentAndPlayback": "see preview-playback.json: 238 of 238 videos have an accepted played receipt on the preview origin"
+  },
+  "notDone": [
+    "pull request",
+    "production release: the playback registry and the release-input digest still bind cb578f1 and must be rebound with the owner's approval",
+    "physician review of the 20 events; nobody watched the videos",
+    "first competitive return dates (all 20 left empty)",
+    "browser specs outside the CI list were not rerun"
+  ],
+  "applicationCommit": "53c45b72454b643de608f6deb22348e924c5ac26"
+}

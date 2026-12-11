@@ -20,7 +20,7 @@ test("keeps social links ahead of search, exposes all mobile category controls, 
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
-  await expect(page.locator("[data-discovery-slug]")).toHaveCount(200);
+  await expect(page.locator("[data-discovery-slug]")).toHaveCount(238);
   await expect(page.locator(visible)).toHaveCount(24);
   const geometry = await page.evaluate(() => {
     const top = (selector: string) =>
@@ -50,9 +50,9 @@ test("keeps social links ahead of search, exposes all mobile category controls, 
   await page.getByRole("button", { name: "載入更多影片", exact: true }).click();
   await expect(page.locator(visible)).toHaveCount(48);
   await expect(page.locator("[data-discovery-page-status]")).toContainText(
-    "48 / 200",
+    "48 / 238",
   );
-  await page.getByRole("searchbox").fill("Drew Brees");
+  await page.getByRole("searchbox").fill("Drew Brees 2020");
   await expect(page.locator(visible)).toHaveCount(1);
   await page
     .locator(visible)
@@ -109,7 +109,7 @@ test("narrows a fixed type category by sport and body while keeping all static m
   page,
 }) => {
   await page.goto("/video-types/injury-moment/");
-  await expect(page.locator("[data-discovery-slug]")).toHaveCount(135);
+  await expect(page.locator("[data-discovery-slug]")).toHaveCount(140);
   await expect(page.locator(visible)).toHaveCount(24);
   await openFacets(page);
   await page
@@ -144,12 +144,12 @@ test("loads all remaining batches without duplicates and restores pagination aft
 }) => {
   await page.goto("/");
   const more = page.getByRole("button", { name: "載入更多影片", exact: true });
-  for (let count = 48; count <= 192; count += 24) {
+  for (let count = 48; count <= 216; count += 24) {
     await more.click();
     await expect(page.locator(visible)).toHaveCount(count);
   }
   await more.click();
-  await expect(page.locator(visible)).toHaveCount(200);
+  await expect(page.locator(visible)).toHaveCount(238);
   await expect(more).toBeHidden();
   expect(
     await page
@@ -158,7 +158,7 @@ test("loads all remaining batches without duplicates and restores pagination aft
         (items) =>
           new Set(items.map((x) => x.getAttribute("data-discovery-slug"))).size,
       ),
-  ).toBe(200);
+  ).toBe(238);
   await page.getByRole("searchbox").fill("Brees");
   await page.getByRole("button", { name: "清除搜尋", exact: true }).click();
   await expect(page.locator(visible)).toHaveCount(24);
@@ -255,7 +255,7 @@ test("leaves unchanged card results untouched and restores editorial order after
         cards.map((card) => card.getAttribute("data-discovery-slug")),
       ),
   ).toEqual(original);
-  await page.getByRole("searchbox").fill("Brees");
+  await page.getByRole("searchbox").fill("Brees 2020");
   await expect(page.locator(visible)).toHaveCount(1);
   const mutations = await page.evaluate(() => {
     const grid = document.querySelector("[data-discovery-grid]")!;
@@ -269,7 +269,7 @@ test("leaves unchanged card results untouched and restores editorial order after
     const input = document.querySelector<HTMLInputElement>(
       "[data-video-search-input]",
     )!;
-    input.value = "brees";
+    input.value = "brees 2020";
     input.dispatchEvent(new InputEvent("input", { bubbles: true }));
     const records = observer.takeRecords().map((record) => record.type);
     observer.disconnect();
@@ -282,17 +282,17 @@ test("leaves unchanged card results untouched and restores editorial order after
 test("returns from a detail page to the originating category and query", async ({
   page,
 }) => {
-  await page.goto("/sports/american-football/?q=Brees");
+  await page.goto("/sports/american-football/?q=Brees-2020");
   await expect(page.locator(visible)).toHaveCount(1);
   await page.locator(visible).locator("h3 a").click();
   await expect(page).toHaveURL(/\/videos\/drew-brees-2020-rib\/$/u);
   const back = page.locator("[data-catalog-return]").first();
   await expect(back).toHaveAttribute(
     "href",
-    "/sports/american-football/?q=Brees#videos-heading",
+    "/sports/american-football/?q=Brees-2020#videos-heading",
   );
   await back.click();
-  await expect(page.getByRole("searchbox")).toHaveValue("Brees");
+  await expect(page.getByRole("searchbox")).toHaveValue("Brees-2020");
   await expect(page.locator("[data-video-discovery]")).toHaveAttribute(
     "data-fixed-sport",
     "american-football",

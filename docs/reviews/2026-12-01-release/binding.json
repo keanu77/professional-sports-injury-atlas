@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "scope": "elbow-twenty-and-bone-stress-injury-wording-release",
+  "recordedAt": "2026-12-01T18:15:47Z",
+  "authorization": {
+    "quote": "1.放上正式站  2.改 3.開",
+    "context": "Reply to the assistant's report that the elbow branch was pushed, the preview was deployed at 53c45b7 and all 238 videos had accepted playback receipts. The report asked three numbered questions: (1) release to production, (2) reword the other entries that still said 疲勞性骨折, noting that a rewording means the preview and the playback have to be redone before release, (3) open a pull request.",
+    "laterMessage": "請繼續",
+    "earlierQuotes": [
+      "都收，除了徐若熙，改成「骨壓力性損傷（BSI）」",
+      "commit、推送並部署預覽站"
+    ],
+    "scope": "Release the 238-video catalog (218 existing plus 20 owner-authorized, source-checked elbow events) with the owner's bone stress injury wording to production. No new clinical approval is claimed."
+  },
+  "releasePath": "ordinary npm run release:public gates; ATLAS_RELEASE_AUTHORIZATION is not set and the consumed 2026-11-19 exception is not reused",
+  "previousProduction": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+  "previousProductionInputTreeDigest": "41f642e3937d3140e6c25be5dce2793507046c29bdea57adbec774d0b0f9ea30",
+  "inputTreeDigest": "708619728c594317bbe6ee2f5fb85331ab6ac94c6f681b79856c12b5fcc908cd",
+  "changedReleaseInputFilesSinceProduction": [
+    "scripts/verify-video-thumbnails.ts",
+    "src/assets/videos/-3jbbkRM6hA.jpg",
+    "src/assets/videos/0M-etJXLMxo.jpg",
+    "src/assets/videos/1h7HD5B3PWU.jpg",
+    "src/assets/videos/6FITF1rYwjg.jpg",
+    "src/assets/videos/8fqCC6BhP7s.jpg",
+    "src/assets/videos/DPKAW2Trd7k.jpg",
+    "src/assets/videos/JZgN_-2SEwQ.jpg",
+    "src/assets/videos/Mh3szfnYUSM.jpg",
+    "src/assets/videos/NfJ9lv4ttQw.jpg",
+    "src/assets/videos/S7yiECnFqKA.jpg",
+    "src/assets/videos/TkiWUbb6Sso.jpg",
+    "src/assets/videos/XRYuaSfCnyc.jpg",
+    "src/assets/videos/enXUiD4d064.jpg",
+    "src/assets/videos/fSW85PBehaI.jpg",
+    "src/assets/videos/jWe5lcXdN2I.jpg",
+    "src/assets/videos/lqrIaltn790.jpg",
+    "src/assets/videos/oEXkgVCxT0Y.jpg",
+    "src/assets/videos/provenance.json",
+    "src/assets/videos/r0cGazb6s1A.jpg",
+    "src/assets/videos/sh4p46HYHCE.jpg",
+    "src/assets/videos/yEyyiA7XLuE.jpg",
+    "src/data/video-content-types.v1.json",
+    "src/data/video-learning.v1.json",
+    "src/data/videos/catalog-200.v1.json",
+    "src/data/videos/discovery.v1.json",
+    "src/data/videos/elbow-twenty.v1.json",
+    "src/data/videos/event-catalog-200.v1.json",
+    "src/data/videos/event-elbow-twenty.v1.json",
+    "src/data/videos/event-judge-rib.v1.json",
+    "src/data/videos/judge-rib.v1.json",
+    "src/data/videos/observation-resources.v1.json",
+    "src/lib/videos/event-updates.ts",
+    "src/lib/videos/expansion.ts",
+    "src/lib/videos/public-video-ids.ts",
+    "src/lib/videos/search-aliases.ts",
+    "src/pages/videos/[slug].astro"
+  ],
+  "unchangedSinceProduction": [
+    "src/components",
+    "src/scripts",
+    "src/styles",
+    "src/content",
+    "public",
+    "astro.config.mjs",
+    "package.json",
+    "package-lock.json",
+    "functions",
+    "migrations",
+    "wrangler.jsonc"
+  ],
+  "pageTemplateChange": "src/pages/videos/[slug].astro: one fixed sentence on the Aaron Judge first-rib page now uses the owner's term; no other page template changed",
+  "teachingDraftChange": "src/data/video-learning.v1.json: the Tiger Woods draft was reworded so its quoted text still equals the event text. It remains an unapproved editorial draft and is not rendered by the production build.",
+  "clinicalApprovalFieldsSha256": "8bc9b80a86187c9358ab28e7782ae44f262e9b3acf6efdbfa00f9fa7fc083836",
+  "clinicalApproval": "Only the release-input binding changes. Existing reviewer, quote, timestamp, patient packet, case digests, diagnoses, conclusions, video identities and approval status are preserved; the hash above equals the one recorded on 2026-10-21 and 2026-11-29.",
+  "playback": {
+    "registry": "docs/reviews/current-playback.v1.json",
+    "sourceCommit": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8",
+    "origin": "https://98bc09ae.sports-injury-atlas.pages.dev",
+    "receipt": {
+      "path": "docs/reviews/2026-12-01-release/playback/receipt.json",
+      "sha256": "47daedf4854facf473c8b165414ca1706072abab6324539fcab9ab9e58af6433"
+    },
+    "publicPaths": 238,
+    "acceptedAfterRetry": 4,
+    "mostAttemptsForOnePath": 3,
+    "requiredCaptionsPassed": 5,
+    "oldestCheckedAt": "2026-12-01T18:02:51.231Z",
+    "newestCheckedAt": "2026-12-01T18:15:10.405Z",
+    "evidenceExpiresAt": "2026-12-08T18:02:51Z",
+    "ownerEvidenceReview": "The owner authorized the release after the summary of the earlier 238-video run at 53c45b7 (four videos retried). This run repeats it for the rewording the owner approved in the same reply; its result was not shown to the owner before the release and is reported afterwards. The owner did not inspect any raw receipt file."
+  },
+  "supersededBinding": {
+    "commit": "94363311ebb4bc61326b1b92638343028dc69fac",
+    "sourceCommit": "543c7e2a2c2393135920e800b889161ee70bca7e",
+    "inputTreeDigest": "9b00c49fe2b0177703de497d4f768b116ce4cd58178f3896ac8f009632ba0905",
+    "origin": "https://a67696b1.sports-injury-atlas.pages.dev",
+    "receipt": {
+      "path": "docs/reviews/2026-12-01-release/playback-543c7e2/receipt.json",
+      "sha256": "855a887a181c6cb6c789bbdb6b9dfdacf7c523168c5932ee6dea6e475b3a5ef3"
+    },
+    "result": "238 of 238 public paths played (two on a second attempt)",
+    "whySuperseded": "npm run release:public stopped at the release checker on 2026-12-01T15:45:03Z: the reworded Tiger Woods segment note no longer equalled its review row. Nothing was built or deployed to production. The fix (90fc2e8) changed one release input, so the preview and the playback were repeated on it. The 312 preview pages of the two revisions differ only in the build-date line of 60 listing pages; every video page is byte-identical."
+  },
+  "limitations": [
+    "This input-binding record is not an artifact receipt or proof of deployment.",
+    "The 20 new events were source-checked by an AI assistant under owner authorization; no physician medical review and no full-video review took place.",
+    "The rewording of six earlier entries was done by an AI assistant under the owner's terminology rule; only the source wording was re-read.",
+    "Reader testing still has zero participants and the 20 teaching drafts and the A01/T03 core windows remain unreviewed; the release checker does not gate on them.",
+    "Caption quality was not reviewed. Played means the embedded player started on this origin and its position advanced; nobody watched the videos."
+  ]
+}

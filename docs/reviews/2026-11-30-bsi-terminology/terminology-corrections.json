@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30",
+  "timezone": "Asia/Taipei",
+  "actor": "project-owner-in-this-conversation",
+  "authorizationQuote": "1.放上正式站  2.改 3.開",
+  "authorizationContext": "Reply to the assistant's three numbered questions. Question 2 asked whether the other entries that still said 疲勞性骨折 should be reworded, and named the four events (Badosa, Nadal 2022, Woods, Judge) and the two context mentions.",
+  "scope": "terminology-only-for-existing-events",
+  "reason": "擁有者的用詞規則：骨壓力性損傷一律寫作「骨壓力性損傷（BSI）」。本次把目錄裡其餘使用「疲勞性骨折」及同一事件內「疲勞性裂傷、疲勞性病變、骨疲勞、疲勞性傷害」的地方改為這個用詞，並在各事件的傷勢欄保留來源的原文用詞。",
+  "sourceWordingChecked": [
+    {
+      "slug": "paula-badosa-2023-spinal-stress-fracture",
+      "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury",
+      "publishedAt": "2023-05-25",
+      "quote": "At the tournament in Rome I suffered a stress fracture in my spine.",
+      "readMethod": "direct-html",
+      "sha256": "55a0e952613c4a5ff20833f367486a2b9717f59b87a7956e8846638fa64b6984"
+    },
+    {
+      "slug": "rafael-nadal-2022-rib-stress-fracture",
+      "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml",
+      "publishedAt": "2022-03-22",
+      "quote": "una fisura de estrés del tercer arco costal izquierdo",
+      "readMethod": "direct-html",
+      "sha256": "90c6a5758e99ce9e9b1073382662ddb1a3d740fc87d9ab26c79a5d845d43ddf4"
+    },
+    {
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "url": "https://news.tigerwoods.com/about-tiger/",
+      "publishedAt": null,
+      "quote": "May 2008: Double stress fracture of left tibia while golf training.",
+      "readMethod": "direct-html",
+      "sha256": "24e77ed402d5ea90ade2b3904f1c7a9acd7d9d31e6a983c494d9ac6500aa7b90"
+    },
+    {
+      "slug": "aaron-judge-2026-rib",
+      "url": "https://www.mlb.com/press-release/update-on-of-aaron-judge",
+      "publishedAt": "2026-06-05",
+      "quote": "OF Aaron Judge has been diagnosed with a stress fracture of the first rib on his right side.",
+      "readMethod": "direct-html",
+      "sha256": "b18efae1a463695f56a2ef81002d7952451d115deb8c207618dade4bc10d557a"
+    },
+    {
+      "slug": "aaron-judge-2026-rib",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26657823/",
+      "publishedAt": "2016-11",
+      "quote": "Stress Fractures of the First Rib Related to Swinging of a Baseball Bat: Two Case Reports.",
+      "readMethod": "pubmed-esummary-api",
+      "sha256": null
+    },
+    {
+      "slug": "jake-wightman-2023-foot",
+      "url": "https://www.scottishathletics.org.uk/david-ovens-column/",
+      "publishedAt": "2024-04-05",
+      "quote": "he suffered a stress fracture and is now building gradually back to fitness",
+      "readMethod": "direct-html",
+      "sha256": "a8a1dadd4e6af97daacf054baf0a00cc8ae27014b092d5de09dfc51d2cf2f786"
+    }
+  ],
+  "sourceWordingNote": "sha256 是 2026-11-30 讀取當下的頁面位元組雜湊，頁面日後更新就會不同。只核對了來源的用詞，沒有重新查核日期、側別與其他內容；各事件的 checkedAt 沒有變動。rafael-nadal-2022-abdominal 只是本站自己對同年肋骨事件的交互參照，沒有對應的來源用詞。",
+  "unchanged": [
+    "slug",
+    "videoUrl",
+    "eventDate",
+    "returnDate",
+    "checkedAt",
+    "source URLs and publishedAt",
+    "timeline dates and source indexes",
+    "bare 骨折 wording that is not part of the old term"
+  ],
+  "changes": [
+    {
+      "kind": "clip",
+      "slug": "paula-badosa-2023-spinal-stress-fracture",
+      "file": "src/data/videos/catalog-200.v1.json",
+      "before": {
+        "event": "2023 羅馬網球賽｜脊椎疲勞性骨折",
+        "observation": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎疲勞性骨折的事件依據為 WTA 2023 年公告，不能將較晚的訪談理解為新骨折。",
+        "sources": [
+          {
+            "title": "WTA：Badosa 公布羅馬賽期間脊椎疲勞性骨折",
+            "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury"
+          },
+          {
+            "title": "WTA Insider：本人回顧脊椎傷勢與後續影響",
+            "url": "https://www.wtatennis.com/news/3976620/insider-podcast-badosa-opens-up-about-her-injury-struggle"
+          },
+          {
+            "title": "Paula Badosa Press Conference | 2024 US Open Round 4",
+            "url": "https://www.youtube.com/watch?v=X8X7Xg7UwD0"
+          }
+        ]
+      },
+      "after": {
+        "event": "2023 羅馬網球賽｜脊椎骨壓力性損傷（BSI）",
+        "observation": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎骨壓力性損傷（BSI）的事件依據為 WTA 2023 年公告，公告用詞為 stress fracture；不能將較晚的訪談理解為新骨折。",
+        "sources": [
+          {
+            "title": "WTA：Badosa 公布羅馬賽期間脊椎骨壓力性損傷（BSI）",
+            "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury"
+          },
+          {
+            "title": "WTA Insider：本人回顧脊椎傷勢與後續影響",
+            "url": "https://www.wtatennis.com/news/3976620/insider-podcast-badosa-opens-up-about-her-injury-struggle"
+          },
+          {
+            "title": "Paula Badosa Press Conference | 2024 US Open Round 4",
+            "url": "https://www.youtube.com/watch?v=X8X7Xg7UwD0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "slug": "rafael-nadal-2022-rib-stress-fracture",
+      "file": "src/data/videos/catalog-200.v1.json",
+      "before": {
+        "event": "2022 Indian Wells｜左側肋骨疲勞性骨折",
+        "sources": [
+          {
+            "title": "RTVE：醫師確認 Nadal 左第三肋骨疲勞性裂傷",
+            "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml"
+          },
+          {
+            "title": "Nadal feels physically good after recovery from rib injury to take part in Madrid Open | MMOPEN",
+            "url": "https://www.youtube.com/watch?v=vsc3sE7WwXk"
+          }
+        ]
+      },
+      "after": {
+        "event": "2022 Indian Wells｜左側肋骨骨壓力性損傷（BSI）",
+        "sources": [
+          {
+            "title": "RTVE：醫師確認 Nadal 左第三肋骨骨壓力性損傷（BSI）",
+            "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml"
+          },
+          {
+            "title": "Nadal feels physically good after recovery from rib injury to take part in Madrid Open | MMOPEN",
+            "url": "https://www.youtube.com/watch?v=vsc3sE7WwXk"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "file": "src/data/videos/catalog-200.v1.json",
+      "before": {
+        "event": "2008 高爾夫訓練｜左脛骨疲勞性骨折",
+        "observation": "USGA 官方回顧呈現 2008 美國公開賽帶傷參賽及談下肢疼痛的片段。左脛骨疲勞性骨折在賽前已發生，畫面不能指出骨折形成的瞬間，也不能區分當時膝部舊傷與脛骨痛的比例。",
+        "sources": [
+          {
+            "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨疲勞性骨折",
+            "url": "https://news.tigerwoods.com/about-tiger/"
+          },
+          {
+            "title": "Tiger Woods 官方履歷 PDF",
+            "url": "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf"
+          },
+          {
+            "title": "USGA：Tiger Woods 2008 美國公開賽紀錄",
+            "url": "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html"
+          },
+          {
+            "title": "Tiger Woods’ 2008 U.S. Open Victory at Torrey Pines | Every Televised Shot | Champion’s Journey",
+            "url": "https://www.youtube.com/watch?v=kb_9JHJu1oo"
+          }
+        ]
+      },
+      "after": {
+        "event": "2008 高爾夫訓練｜左脛骨骨壓力性損傷（BSI）",
+        "observation": "USGA 官方回顧呈現 2008 美國公開賽帶傷參賽及談下肢疼痛的片段。左脛骨骨壓力性損傷（BSI）在賽前已發生，畫面不能指出骨折形成的瞬間，也不能區分當時膝部舊傷與脛骨痛的比例。",
+        "sources": [
+          {
+            "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨骨壓力性損傷（BSI）",
+            "url": "https://news.tigerwoods.com/about-tiger/"
+          },
+          {
+            "title": "Tiger Woods 官方履歷 PDF",
+            "url": "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf"
+          },
+          {
+            "title": "USGA：Tiger Woods 2008 美國公開賽紀錄",
+            "url": "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html"
+          },
+          {
+            "title": "Tiger Woods’ 2008 U.S. Open Victory at Torrey Pines | Every Televised Shot | Champion’s Journey",
+            "url": "https://www.youtube.com/watch?v=kb_9JHJu1oo"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "rafael-nadal-2022-abdominal",
+      "file": "src/data/videos/event-catalog-200.v1.json",
+      "before": {
+        "context": "2022 年 7 月 7 日是退賽公告日期，7 月 6 日八強中的症狀也不能確認為首次受傷。事件日期留空；與同年 3 月肋骨疲勞性骨折及足部慢性問題分別處理。"
+      },
+      "after": {
+        "context": "2022 年 7 月 7 日是退賽公告日期，7 月 6 日八強中的症狀也不能確認為首次受傷。事件日期留空；與同年 3 月肋骨骨壓力性損傷（BSI）及足部慢性問題分別處理。"
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "paula-badosa-2023-spinal-stress-fracture",
+      "file": "src/data/videos/event-catalog-200.v1.json",
+      "before": {
+        "injury": "WTA 引述本人公告：2023 年羅馬賽期間脊椎疲勞性骨折。",
+        "timeline": [
+          {
+            "date": "2023-05",
+            "title": "羅馬賽期間受傷",
+            "text": "WTA 引述本人說明脊椎疲勞性骨折發生於羅馬賽期間；確切日留空。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2023-05-25",
+            "title": "公布退出法網",
+            "text": "因脊椎傷勢宣布退出 Roland-Garros；公告日與受傷日分開。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2024",
+            "title": "本人回顧背傷",
+            "text": "在官方訪談及美網記者會回顧前一年背傷的持續影響。",
+            "sourceIndexes": [2, 3]
+          }
+        ],
+        "sources": [
+          {
+            "title": "WTA：Badosa 公布羅馬賽期間脊椎疲勞性骨折",
+            "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury",
+            "publishedAt": "2023-05-25"
+          },
+          {
+            "title": "WTA Insider：本人回顧脊椎傷勢與後續影響",
+            "url": "https://www.wtatennis.com/news/3976620/insider-podcast-badosa-opens-up-about-her-injury-struggle",
+            "publishedAt": "2024-04-21"
+          },
+          {
+            "title": "Paula Badosa Press Conference | 2024 US Open Round 4",
+            "url": "https://www.youtube.com/watch?v=X8X7Xg7UwD0",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "脊椎疲勞性骨折與隔年回顧",
+          "summary": {
+            "text": "WTA 引述本人說明脊椎疲勞性骨折發生於羅馬賽期間；確切日留空。",
+            "sourceIndexes": [1]
+          },
+          "steps": [
+            "這段美網記者會回顧的是前一年羅馬賽期間的背傷。",
+            "將原傷勢、退賽公告及隔年談話分開閱讀。"
+          ],
+          "explanation": {
+            "text": "在官方訪談及美網記者會回顧前一年背傷的持續影響。",
+            "sourceIndexes": [2, 3]
+          },
+          "limitation": "未確認椎體節段、側別與確切受傷日；較晚訪談不能當成新骨折，也不能據此判定骨折已癒合。"
+        }
+      },
+      "after": {
+        "injury": "WTA 引述本人公告：2023 年羅馬賽期間脊椎骨壓力性損傷（BSI），公告用詞為 stress fracture。",
+        "timeline": [
+          {
+            "date": "2023-05",
+            "title": "羅馬賽期間受傷",
+            "text": "WTA 引述本人說明脊椎骨壓力性損傷（BSI）發生於羅馬賽期間，公告用詞為 stress fracture；確切日留空。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2023-05-25",
+            "title": "公布退出法網",
+            "text": "因脊椎傷勢宣布退出 Roland-Garros；公告日與受傷日分開。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2024",
+            "title": "本人回顧背傷",
+            "text": "在官方訪談及美網記者會回顧前一年背傷的持續影響。",
+            "sourceIndexes": [2, 3]
+          }
+        ],
+        "sources": [
+          {
+            "title": "WTA：Badosa 公布羅馬賽期間脊椎骨壓力性損傷（BSI）",
+            "url": "https://www.wtatennis.com/news/3487290/badosa-withdraws-from-roland-garros-after-suffering-spine-injury",
+            "publishedAt": "2023-05-25"
+          },
+          {
+            "title": "WTA Insider：本人回顧脊椎傷勢與後續影響",
+            "url": "https://www.wtatennis.com/news/3976620/insider-podcast-badosa-opens-up-about-her-injury-struggle",
+            "publishedAt": "2024-04-21"
+          },
+          {
+            "title": "Paula Badosa Press Conference | 2024 US Open Round 4",
+            "url": "https://www.youtube.com/watch?v=X8X7Xg7UwD0",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "脊椎骨壓力性損傷（BSI）與隔年回顧",
+          "summary": {
+            "text": "WTA 引述本人說明脊椎骨壓力性損傷（BSI）發生於羅馬賽期間，公告用詞為 stress fracture；確切日留空。",
+            "sourceIndexes": [1]
+          },
+          "steps": [
+            "這段美網記者會回顧的是前一年羅馬賽期間的背傷。",
+            "將原傷勢、退賽公告及隔年談話分開閱讀。"
+          ],
+          "explanation": {
+            "text": "在官方訪談及美網記者會回顧前一年背傷的持續影響。",
+            "sourceIndexes": [2, 3]
+          },
+          "limitation": "未確認椎體節段、側別與確切受傷日；較晚訪談不能當成新骨折，也不能據此判定骨折已癒合。"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "rafael-nadal-2022-rib-stress-fracture",
+      "file": "src/data/videos/event-catalog-200.v1.json",
+      "before": {
+        "injury": "RTVE 引述醫師檢查結果：左側第三肋骨疲勞性裂傷。",
+        "context": "所選短片是肋骨傷後的本人回顧。醫師公告將傷勢連到 2022 年 3 月 19 日 Indian Wells 對 Alcaraz 的準決賽；日期記錄這次賽事相關發作，不代表疲勞性病變由單一擊球形成。另與同年 7 月腹肌撕裂分開。",
+        "timeline": [
+          {
+            "date": "2022-03-19",
+            "title": "Indian Wells 準決賽相關發作",
+            "text": "醫師公告將傷勢連到對 Alcaraz 的週六準決賽；不推論單一動作造成整段骨疲勞。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2022-03-22",
+            "title": "公布檢查結果",
+            "text": "RTVE 報導醫師以 MRI 與 CT 確認左第三肋骨疲勞性裂傷。",
+            "sourceIndexes": [1]
+          }
+        ],
+        "sources": [
+          {
+            "title": "RTVE：醫師確認 Nadal 左第三肋骨疲勞性裂傷",
+            "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml",
+            "publishedAt": "2022-03-22"
+          },
+          {
+            "title": "Nadal feels physically good after recovery from rib injury to take part in Madrid Open | MMOPEN",
+            "url": "https://www.youtube.com/watch?v=vsc3sE7WwXk",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "肋骨傷勢檢查與回歸訪談",
+          "summary": {
+            "text": "醫師公告將傷勢連到對 Alcaraz 的週六準決賽；不推論單一動作造成整段骨疲勞。",
+            "sourceIndexes": [1]
+          },
+          "steps": [
+            "所選短片是本人在馬德里賽前回顧肋骨傷。",
+            "傷勢位置與檢查結果對照醫師公開說明。"
+          ],
+          "explanation": {
+            "text": "RTVE 報導醫師以 MRI 與 CT 確認左第三肋骨疲勞性裂傷。",
+            "sourceIndexes": [1]
+          },
+          "limitation": "賽事相關發作日期不代表疲勞性病變在單一擊球形成；不能從本人感受推定癒合或通用回場條件。"
+        }
+      },
+      "after": {
+        "injury": "RTVE 引述醫師檢查結果：左側第三肋骨骨壓力性損傷（BSI），醫師公告的西班牙文用詞為 fisura de estrés。",
+        "context": "所選短片是肋骨傷後的本人回顧。醫師公告將傷勢連到 2022 年 3 月 19 日 Indian Wells 對 Alcaraz 的準決賽；日期記錄這次賽事相關發作，不代表骨壓力性損傷（BSI）由單一擊球形成。另與同年 7 月腹肌撕裂分開。",
+        "timeline": [
+          {
+            "date": "2022-03-19",
+            "title": "Indian Wells 準決賽相關發作",
+            "text": "醫師公告將傷勢連到對 Alcaraz 的週六準決賽；不推論單一動作造成整個骨壓力性損傷（BSI）的病程。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2022-03-22",
+            "title": "公布檢查結果",
+            "text": "RTVE 報導醫師以 MRI 與 CT 確認左第三肋骨骨壓力性損傷（BSI），公告的西班牙文用詞為 fisura de estrés。",
+            "sourceIndexes": [1]
+          }
+        ],
+        "sources": [
+          {
+            "title": "RTVE：醫師確認 Nadal 左第三肋骨骨壓力性損傷（BSI）",
+            "url": "https://www.rtve.es/deportes/20220322/tenis-rafa-nadal-lesion-cuatro-seis-semanas-baja/2320460.shtml",
+            "publishedAt": "2022-03-22"
+          },
+          {
+            "title": "Nadal feels physically good after recovery from rib injury to take part in Madrid Open | MMOPEN",
+            "url": "https://www.youtube.com/watch?v=vsc3sE7WwXk",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "肋骨傷勢檢查與回歸訪談",
+          "summary": {
+            "text": "醫師公告將傷勢連到對 Alcaraz 的週六準決賽；不推論單一動作造成整個骨壓力性損傷（BSI）的病程。",
+            "sourceIndexes": [1]
+          },
+          "steps": [
+            "所選短片是本人在馬德里賽前回顧肋骨傷。",
+            "傷勢位置與檢查結果對照醫師公開說明。"
+          ],
+          "explanation": {
+            "text": "RTVE 報導醫師以 MRI 與 CT 確認左第三肋骨骨壓力性損傷（BSI），公告的西班牙文用詞為 fisura de estrés。",
+            "sourceIndexes": [1]
+          },
+          "limitation": "賽事相關發作日期不代表骨壓力性損傷（BSI）在單一擊球形成；不能從本人感受推定癒合或通用回場條件。"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "jake-wightman-2023-foot",
+      "file": "src/data/videos/event-catalog-200.v1.json",
+      "before": {
+        "context": "所選片段是 2023 年世錦賽期間的本人回顧，不是訓練當下畫面。協會另有疲勞性骨折用詞，但本人描述急性落地事件，兩者關係尚未釐清；不能確認過度使用機轉，確切受傷日、側別與足骨留空。",
+        "mechanism": {
+          "title": "跨欄跳訓練落地的傷後回顧",
+          "summary": {
+            "text": "本人在後續訪談回顧跨欄跳訓練落地受傷；未提供可核定的日、側別與足骨。",
+            "sourceIndexes": [3, 4]
+          },
+          "steps": [
+            "所選片段是本人回顧訓練經過，沒有當下落地影像。",
+            "保留足部傷勢描述，分開看待不同來源的骨折用詞。"
+          ],
+          "explanation": {
+            "text": "CITIUS MAG 訪談談及缺席當屆世錦賽與後續訓練計畫。",
+            "sourceIndexes": [3]
+          },
+          "limitation": "急性落地敘述與疲勞性骨折用詞的關係未釐清，不能確認過度使用機轉、側別、足骨或精確受傷日。"
+        }
+      },
+      "after": {
+        "context": "所選片段是 2023 年世錦賽期間的本人回顧，不是訓練當下畫面。協會另有骨壓力性損傷（BSI）的用詞（原文 stress fracture），但本人描述急性落地事件，兩者關係尚未釐清；不能確認過度使用機轉，確切受傷日、側別與足骨留空。",
+        "mechanism": {
+          "title": "跨欄跳訓練落地的傷後回顧",
+          "summary": {
+            "text": "本人在後續訪談回顧跨欄跳訓練落地受傷；未提供可核定的日、側別與足骨。",
+            "sourceIndexes": [3, 4]
+          },
+          "steps": [
+            "所選片段是本人回顧訓練經過，沒有當下落地影像。",
+            "保留足部傷勢描述，分開看待不同來源的骨折用詞。"
+          ],
+          "explanation": {
+            "text": "CITIUS MAG 訪談談及缺席當屆世錦賽與後續訓練計畫。",
+            "sourceIndexes": [3]
+          },
+          "limitation": "急性落地敘述與骨壓力性損傷（BSI）用詞的關係未釐清，不能確認過度使用機轉、側別、足骨或精確受傷日。"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "file": "src/data/videos/event-catalog-200.v1.json",
+      "before": {
+        "injury": "高爾夫訓練期間左脛骨兩處疲勞性骨折。",
+        "context": "本人官方年表記載 2008 年 5 月高爾夫訓練期間左脛骨兩處疲勞性骨折，確切日不明。所選為之後美國公開賽的比賽回顧；既有 ACL 傷與脛骨傷分開，奪冠不代表骨折已癒合。",
+        "timeline": [
+          {
+            "date": "2008-05",
+            "title": "左脛骨疲勞性骨折",
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處疲勞性骨折。",
+            "sourceIndexes": [1, 2]
+          },
+          {
+            "date": "2008-06",
+            "title": "美國公開賽帶傷參賽",
+            "text": "USGA 回顧 2008 年美國公開賽經歷；所選影片是後續比賽素材。",
+            "sourceIndexes": [3]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨疲勞性骨折",
+            "url": "https://news.tigerwoods.com/about-tiger/",
+            "publishedAt": null
+          },
+          {
+            "title": "Tiger Woods 官方履歷 PDF",
+            "url": "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf",
+            "publishedAt": null
+          },
+          {
+            "title": "USGA：Tiger Woods 2008 美國公開賽紀錄",
+            "url": "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html",
+            "publishedAt": null
+          },
+          {
+            "title": "Tiger Woods’ 2008 U.S. Open Victory at Torrey Pines | Every Televised Shot | Champion’s Journey",
+            "url": "https://www.youtube.com/watch?v=kb_9JHJu1oo",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "賽前脛骨傷勢與帶傷比賽回顧",
+          "summary": {
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處疲勞性骨折。",
+            "sourceIndexes": [1, 2]
+          },
+          "steps": [
+            "USGA 影片呈現之後美國公開賽的比賽與疼痛片段。",
+            "左脛骨疲勞性骨折的起始病程以本人官方年表為依據。"
+          ],
+          "explanation": {
+            "text": "USGA 回顧 2008 年美國公開賽經歷；所選影片是後續比賽素材。",
+            "sourceIndexes": [3]
+          },
+          "limitation": "畫面無法指出疲勞性骨折形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。"
+        }
+      },
+      "after": {
+        "injury": "高爾夫訓練期間左脛骨兩處骨壓力性損傷（BSI），官方年表用詞為 double stress fracture。",
+        "context": "本人官方年表記載 2008 年 5 月高爾夫訓練期間左脛骨兩處骨壓力性損傷（BSI），確切日不明。所選為之後美國公開賽的比賽回顧；既有 ACL 傷與脛骨傷分開，奪冠不代表骨折已癒合。",
+        "timeline": [
+          {
+            "date": "2008-05",
+            "title": "左脛骨骨壓力性損傷（BSI）",
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處骨壓力性損傷（BSI），年表用詞為 double stress fracture。",
+            "sourceIndexes": [1, 2]
+          },
+          {
+            "date": "2008-06",
+            "title": "美國公開賽帶傷參賽",
+            "text": "USGA 回顧 2008 年美國公開賽經歷；所選影片是後續比賽素材。",
+            "sourceIndexes": [3]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Tiger Woods 官方年表：2008 年 5 月左脛骨骨壓力性損傷（BSI）",
+            "url": "https://news.tigerwoods.com/about-tiger/",
+            "publishedAt": null
+          },
+          {
+            "title": "Tiger Woods 官方履歷 PDF",
+            "url": "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf",
+            "publishedAt": null
+          },
+          {
+            "title": "USGA：Tiger Woods 2008 美國公開賽紀錄",
+            "url": "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html",
+            "publishedAt": null
+          },
+          {
+            "title": "Tiger Woods’ 2008 U.S. Open Victory at Torrey Pines | Every Televised Shot | Champion’s Journey",
+            "url": "https://www.youtube.com/watch?v=kb_9JHJu1oo",
+            "publishedAt": null
+          }
+        ],
+        "mechanism": {
+          "title": "賽前脛骨傷勢與帶傷比賽回顧",
+          "summary": {
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處骨壓力性損傷（BSI），年表用詞為 double stress fracture。",
+            "sourceIndexes": [1, 2]
+          },
+          "steps": [
+            "USGA 影片呈現之後美國公開賽的比賽與疼痛片段。",
+            "左脛骨骨壓力性損傷（BSI）的起始病程以本人官方年表為依據。"
+          ],
+          "explanation": {
+            "text": "USGA 回顧 2008 年美國公開賽經歷；所選影片是後續比賽素材。",
+            "sourceIndexes": [3]
+          },
+          "limitation": "畫面無法指出骨壓力性損傷（BSI）形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。"
+        }
+      }
+    },
+    {
+      "kind": "clip",
+      "slug": "aaron-judge-2026-rib",
+      "file": "src/data/videos/judge-rib.v1.json",
+      "before": {
+        "event": "2026 洋基右側第一肋骨疲勞性骨折"
+      },
+      "after": {
+        "event": "2026 洋基右側第一肋骨骨壓力性損傷（BSI）"
+      }
+    },
+    {
+      "kind": "event",
+      "slug": "aaron-judge-2026-rib",
+      "file": "src/data/videos/event-judge-rib.v1.json",
+      "before": {
+        "injury": "洋基公布右側第一肋骨疲勞性骨折（stress fracture）。",
+        "mechanism": {
+          "title": "第一肋骨傷勢：可能的飛撲起點與後續負荷",
+          "summary": {
+            "text": "Judge 回溯休士頓系列賽的一次飛撲，認為閃避隊友時的動作可能是起點；此為球員陳述，不能從新聞影片確定骨折發生時刻。",
+            "sourceIndexes": [2]
+          },
+          "steps": [
+            "先區分新聞解說與受傷瞬間：主影片屬前者。",
+            "球員回溯的可能動作為外野飛撲並閃避隊友，日期不是直接影像診斷。",
+            "傷勢名稱以球隊醫療公告為依據，後續進展分別看影像評估與正式出賽紀錄。"
+          ],
+          "explanation": {
+            "text": "第一肋骨與肩帶周圍肌肉的拉力有關。棒球揮棒相關的個案報告提出，反覆肌肉牽拉與剪力可能形成疲勞性骨折；一次撞擊造成的外傷性骨折則是另一種機制。這些一般原理不能直接判定 Judge 的個別成因。",
+            "sourceIndexes": [6, 7]
+          },
+          "research": {
+            "text": "揮棒研究只有兩個個案；外傷性第一肋骨研究為 14 例病例系列。它們支持將肋骨列入肩胸痛的鑑別診斷，但不足以制定人人適用的休息週數，或把肩部疼痛直接診斷為骨折。",
+            "sourceIndexes": [6, 7]
+          },
+          "limitation": "未取得 Judge 的完整影像與病歷，不能判定骨折型態、是否與舊傷相同位置或是否需手術。2019-09-18 的 MLB 飛撲影片是歷史背景，不能當作 2026 年畫面；2020 年曾公開的併發狀況也不能套用到本次。"
+        },
+        "timeline": [
+          {
+            "date": "2026-04-26",
+            "title": "回溯的可能受傷起點",
+            "text": "事後報導將可能起點指向休士頓的一次飛撲；這天不是確診日。",
+            "sourceIndexes": [2, 5]
+          },
+          {
+            "date": "2026-06-05",
+            "title": "官方公告傷勢與複查計畫",
+            "text": "右側第一肋骨疲勞性骨折；先休息、限制活動，約 4–6 週後重新影像評估。複查時間不等於可復賽時間。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2026-07-18",
+            "title": "仍未獲准恢復棒球活動",
+            "text": "MLB 報導影像有癒合進展，但尚不足以恢復棒球活動。",
+            "sourceIndexes": [3]
+          },
+          {
+            "date": "2026-08-05",
+            "title": "開始輕度活動",
+            "text": "獲准跑步與輕度上肢阻力訓練；這個階段仍與正式復賽不同。",
+            "sourceIndexes": [4]
+          },
+          {
+            "date": "2026-09-08",
+            "title": "重返 MLB 例行賽",
+            "text": "對洛磯先發出賽，結束本次缺陣；未先進行小聯盟復健賽。",
+            "sourceIndexes": [5]
+          }
+        ],
+        "sources": [
+          {
+            "title": "洋基官方：右側第一肋骨疲勞性骨折及複查計畫",
+            "url": "https://www.mlb.com/press-release/update-on-of-aaron-judge",
+            "publishedAt": "2026-06-05"
+          },
+          {
+            "title": "MLB：Judge 回溯可能的飛撲受傷經過",
+            "url": "https://www.mlb.com/news/aaron-judge-discusses-fractured-rib-move-to-injured-list",
+            "publishedAt": "2026-06-05"
+          },
+          {
+            "title": "MLB：影像有癒合，但尚未恢復棒球活動",
+            "url": "https://www.mlb.com/yankees/news/aaron-judge-rib-injury-update-not-cleared-for-baseball-activities",
+            "publishedAt": "2026-07-18"
+          },
+          {
+            "title": "MLB：獲准開始輕度活動",
+            "url": "https://www.mlb.com/news/aaron-judge-positive-update-in-rehab-from-rib-injury",
+            "publishedAt": "2026-08-05"
+          },
+          {
+            "title": "AP／DeWitt Daily News：Judge 於 2026-09-08 重返洋基例行賽",
+            "url": "https://www.dewittdailynews.com/aaron-judge-returns-to-yankees-after-99-day-absence-caused-by-broken-rib/",
+            "publishedAt": "2026-09-08"
+          },
+          {
+            "title": "Kawashima 等：揮棒相關第一肋骨疲勞性骨折兩例（PMID 26657823）",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26657823/",
+            "publishedAt": null
+          },
+          {
+            "title": "Marcussen 等：運動員外傷性第一肋骨骨折病例系列（PMID 30015636）",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30015636/",
+            "publishedAt": null
+          },
+          {
+            "title": "歷史背景｜MLB：2020 年肋骨傷勢報導",
+            "url": "https://www.mlb.com/news/aaron-judge-fractured-rib-yankees",
+            "publishedAt": "2020-03-07"
+          },
+          {
+            "title": "歷史影片｜MLB：2019-09-18 對天使飛撲，非 2026 年事件",
+            "url": "https://www.mlb.com/yankees/video/judge-almost-snags-fly-ball/",
+            "publishedAt": "2019-09-18"
+          },
+          {
+            "title": "MLB 官方影片：Boone 說明 2026 年 Judge 肋骨傷勢",
+            "url": "https://www.mlb.com/video/aaron-boone-on-judge-can-t-mitigate-all-risk",
+            "publishedAt": "2026-06-05"
+          }
+        ]
+      },
+      "after": {
+        "injury": "洋基公布右側第一肋骨骨壓力性損傷（BSI），公告用詞為 stress fracture。",
+        "mechanism": {
+          "title": "第一肋骨傷勢：可能的飛撲起點與後續負荷",
+          "summary": {
+            "text": "Judge 回溯休士頓系列賽的一次飛撲，認為閃避隊友時的動作可能是起點；此為球員陳述，不能從新聞影片確定骨折發生時刻。",
+            "sourceIndexes": [2]
+          },
+          "steps": [
+            "先區分新聞解說與受傷瞬間：主影片屬前者。",
+            "球員回溯的可能動作為外野飛撲並閃避隊友，日期不是直接影像診斷。",
+            "傷勢名稱以球隊醫療公告為依據，後續進展分別看影像評估與正式出賽紀錄。"
+          ],
+          "explanation": {
+            "text": "第一肋骨與肩帶周圍肌肉的拉力有關。棒球揮棒相關的個案報告提出，反覆肌肉牽拉與剪力可能形成骨壓力性損傷（BSI）；一次撞擊造成的外傷性骨折則是另一種機制。這些一般原理不能直接判定 Judge 的個別成因。",
+            "sourceIndexes": [6, 7]
+          },
+          "research": {
+            "text": "揮棒研究只有兩個個案；外傷性第一肋骨研究為 14 例病例系列。它們支持將肋骨列入肩胸痛的鑑別診斷，但不足以制定人人適用的休息週數，或把肩部疼痛直接診斷為骨折。",
+            "sourceIndexes": [6, 7]
+          },
+          "limitation": "未取得 Judge 的完整影像與病歷，不能判定骨折型態、是否與舊傷相同位置或是否需手術。2019-09-18 的 MLB 飛撲影片是歷史背景，不能當作 2026 年畫面；2020 年曾公開的併發狀況也不能套用到本次。"
+        },
+        "timeline": [
+          {
+            "date": "2026-04-26",
+            "title": "回溯的可能受傷起點",
+            "text": "事後報導將可能起點指向休士頓的一次飛撲；這天不是確診日。",
+            "sourceIndexes": [2, 5]
+          },
+          {
+            "date": "2026-06-05",
+            "title": "官方公告傷勢與複查計畫",
+            "text": "右側第一肋骨骨壓力性損傷（BSI），公告用詞為 stress fracture；先休息、限制活動，約 4–6 週後重新影像評估。複查時間不等於可復賽時間。",
+            "sourceIndexes": [1]
+          },
+          {
+            "date": "2026-07-18",
+            "title": "仍未獲准恢復棒球活動",
+            "text": "MLB 報導影像有癒合進展，但尚不足以恢復棒球活動。",
+            "sourceIndexes": [3]
+          },
+          {
+            "date": "2026-08-05",
+            "title": "開始輕度活動",
+            "text": "獲准跑步與輕度上肢阻力訓練；這個階段仍與正式復賽不同。",
+            "sourceIndexes": [4]
+          },
+          {
+            "date": "2026-09-08",
+            "title": "重返 MLB 例行賽",
+            "text": "對洛磯先發出賽，結束本次缺陣；未先進行小聯盟復健賽。",
+            "sourceIndexes": [5]
+          }
+        ],
+        "sources": [
+          {
+            "title": "洋基官方：右側第一肋骨骨壓力性損傷（BSI）及複查計畫",
+            "url": "https://www.mlb.com/press-release/update-on-of-aaron-judge",
+            "publishedAt": "2026-06-05"
+          },
+          {
+            "title": "MLB：Judge 回溯可能的飛撲受傷經過",
+            "url": "https://www.mlb.com/news/aaron-judge-discusses-fractured-rib-move-to-injured-list",
+            "publishedAt": "2026-06-05"
+          },
+          {
+            "title": "MLB：影像有癒合，但尚未恢復棒球活動",
+            "url": "https://www.mlb.com/yankees/news/aaron-judge-rib-injury-update-not-cleared-for-baseball-activities",
+            "publishedAt": "2026-07-18"
+          },
+          {
+            "title": "MLB：獲准開始輕度活動",
+            "url": "https://www.mlb.com/news/aaron-judge-positive-update-in-rehab-from-rib-injury",
+            "publishedAt": "2026-08-05"
+          },
+          {
+            "title": "AP／DeWitt Daily News：Judge 於 2026-09-08 重返洋基例行賽",
+            "url": "https://www.dewittdailynews.com/aaron-judge-returns-to-yankees-after-99-day-absence-caused-by-broken-rib/",
+            "publishedAt": "2026-09-08"
+          },
+          {
+            "title": "Kawashima 等：揮棒相關第一肋骨骨壓力性損傷（BSI）兩例（PMID 26657823）",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26657823/",
+            "publishedAt": null
+          },
+          {
+            "title": "Marcussen 等：運動員外傷性第一肋骨骨折病例系列（PMID 30015636）",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30015636/",
+            "publishedAt": null
+          },
+          {
+            "title": "歷史背景｜MLB：2020 年肋骨傷勢報導",
+            "url": "https://www.mlb.com/news/aaron-judge-fractured-rib-yankees",
+            "publishedAt": "2020-03-07"
+          },
+          {
+            "title": "歷史影片｜MLB：2019-09-18 對天使飛撲，非 2026 年事件",
+            "url": "https://www.mlb.com/yankees/video/judge-almost-snags-fly-ball/",
+            "publishedAt": "2019-09-18"
+          },
+          {
+            "title": "MLB 官方影片：Boone 說明 2026 年 Judge 肋骨傷勢",
+            "url": "https://www.mlb.com/video/aaron-boone-on-judge-can-t-mitigate-all-risk",
+            "publishedAt": "2026-06-05"
+          }
+        ]
+      }
+    }
+  ],
+  "contentTypeNotes": [
+    {
+      "slug": "paula-badosa-2023-spinal-stress-fracture",
+      "file": "src/data/video-content-types.v1.json",
+      "before": {
+        "reviewNote": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎疲勞性骨折的事件依據為 WTA 2023 年公告，不能將較晚的訪談理解為新骨折。"
+      },
+      "after": {
+        "reviewNote": "2024 美網官方記者會中，Badosa 回顧先前背傷與傷後調整。脊椎骨壓力性損傷（BSI）的事件依據為 WTA 2023 年公告，公告用詞為 stress fracture；不能將較晚的訪談理解為新骨折。"
+      }
+    },
+    {
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "file": "src/data/video-content-types.v1.json",
+      "before": {
+        "evidenceRefs": [
+          "docs/reviews/2026-09-21-video-types/classification-review.json#/entries/185"
+        ],
+        "reviewNote": "賽前已存在疲勞性骨折；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
+        "segments": [
+          {
+            "startSeconds": 1628,
+            "typeIds": ["immediate-aftermath"],
+            "note": "帶傷比賽時的不適反應，不能指出疲勞性骨折形成的瞬間。"
+          }
+        ]
+      },
+      "after": {
+        "evidenceRefs": [
+          "docs/reviews/2026-11-30-bsi-terminology/classification-binding.json#/entries/0"
+        ],
+        "reviewNote": "賽前已存在骨壓力性損傷（BSI）；比賽疼痛及逐球回顧不能指出骨折形成瞬間，也不是傷後已康復的證明。",
+        "segments": [
+          {
+            "startSeconds": 1628,
+            "typeIds": ["immediate-aftermath"],
+            "note": "帶傷比賽時的不適反應，不能指出骨壓力性損傷（BSI）形成的瞬間。"
+          }
+        ]
+      }
+    }
+  ],
+  "contentTypeEvidenceNote": "發布檢查會把片型標籤與片段逐字對照審閱紀錄。Tiger Woods 的片段註記改了用詞，所以改綁到本目錄的 classification-binding.json；該檔保留原審閱列的標籤、片段時間與片段類型，並記下原審閱檔的雜湊。原審閱檔沒有修改。",
+  "learningDraftChanges": [
+    {
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "file": "src/data/video-learning.v1.json",
+      "before": {
+        "objective": "理解比賽片段無法直接顯示疲勞性傷害形成的時間。",
+        "selfChecks": [
+          {
+            "question": "可以在影片中指出疲勞性骨折形成的瞬間嗎？",
+            "answer": "不可以。頁面明示畫面無法指出形成瞬間，也無法分配膝部舊傷與脛骨痛的比例。",
+            "basisFields": ["mechanism.limitation"]
+          },
+          {
+            "question": "奪冠是否就是癒合證明？",
+            "answer": "不是。頁面的限制明確指出奪冠不是癒合證明。",
+            "basisFields": ["mechanism.limitation"]
+          }
+        ],
+        "comparison": {
+          "slug": "aaron-judge-2026-rib",
+          "videoUrl": "https://www.youtube.com/watch?v=-M5v2OSrnEY",
+          "prompt": "比較兩頁對疲勞性骨折起點及回場資訊的限制。"
+        },
+        "basis": [
+          {
+            "field": "mechanism.summary",
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處疲勞性骨折。",
+            "sourceIndexes": [1, 2],
+            "sourceUrls": [
+              "https://news.tigerwoods.com/about-tiger/",
+              "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf"
+            ]
+          },
+          {
+            "field": "mechanism.limitation",
+            "text": "畫面無法指出疲勞性骨折形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。",
+            "sourceIndexes": [],
+            "sourceUrls": []
+          }
+        ]
+      },
+      "after": {
+        "objective": "理解比賽片段無法直接顯示骨壓力性損傷（BSI）形成的時間。",
+        "selfChecks": [
+          {
+            "question": "可以在影片中指出骨壓力性損傷（BSI）形成的瞬間嗎？",
+            "answer": "不可以。頁面明示畫面無法指出形成瞬間，也無法分配膝部舊傷與脛骨痛的比例。",
+            "basisFields": ["mechanism.limitation"]
+          },
+          {
+            "question": "奪冠是否就是癒合證明？",
+            "answer": "不是。頁面的限制明確指出奪冠不是癒合證明。",
+            "basisFields": ["mechanism.limitation"]
+          }
+        ],
+        "comparison": {
+          "slug": "aaron-judge-2026-rib",
+          "videoUrl": "https://www.youtube.com/watch?v=-M5v2OSrnEY",
+          "prompt": "比較兩頁對骨壓力性損傷（BSI）起點及回場資訊的限制。"
+        },
+        "basis": [
+          {
+            "field": "mechanism.summary",
+            "text": "本人官方年表記載高爾夫訓練時左脛骨兩處骨壓力性損傷（BSI），年表用詞為 double stress fracture。",
+            "sourceIndexes": [1, 2],
+            "sourceUrls": [
+              "https://news.tigerwoods.com/about-tiger/",
+              "https://tigerwoods.com/wp-content/uploads/2021/08/TWBio19-20_PDF.pdf"
+            ]
+          },
+          {
+            "field": "mechanism.limitation",
+            "text": "畫面無法指出骨壓力性損傷（BSI）形成瞬間，也不能區分膝部舊傷與脛骨痛的比例；奪冠不是癒合證明。",
+            "sourceIndexes": [],
+            "sourceUrls": []
+          }
+        ]
+      }
+    }
+  ],
+  "learningDraftNote": "教材草稿仍是 editorial-draft、clinicalApproval pending，沒有在公開站顯示。basis 文字必須與事件欄位逐字相同，所以一併更新。",
+  "resourceChanges": [
+    {
+      "slug": "aaron-judge-2026-rib",
+      "file": "src/data/videos/observation-resources.v1.json",
+      "before": {
+        "resources": ["overview"],
+        "note": "主題總覽提供一般運動傷害資訊；第一肋骨的研究與胸部傷害處理來源請見本頁，不以其他部位的復健時程代用。"
+      },
+      "after": {
+        "resources": ["bsi"],
+        "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；第一肋骨的研究與胸部傷害處理來源請見本頁，不以其他部位的復健時程代用。"
+      }
+    },
+    {
+      "slug": "paula-badosa-2023-spinal-stress-fracture",
+      "file": "src/data/videos/observation-resources.v1.json",
+      "before": {
+        "resources": ["overview"],
+        "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      },
+      "after": {
+        "resources": ["bsi"],
+        "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；脊椎的個別診斷與處置仍以本頁來源及專業評估為準。"
+      }
+    },
+    {
+      "slug": "rafael-nadal-2022-rib-stress-fracture",
+      "file": "src/data/videos/observation-resources.v1.json",
+      "before": {
+        "resources": ["overview"],
+        "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      },
+      "after": {
+        "resources": ["bsi"],
+        "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；肋骨的個別診斷與處置仍以本頁來源及專業評估為準。"
+      }
+    },
+    {
+      "slug": "tiger-woods-2008-tibial-stress-fractures",
+      "file": "src/data/videos/observation-resources.v1.json",
+      "before": {
+        "resources": ["overview"],
+        "note": "延伸閱讀提供運動傷害整體背景；個別診斷與處置仍以本頁來源及專業評估為準。"
+      },
+      "after": {
+        "resources": ["bsi"],
+        "note": "延伸閱讀說明骨壓力性損傷（BSI）的一般背景；脛骨的個別診斷與處置仍以本頁來源及專業評估為準。"
+      }
+    }
+  ],
+  "resourceRegistryNotes": [
+    {
+      "resource": "bsi",
+      "before": "說明骨壓力性損傷（BSI）的一般背景；上肢投擲相關的個案仍以來源公告為準。",
+      "after": "說明骨壓力性損傷（BSI）的一般背景；個別選手的部位、嚴重程度與處置仍以來源公告為準。"
+    }
+  ],
+  "pageTextChanges": [
+    {
+      "file": "src/pages/videos/[slug].astro",
+      "appliesTo": "aaron-judge-2026-rib",
+      "before": "一般肋骨傷害的衛教不能取代運動員第一肋骨疲勞性骨折的個別復健與回場評估。",
+      "after": "一般肋骨傷害的衛教不能取代運動員第一肋骨骨壓力性損傷（BSI）的個別復健與回場評估。"
+    }
+  ],
+  "searchVocabulary": {
+    "file": "src/lib/videos/search-aliases.ts",
+    "added": [
+      "bsi",
+      "bone stress injury",
+      "stress fracture",
+      "骨壓力性損傷",
+      "疲勞性骨折",
+      "壓力性骨折"
+    ],
+    "reason": "頁面不再出現舊用詞，但讀者仍會用「疲勞性骨折」搜尋。同義詞只加在搜尋索引，不顯示在頁面；只有傷勢欄寫明這個診斷的事件會被對應到。"
+  }
+}

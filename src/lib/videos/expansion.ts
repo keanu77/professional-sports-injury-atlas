@@ -10,6 +10,9 @@ import judgeRibData from "../../data/videos/judge-rib.v1.json";
 import ribFractureData from "../../data/videos/rib-fracture-three.v1.json";
 import nerveFourData from "../../data/videos/nerve-four.v1.json";
 import catalog200Data from "../../data/videos/catalog-200.v1.json";
+import curryThreeData from "../../data/videos/curry-three.v1.json";
+import shoulderFifteenData from "../../data/videos/shoulder-fifteen.v1.json";
+import elbowTwentyData from "../../data/videos/elbow-twenty.v1.json";
 import data from "../../data/videos/expansion.v1.json";
 import launchData from "../../data/public-launch.v1.json";
 import curationData from "../../data/videos/curation.v1.json";
@@ -50,6 +53,23 @@ export const observationClipSchema = z.strictObject({
   durationSeconds: z.number().int().positive(),
   sources: z.array(z.strictObject({ title: z.string().min(1), url })),
 });
+/** A known return does not require an invented injury day. Year bounds still apply. */
+export function isReturnDateChronological(
+  clip: {
+    eventDate: string | null;
+    eventYear?: string;
+    returnDate: string | null;
+  },
+  today = new Date().toISOString().slice(0, 10),
+): boolean {
+  if (!clip.returnDate) return true;
+  const earliest =
+    clip.eventDate ?? (clip.eventYear ? `${clip.eventYear}-01-01` : null);
+  return (
+    clip.returnDate <= today &&
+    (earliest === null || clip.returnDate >= earliest)
+  );
+}
 export const expansionSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
@@ -95,7 +115,7 @@ export const expansionSchema = z
         });
       if (
         c.returnDate &&
-        (!c.eventDate || c.returnDate < c.eventDate || c.sources.length === 0)
+        (!isReturnDateChronological(c) || c.sources.length === 0)
       )
         ctx.addIssue({
           code: "custom",
@@ -127,9 +147,7 @@ export const additionsSchema = z
         parseYouTubeVideoId(c.videoUrl) !== c.videoId ||
         c.startSeconds >= c.durationSeconds ||
         (c.returnDate &&
-          (!c.eventDate ||
-            c.returnDate < c.eventDate ||
-            c.sources.length === 0))
+          (!isReturnDateChronological(c) || c.sources.length === 0))
       ) {
         ctx.addIssue({
           code: "custom",
@@ -490,9 +508,7 @@ export const ribFractureThreeSchema = z
         parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
         clip.startSeconds >= clip.durationSeconds ||
         (clip.returnDate &&
-          (!clip.eventDate ||
-            clip.returnDate < clip.eventDate ||
-            clip.sources.length === 0))
+          (!isReturnDateChronological(clip) || clip.sources.length === 0))
       )
         ctx.addIssue({
           code: "custom",
@@ -570,8 +586,7 @@ export const nerveFourSchema = z
         (clip.eventYear &&
           clip.eventDate &&
           clip.eventYear !== clip.eventDate.slice(0, 4)) ||
-        (clip.returnDate &&
-          (!clip.eventDate || clip.returnDate < clip.eventDate))
+        (clip.returnDate && !isReturnDateChronological(clip))
       ) {
         ctx.addIssue({
           code: "custom",
@@ -1153,8 +1168,7 @@ export const catalog200Schema = z
         parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
         clip.startSeconds >= clip.durationSeconds ||
         clip.sources.length === 0 ||
-        (clip.returnDate !== null &&
-          (clip.eventDate === null || clip.returnDate < clip.eventDate))
+        (clip.returnDate !== null && !isReturnDateChronological(clip))
       ) {
         ctx.addIssue({
           code: "custom",
@@ -1167,12 +1181,243 @@ export const catalog200Schema = z
     }
   });
 export const catalog200 = catalog200Schema.parse(catalog200Data);
-export const allObservationClips: ObservationClip[] = [
+/** The original reviewed 200-video inventory stays independently reproducible. */
+export const catalog200ObservationClips: ObservationClip[] = [
   ...priorObservationClips,
   ...judgeRib.clips,
   ...ribFractureThree.clips,
   ...nerveFour.clips,
   ...catalog200.clips,
+];
+const currySelections = new Map([
+  [
+    "stephen-curry-2025-left-hamstring",
+    ["OYLixb3d7gA", "2025-05-06", null, 210],
+  ],
+  [
+    "stephen-curry-2026-right-patellofemoral-pain",
+    ["iGY5kwMIS2g", null, "2026-04-05", 990],
+  ],
+  [
+    "stephen-curry-2026-right-oblique",
+    ["xKsiGQbv2XU", "2026-11-11", null, 551],
+  ],
+]);
+export const curryThreeSchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("curry-three-2026-11-18"),
+    authorizationQuote: z.literal("三個事件已審核，請繼續完成"),
+    eventReviewRef: z.literal(
+      "docs/reviews/2026-11-18-curry-integration/event-content-approval.json",
+    ),
+    clips: z.array(observationClipSchema).length(3),
+  })
+  .superRefine((value, ctx) => {
+    const slugs = new Set(catalog200ObservationClips.map((clip) => clip.slug));
+    const ids = new Set([
+      ...catalog200ObservationClips.map((clip) => clip.videoId),
+      ...[...launchData.cases, ...expansion.cases].map((clip) =>
+        parseYouTubeVideoId(clip.videoUrl),
+      ),
+    ]);
+    for (const clip of value.clips) {
+      const expected = currySelections.get(clip.slug);
+      if (
+        !expected ||
+        JSON.stringify([
+          clip.videoId,
+          clip.eventDate,
+          clip.returnDate,
+          clip.durationSeconds,
+        ]) !== JSON.stringify(expected) ||
+        clip.name !== "Stephen Curry" ||
+        clip.provider !== "youtube" ||
+        parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
+        slugs.has(clip.slug) ||
+        ids.has(clip.videoId) ||
+        clip.startSeconds >= clip.durationSeconds ||
+        clip.sources.length === 0 ||
+        !isReturnDateChronological(clip)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Invalid Curry event/video binding: ${clip.slug}`,
+        });
+      }
+      slugs.add(clip.slug);
+      ids.add(clip.videoId);
+    }
+  });
+export const curryThree = curryThreeSchema.parse(curryThreeData);
+/** Selected video, sourced event day (null when no single day is sourced) and duration. */
+const shoulderSelections = new Map<
+  string,
+  readonly [videoId: string, eventDate: string | null, seconds: number]
+>([
+  ["fernando-tatis-jr-2021-left-shoulder", ["2K1W60MS_eA", "2021-04-05", 224]],
+  ["jung-hoo-lee-2024-left-shoulder", ["5PTXP0UdHpQ", "2024-05-12", 38]],
+  ["ja-morant-2024-right-shoulder", ["BVM1vgZE52Y", "2024-01-06", 418]],
+  ["jalen-johnson-2025-left-shoulder", ["DtKN0EP8wRw", "2025-01-23", 361]],
+  ["jude-bellingham-2025-left-shoulder", ["eT3zsnf2O5U", null, 412]],
+  ["tj-dillashaw-2022-left-shoulder", ["32_dE_nWRj4", "2022-10-22", 110]],
+  ["anthony-volpe-2025-left-shoulder", ["o5iKyRzpurk", "2025-05-03", 84]],
+  ["drew-brees-2005-right-shoulder", ["hyVA3dDckCY", "2005-12-31", 481]],
+  ["kobe-bryant-2015-rotator-cuff", ["5fPZQrZwxOo", "2015-01-21", 94]],
+  ["trey-murphy-iii-2025-right-shoulder", ["iga4XRyd71Y", "2025-03-17", 667]],
+  ["paul-george-2019-shoulders", ["ZIZamcQEXRs", null, 485]],
+  ["derek-carr-2025-right-shoulder", ["KOHoIJ7FPYY", null, 183]],
+  ["felix-bautista-2025-right-shoulder", ["tU0l8TNwUyQ", null, 223]],
+  ["maria-sharapova-2008-right-shoulder", ["IPmzvzH2td0", null, 86]],
+  ["cam-newton-2019-right-shoulder", ["FBHLxiK3wtM", null, 633]],
+]);
+/** Owner-authorized shoulder batch; sources were checked, no first competitive return was. */
+export const shoulderFifteenSchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("shoulder-fifteen-2026-11-29"),
+    authorizationQuote: z.literal("都放，請你評估根檢查"),
+    exclusionQuote: z.literal("中央社：林哲瑄確定動刀不要放"),
+    eventCheckRef: z.literal(
+      "docs/reviews/2026-11-29-shoulder-integration/event-content-check.json",
+    ),
+    clips: z.array(observationClipSchema).length(15),
+  })
+  .superRefine((value, ctx) => {
+    const prior = [...catalog200ObservationClips, ...curryThree.clips];
+    const slugs = new Set(prior.map((clip) => clip.slug));
+    const ids = new Set([
+      ...prior.map((clip) => clip.videoId),
+      ...[...launchData.cases, ...expansion.cases].map((clip) =>
+        parseYouTubeVideoId(clip.videoUrl),
+      ),
+    ]);
+    for (const clip of value.clips) {
+      const expected = shoulderSelections.get(clip.slug);
+      if (
+        !expected ||
+        clip.videoId !== expected[0] ||
+        clip.eventDate !== expected[1] ||
+        clip.durationSeconds !== expected[2] ||
+        clip.returnDate !== null ||
+        clip.bodyPart !== "肩部" ||
+        clip.provider !== "youtube" ||
+        parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
+        slugs.has(clip.slug) ||
+        ids.has(clip.videoId) ||
+        clip.startSeconds >= clip.durationSeconds ||
+        clip.sources.length === 0
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Invalid shoulder event/video binding: ${clip.slug}`,
+        });
+      }
+      slugs.add(clip.slug);
+      ids.add(clip.videoId);
+    }
+  });
+export const shoulderFifteen = shoulderFifteenSchema.parse(shoulderFifteenData);
+/** Selected video, sourced event day (null when no single day is sourced), duration and body part. */
+const elbowSelections = new Map<
+  string,
+  readonly [
+    videoId: string,
+    eventDate: string | null,
+    seconds: number,
+    bodyPart: string,
+  ]
+>([
+  [
+    "shohei-ohtani-2023-right-elbow",
+    ["fSW85PBehaI", "2023-08-23", 174, "肘部"],
+  ],
+  ["bryce-harper-2022-right-elbow", ["XRYuaSfCnyc", null, 62, "肘部"]],
+  ["gerrit-cole-2025-right-elbow", ["S7yiECnFqKA", null, 321, "肘部"]],
+  [
+    "stephen-strasburg-2010-right-elbow",
+    ["1h7HD5B3PWU", "2010-08-21", 127, "肘部"],
+  ],
+  ["hyun-jin-ryu-2022-left-elbow", ["yEyyiA7XLuE", null, 276, "肘部"]],
+  ["kenta-maeda-2021-right-elbow", ["r0cGazb6s1A", null, 789, "肘部"]],
+  ["spencer-strider-2024-right-elbow", ["Mh3szfnYUSM", null, 771, "肘部"]],
+  ["trevor-story-2023-right-elbow", ["-3jbbkRM6hA", null, 436, "肘部"]],
+  ["masahiro-tanaka-2014-right-elbow", ["JZgN_-2SEwQ", null, 169, "肘部"]],
+  ["yu-darvish-2025-right-elbow", ["enXUiD4d064", null, 655, "肘部"]],
+  ["brock-purdy-2023-right-elbow", ["DPKAW2Trd7k", "2023-01-29", 102, "肘部"]],
+  ["paul-george-2021-right-elbow", ["sh4p46HYHCE", "2021-12-06", 181, "肘部"]],
+  ["rajon-rondo-2011-left-elbow", ["jWe5lcXdN2I", "2011-05-07", 146, "肘部"]],
+  ["andrew-bogut-2010-right-elbow", ["oEXkgVCxT0Y", "2010-04-03", 183, "肘部"]],
+  ["hugo-lloris-2019-elbow", ["8fqCC6BhP7s", "2019-10-05", 140, "肘部"]],
+  ["giancarlo-stanton-2025-elbows", ["0M-etJXLMxo", null, 361, "肘部"]],
+  [
+    "ben-roethlisberger-2019-right-elbow",
+    ["NfJ9lv4ttQw", "2019-09-15", 383, "肘部"],
+  ],
+  [
+    "ray-lewis-2012-right-triceps",
+    ["lqrIaltn790", "2012-10-14", 182, "上臂與前臂"],
+  ],
+  ["neeraj-chopra-2019-right-elbow", ["TkiWUbb6Sso", null, 62, "肘部"]],
+  ["joel-zumaya-2010-right-elbow", ["6FITF1rYwjg", "2010-06-28", 130, "肘部"]],
+]);
+/** Owner-authorized elbow batch; sources were checked, no first competitive return was. */
+export const elbowTwentySchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("elbow-twenty-2026-11-29"),
+    authorizationQuote: z.literal(
+      "都收，除了徐若熙，改成「骨壓力性損傷（BSI）」",
+    ),
+    eventCheckRef: z.literal(
+      "docs/reviews/2026-11-29-elbow-integration/event-content-check.json",
+    ),
+    clips: z.array(observationClipSchema).length(20),
+  })
+  .superRefine((value, ctx) => {
+    const prior = [
+      ...catalog200ObservationClips,
+      ...curryThree.clips,
+      ...shoulderFifteen.clips,
+    ];
+    const slugs = new Set(prior.map((clip) => clip.slug));
+    const ids = new Set([
+      ...prior.map((clip) => clip.videoId),
+      ...[...launchData.cases, ...expansion.cases].map((clip) =>
+        parseYouTubeVideoId(clip.videoUrl),
+      ),
+    ]);
+    for (const clip of value.clips) {
+      const expected = elbowSelections.get(clip.slug);
+      if (
+        !expected ||
+        clip.videoId !== expected[0] ||
+        clip.eventDate !== expected[1] ||
+        clip.durationSeconds !== expected[2] ||
+        clip.bodyPart !== expected[3] ||
+        clip.returnDate !== null ||
+        clip.provider !== "youtube" ||
+        parseYouTubeVideoId(clip.videoUrl) !== clip.videoId ||
+        slugs.has(clip.slug) ||
+        ids.has(clip.videoId) ||
+        clip.startSeconds >= clip.durationSeconds ||
+        clip.sources.length === 0
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Invalid elbow event/video binding: ${clip.slug}`,
+        });
+      }
+      slugs.add(clip.slug);
+      ids.add(clip.videoId);
+    }
+  });
+export const elbowTwenty = elbowTwentySchema.parse(elbowTwentyData);
+export const allObservationClips: ObservationClip[] = [
+  ...catalog200ObservationClips,
+  ...curryThree.clips,
+  ...shoulderFifteen.clips,
+  ...elbowTwenty.clips,
 ];
 export const expansionEnabled = () =>
   process.env.ATLAS_PUBLIC_LAUNCH === "decision-21";

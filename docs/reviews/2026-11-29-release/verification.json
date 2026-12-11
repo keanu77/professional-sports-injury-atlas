@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-29T06:37:46Z",
+  "deployedCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+  "applicationCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+  "deploymentId": "98dd9647-98e4-45c6-a251-38e58d747853",
+  "productionUrl": "https://injury.sportsmedicine.tw",
+  "status": "passed",
+  "preRelease": {
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "typecheck": "455 files, 0 errors, 0 warnings, 17 hints",
+    "unit": "126 files, 1810 passed, 0 failed",
+    "contentCheck": "passed",
+    "planBinding": "passed: 45 bound documents",
+    "brand": "passed",
+    "semanticReceipts": "valid",
+    "browserTests": "264 passed, 30 skipped, 0 failed on the ten CI spec files (chromium and mobile-chromium), run on the public preview build at cf60634; not repeated after the binding-only commit"
+  },
+  "releaseGates": {
+    "command": "npm run release:public with ATLAS_RELEASE_AUTHORIZATION unset",
+    "dependencyAudit": "passed: zero advisories at every severity",
+    "checkRelease": "passed: 5 approved native embeds, patient approval, source provenance, D20 facts and input hashes; current playback 218 public paths at source revision cf60634; 218 event bindings; 218 content-type bindings",
+    "build": "291 pages",
+    "checkArtifact": "passed: 291 pages, 7 cases, 16032 local links; no review routes or preactivation embeds"
+  },
+  "artifactComparedWithPreviousProduction": {
+    "addedHtml": 15,
+    "removedHtml": 0,
+    "changedHtml": 74,
+    "unchangedHtml": 202,
+    "addedHtmlAreTheNewVideoPages": true,
+    "changedHtmlByArea": {
+      "sports": 30,
+      "body-parts": 14,
+      "videos": 13,
+      "video-types": 8,
+      "situations": 7,
+      "index.html": 1,
+      "nerve-injuries": 1
+    },
+    "headersRedirectsRoutes": "_headers, _redirects and _routes.json byte-identical to the previous production artifact",
+    "functionsMigrationsConfig": "unchanged since the previous production commit"
+  },
+  "live": {
+    "versionJson": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "deploymentUrlFiles": {
+      "compared": 882,
+      "identical": 882,
+      "htmlIdentical": 290
+    },
+    "customDomainNonHtmlFiles": {
+      "compared": 592,
+      "identical": 592
+    },
+    "customDomainHtml": {
+      "compared": 290,
+      "identicalAfterRemovingInjectedAgentMeta": 290
+    },
+    "edgeInjection": "On the custom domain Cloudflare inserts four meta tags (agent:instructions, agent:endpoint, agent:method, agent:documentation) into every HTML page. They are not in the artifact or on the pages.dev deployment URL, and were not introduced by this release. The advertised /.well-known/search endpoint returned 503 when checked.",
+    "headers": "Content-Security-Policy present on all 290 pages; no x-robots-tag; robots.txt allows crawling; sitemap lists the new pages",
+    "api": "GET /api/popular returned 200; no POST was sent to /api/plays or /api/contributions",
+    "playback": {
+      "file": "production-playback.json",
+      "sha256": "8a684b6ccccac25d520fcdb5ee525262a6c961043f3df4180465f5740f3258cd",
+      "videos": 16,
+      "played": 16,
+      "scope": "the 15 new shoulder videos and one existing control, official runner, headless Chrome",
+      "telemetry": "POST /api/plays intercepted by the runner; no play was recorded"
+    },
+    "browserSmoke": "desktop 1440 and mobile 390: 218 catalog cards; 關節唇 search shows 12 results including the new events; 旋轉肌 shows 8; shoulder category lists 27; the 李政厚 page links both articles; cover image loaded; no horizontal overflow; no page errors"
+  },
+  "notChecked": [
+    "full 218-video playback on the production origin (done on the owned preview at cf60634)",
+    "Lighthouse",
+    "accessibility scan on production (covered by browser tests on the preview build)",
+    "caption quality",
+    "physician medical review of the 15 new events"
+  ],
+  "remainingLimits": [
+    "reader testing has zero participants",
+    "20 teaching drafts and the A01/T03 core windows remain unreviewed",
+    "the release checker does not gate on those items"
+  ]
+}
