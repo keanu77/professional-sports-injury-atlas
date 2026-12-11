@@ -1,4 +1,4 @@
-# HANDOFF - 2026-12-11 11:20 Asia/Taipei
+# HANDOFF - 2026-12-11 19:07 Asia/Taipei
 
 本檔是交接入口；`.Codex/HANDOFF.md` 指向本檔。上一版全文在 `git show 2815cd0:.claude/HANDOFF.md`。
 
@@ -27,7 +27,7 @@ git status -sb
 ```
 
 - 工作樹目前在本機分支 `content/return-reports-20261103`（沒有上游），內容是手肘分支的最新 commit。
-- 手肘分支 `content/elbow-twenty-20261129`：已推送，內容到本交接檔的 commit 為止。對 `main` 的 PR 見下方「當前狀態」。
+- 手肘分支 `content/elbow-twenty-20261129`：已推送，內容到本交接檔的 commit 為止，包含讓 CI 通過的三個修正。對 `main` 的 PR 是 #17。
 - 正式站 <https://injury.sportsmedicine.tw/>：2026-12-11 的 `/version.json` = `5db20b4405537655dd95e5beec6498910275203b`（`feat/english-atlas-20261210`），由其他工作階段發布。
 - 這個工作階段的正式部署：`6ba5cc1`，Cloudflare production `889d0909-cd97-4417-9dd4-a69cb616d848`，2026-12-01T23:12:53Z 上線，約一個半小時後被回場報告那次發布（`3c6a676`）取代。
 - 遠端 `main` = `4bfef22`，落後正式站很多。
@@ -44,14 +44,14 @@ git status -sb
 - [x] 其餘「疲勞性骨折」條目改為「骨壓力性損傷（BSI）」：Badosa 2023、Nadal 2022（肋骨）、Woods 2008、Judge 2026 四個事件，以及 Nadal 2022（腹部）、Wightman 2023 兩筆說明文字（`543c7e2`、`90fc2e8`）。紀錄在 `docs/reviews/2026-11-30-bsi-terminology/`。
 - [x] 搜尋加入 BSI 同義詞，用「疲勞性骨折」仍找得到同樣五個事件；四個事件的延伸閱讀改連主站 BSI 專文。
 - [x] 238 支上正式站（`6ba5cc1`）並完成線上驗證：部署網址 942 個檔案、自訂網域 310 頁與成品一致；正式站實播 22 支。紀錄在 `docs/reviews/2026-12-01-release/`。
-- [x] 開 PR（見下）。
+- [x] 開 PR #17，並修好它在 GitHub CI 上的三個失敗（見 Blocker 12）。
 
 ## 當前狀態
 
 - 未 commit 變更：無。
 - `6ba5cc1`：單元測試 128 檔 1,843 項通過；型別檢查 459 檔 0 錯誤；內容檢查、計畫綁定 45 份、品牌資產、語意收據、依賴稽核都通過；`npm run release:public` 通過（311 頁）。
 - 瀏覽器測試（CI 清單 12 個規格檔）326 通過、30 略過、0 失敗，在暫存複本跑，應用輸入與 `6ba5cc1` 相同。
-- PR：`content/elbow-twenty-20261129` → `main`，編號與 CI 結果以 `gh pr list --head content/elbow-twenty-20261129` 為準。
+- PR #17 <https://github.com/keanu77/professional-sports-injury-atlas/pull/17>：`content/elbow-twenty-20261129` → `main`，未合併。CI 在 `c8e1a17` 兩個工作都通過（GitHub 上的瀏覽器測試 326 通過、30 略過）；之後只有交接檔的 commit，最新結果以 `gh pr checks 17` 為準。
 - 正式站現況（`5db20b4`）首頁仍列出 238 支，手肘頁面與 BSI 用詞都在（2026-12-11 抽查四頁）。
 
 ## 下一個 Session 的前 3 步
@@ -88,6 +88,11 @@ git status -sb
 11. **尚未完成、但發布檢查程式沒有列為條件的項目**：
     - 肩部 15 筆、手肘 20 筆與這次的用詞修正都是 AI 助理所做，不是醫師逐筆審閱；影片沒有人看過全片。
     - 真人讀者測試仍是 0 人；A01/T03 的核心時間窗與 20 份教材未審閱。
+12. **PR 在 GitHub CI 上會遇到的三件事**（手肘分支已修，疊在後面的三個分支還沒有這些修正）：
+    - Playwright 在 PR 事件會執行 `git fetch origin <base> --depth=1`，把完整歷史變成淺層複本，建置時的 Decision 18 收據來源檢查因此失敗（`decision18-batch-commit-path-outside-allowlist`，約兩千個路徑）。只在「GitHub 的 PR 加上由 Playwright 啟動建置」時發生，本機與容器都重現不出來。修正是 `playwright.config.ts` 的 `captureGitInfo: { commit: false, diff: false }`（`23f6353`）。
+    - Playwright 會吃掉伺服器啟動失敗時的最後幾行輸出。要看真正的錯誤，把建置輸出導到 repo 以外的檔案再上傳為 CI 產物。
+    - Lighthouse 步驟用 chrome-launcher 啟動 Playwright 下載的 Chromium，Ubuntu 24.04 會擋它的沙箱。CI 在該步驟前加了 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`（`c8e1a17`）。
+    - `ws` 的高風險公告（GHSA-37g9-w4hg-h9qr）在 2026-12 公布，手肘分支用與後續分支相同的鎖定檔內容更新（`a287718`）。稽核還剩 4 筆中風險（css-what、css-select、svgo、astro），不在擋下的門檻內，沒有處理。
 
 ## 關鍵檔案
 
