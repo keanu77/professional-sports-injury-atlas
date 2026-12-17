@@ -10,6 +10,9 @@ import judgeRibData from "../../data/videos/event-judge-rib.v1.json";
 import ribFractureData from "../../data/videos/event-rib-fracture-three.v1.json";
 import nerveFourData from "../../data/videos/event-nerve-four.v1.json";
 import catalog200Data from "../../data/videos/event-catalog-200.v1.json";
+import curryThreeData from "../../data/videos/event-curry-three.v1.json";
+import shoulderFifteenData from "../../data/videos/event-shoulder-fifteen.v1.json";
+import elbowTwentyData from "../../data/videos/event-elbow-twenty.v1.json";
 import newData from "../../data/videos/event-additions.v1.json";
 import { curation } from "./expansion";
 import data from "../../data/videos/event-updates.v1.json";
@@ -42,6 +45,23 @@ export function formatTimelineDate(date: string): string {
     return `${date.slice(0, 4)} 年 ${Number(date.slice(5))} 月`;
   return date;
 }
+export const RETURN_MILESTONES = [
+  "訓練",
+  "復健賽",
+  "春訓",
+  "季前賽",
+  "熱身賽",
+  "正式賽",
+  "帶傷出賽",
+  "術後出賽",
+  "跨兩次傷害後出賽",
+  "首次出賽",
+  "再次出賽",
+] as const;
+const returnMilestoneSchema = citedReportSchema.extend({
+  date: timelineDateSchema,
+  kind: z.enum(RETURN_MILESTONES),
+});
 const eventUpdateEntryInputSchema = z.strictObject({
   slug: text,
   videoUrl: https,
@@ -49,6 +69,9 @@ const eventUpdateEntryInputSchema = z.strictObject({
   eventDateCertainty: z.enum(["confirmed", "reported"]).optional(),
   injury: text,
   returnDate: z.iso.date().nullable(),
+  returnDateCertainty: z.enum(["confirmed", "reported"]).optional(),
+  returnMilestone: z.enum(RETURN_MILESTONES).optional(),
+  returnMilestones: z.array(returnMilestoneSchema).min(1).optional(),
   returnSummary: text,
   context: text,
   mechanism: z
@@ -108,6 +131,7 @@ export const eventUpdatesSchema = z
             ]
           : []),
         ...(entry.timeline ?? []),
+        ...(entry.returnMilestones ?? []),
       ];
       if (
         citedReports.some((report) =>
@@ -134,6 +158,17 @@ export const eventUpdatesSchema = z
             message: `Invalid timeline date: ${entry.slug}`,
           });
       }
+      for (const milestone of entry.returnMilestones ?? []) {
+        const [start, end] = timelineDateBounds(milestone.date);
+        if (
+          start > entry.checkedAt ||
+          (entry.eventDate && end < entry.eventDate)
+        )
+          ctx.addIssue({
+            code: "custom",
+            message: `Invalid return milestone: ${entry.slug}`,
+          });
+      }
       if (slugs.has(entry.slug) || videos.has(entry.videoUrl))
         ctx.addIssue({ code: "custom", message: "Duplicate event update" });
       slugs.add(entry.slug);
@@ -145,8 +180,7 @@ export const eventUpdatesSchema = z
         });
       if (
         entry.returnDate &&
-        (!entry.eventDate ||
-          entry.returnDate < entry.eventDate ||
+        ((entry.eventDate && entry.returnDate < entry.eventDate) ||
           entry.returnDate > entry.checkedAt)
       )
         ctx.addIssue({
@@ -264,6 +298,51 @@ export const catalog200EventSchema = z.strictObject({
     .length(42),
 });
 const catalog200 = catalog200EventSchema.parse(catalog200Data);
+const curryThree = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("curry-three-2026-11-18"),
+    checkedAt: z.iso.date(),
+    entries: z
+      .array(
+        eventUpdateEntryInputSchema.required({
+          mechanism: true,
+          timeline: true,
+        }),
+      )
+      .length(3),
+  })
+  .parse(curryThreeData);
+const shoulderFifteen = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("shoulder-fifteen-2026-11-29"),
+    checkedAt: z.iso.date(),
+    entries: z
+      .array(
+        eventUpdateEntryInputSchema.required({
+          mechanism: true,
+          timeline: true,
+        }),
+      )
+      .length(15),
+  })
+  .parse(shoulderFifteenData);
+const elbowTwenty = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    decision: z.literal("elbow-twenty-2026-11-29"),
+    checkedAt: z.iso.date(),
+    entries: z
+      .array(
+        eventUpdateEntryInputSchema.required({
+          mechanism: true,
+          timeline: true,
+        }),
+      )
+      .length(20),
+  })
+  .parse(elbowTwentyData);
 /** Preserve the date of the batch that actually checked each entry. */
 export function normalizeEventUpdateBatches(
   batches: readonly EventUpdateBatchInput[],
@@ -291,6 +370,9 @@ const normalizedEntries = normalizeEventUpdateBatches([
   ribFractureThree,
   nerveFour,
   catalog200,
+  curryThree,
+  shoulderFifteen,
+  elbowTwenty,
 ]).filter((e) => !curation.removedSlugs.some((slug) => slug === e.slug));
 export const eventUpdates = eventUpdatesSchema.parse({
   ...data,
@@ -314,24 +396,15 @@ export function eventUpdateFor(
 export function returnDays(entry: EventUpdate): number | null {
   return entry.eventDate &&
     entry.returnDate &&
-    entry.eventDateCertainty !== "reported"
+    entry.eventDateCertainty !== "reported" &&
+    entry.returnDateCertainty !== "reported"
     ? Math.round(
         (Date.parse(entry.returnDate) - Date.parse(entry.eventDate)) / 86400000,
       )
     : null;
 }
 
-export type ReturnMilestone =
-  | "復健賽"
-  | "春訓"
-  | "季前賽"
-  | "熱身賽"
-  | "正式賽"
-  | "帶傷出賽"
-  | "術後出賽"
-  | "跨兩次傷害後出賽"
-  | "首次出賽"
-  | "再次出賽";
+export type ReturnMilestone = (typeof RETURN_MILESTONES)[number];
 
 const RETURN_MILESTONE_BY_SLUG: Readonly<
   Partial<Record<EventUpdate["slug"], ReturnMilestone>>
@@ -343,8 +416,12 @@ const RETURN_MILESTONE_BY_SLUG: Readonly<
 
 /** Labels the recorded return event without changing or extending its facts. */
 export function classifyReturnMilestone(
-  entry: Pick<EventUpdate, "slug" | "returnSummary" | "context">,
+  entry: Pick<
+    EventUpdate,
+    "slug" | "returnSummary" | "context" | "returnMilestone"
+  >,
 ): ReturnMilestone {
+  if (entry.returnMilestone) return entry.returnMilestone;
   const summary = entry.returnSummary;
   const governedLabel = RETURN_MILESTONE_BY_SLUG[entry.slug];
   if (governedLabel) return governedLabel;

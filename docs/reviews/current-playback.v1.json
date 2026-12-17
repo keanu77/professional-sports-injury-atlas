@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "sourceCommit": "90fc2e818bcbdc5618dbb6e642f6a3a535f224c8",
+  "inputTreeDigest": "708619728c594317bbe6ee2f5fb85331ab6ac94c6f681b79856c12b5fcc908cd",
+  "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
+  "origin": "https://98bc09ae.sports-injury-atlas.pages.dev",
+  "receiptFiles": [
+    {
+      "path": "docs/reviews/2026-12-01-release/playback/receipt.json",
+      "sha256": "47daedf4854facf473c8b165414ca1706072abab6324539fcab9ab9e58af6433"
+    }
+  ],
+  "note": "2026-12-01: all 238 public paths played on the owned HTTPS preview at the source commit; four earlier videos passed on a later attempt (one on its third) and every attempt is kept in the receipt. The owner had replied \"1.放上正式站  2.改 3.開\" after the summary of the previous 238-video run; this run repeats it for the reworded revision the same reply asked for. Operational playback evidence only; it does not alter clinical approvals. The previous ready registries are preserved in Git history at cb578f1 and 9436331."
+}

@@ -15,7 +15,7 @@ test("searches Chinese and English names, injury keywords and multiple terms", a
 }) => {
   const input = page.getByRole("searchbox", { name: "搜尋球員或關鍵字" });
   await expect(page.locator(visibleCards)).toHaveCount(24);
-  await input.fill("大谷 棒球");
+  await input.fill("大谷 世界大賽");
   await expect(page.locator(visibleCards)).toHaveCount(1);
   await expect(page.locator(visibleCards)).toHaveAttribute(
     "data-discovery-slug",
@@ -56,7 +56,7 @@ test("keeps the query when changing scope and can expand beyond curated results"
   await page.getByRole("button", { name: "改查全部影片", exact: true }).click();
   await expect(input).toHaveValue("大谷");
   await expect(input).toBeFocused();
-  await expect(page.locator(visibleCards)).toHaveCount(1);
+  await expect(page.locator(visibleCards)).toHaveCount(2);
   await input.press("Escape");
   await expect(page.locator(visibleCards)).toHaveCount(24);
   await page.getByRole("button", { name: "精選影片", exact: true }).click();
@@ -76,7 +76,7 @@ test("handles IME composition and treats hostile input as plain text without nav
   });
   await expect(page.locator(visibleCards)).toHaveCount(24);
   await input.dispatchEvent("compositionend");
-  await expect(page.locator(visibleCards)).toHaveCount(1);
+  await expect(page.locator(visibleCards)).toHaveCount(2);
   const url = page.url();
   await input.fill('<img src=x onerror="window.searchInjected=true">');
   await input.press("Enter");
@@ -157,9 +157,9 @@ test("ignores obsolete popularity results and distinguishes API failure from no 
   await page.getByRole("searchbox").fill("大谷");
   await page.getByRole("button", { name: "全部影片", exact: true }).click();
   release();
-  await expect(page.locator(visibleCards)).toHaveCount(1);
+  await expect(page.locator(visibleCards)).toHaveCount(2);
   await expect(page.locator("[data-discovery-status]")).toContainText(
-    "全部影片中找到 1 支",
+    "全部影片中找到 2 支",
   );
   await page.getByRole("button", { name: "本站熱門", exact: true }).click();
   await expect(page.locator("[data-discovery-status]")).toContainText(
@@ -167,7 +167,7 @@ test("ignores obsolete popularity results and distinguishes API failure from no 
   );
   await expect(page.locator("[data-video-search-empty]")).toBeHidden();
   await page.getByRole("button", { name: "改查全部影片", exact: true }).click();
-  await expect(page.locator(visibleCards)).toHaveCount(1);
+  await expect(page.locator(visibleCards)).toHaveCount(2);
 });
 
 test("keeps all videos browsable with scripts disabled", async ({
@@ -179,7 +179,7 @@ test("keeps all videos browsable with scripts disabled", async ({
     const page = await context.newPage();
     await page.goto(baseURL!);
     await expect(page.locator("[data-video-search]")).toBeHidden();
-    await expect(page.locator(visibleCards)).toHaveCount(200);
+    await expect(page.locator(visibleCards)).toHaveCount(238);
     await expect(page.locator("[data-discovery-controls]")).toBeHidden();
   } finally {
     await context.close();

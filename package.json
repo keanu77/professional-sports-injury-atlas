@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "overrides": {
-    "fast-uri": "3.1.8",
+    "fast-uri": "3.1.9",
     "nanoid": "3.3.20",
-    "vite": "8.2.4"
+    "vite": "8.3.6"
   },
   "engines": {
     "node": ">=24.14.0 <25"
@@ -106,28 +106,46 @@
     "private:service": "tsx scripts/private-hosting/manage-private-review-service.ts",
     "private:verify": "tsx scripts/private-hosting/verify-private-review.ts",
     "verify:review-artifact": "tsx scripts/verify-review-artifact.ts",
-    "release:public": "node --import tsx scripts/public-launch/check-release.ts && ATLAS_BUILD_MODE=public ATLAS_PUBLIC_LAUNCH=decision-21 astro build && node --import tsx scripts/public-launch/check-artifact.ts",
+    "release:public": "npm run security:check && node --import tsx scripts/public-launch/check-release.ts && ATLAS_BUILD_MODE=public ATLAS_PUBLIC_LAUNCH=decision-21 astro build && node --import tsx scripts/public-launch/check-artifact.ts",
     "verify": "npm run plan:verify && npm run format:check && npm run check && npm run content:check && npm run test:coverage && npm run build:review && npm run test:e2e && npm run test:lighthouse && npm run brand:verify && npm run verify:review-artifact",
     "patient:check": "tsx scripts/public-launch/check-patient-guides.ts",
     "deploy:public": "npm run release:public && wrangler pages deploy dist --project-name=sports-injury-atlas --branch=main",
-    "release:legacy": "npm run patient:check -- --require-approval && ATLAS_BUILD_MODE=public tsx scripts/release-check.ts && ATLAS_BUILD_MODE=public astro build && ATLAS_BUILD_MODE=public tsx scripts/verify-public-artifact.ts",
+    "release:legacy": "npm run security:check && npm run patient:check -- --require-approval && ATLAS_BUILD_MODE=public tsx scripts/release-check.ts && ATLAS_BUILD_MODE=public astro build && ATLAS_BUILD_MODE=public tsx scripts/verify-public-artifact.ts",
     "demo:dev": "cd examples/fork-demo && astro dev",
     "demo:check": "astro check --root examples/fork-demo --minimumFailingSeverity warning",
     "demo:build": "astro build --root examples/fork-demo && node examples/fork-demo/verify.mjs",
-    "demo:preview": "cd examples/fork-demo && astro preview"
+    "demo:preview": "cd examples/fork-demo && astro preview",
+    "build:public-preview": "node --import tsx scripts/build-public-preview.ts",
+    "test:e2e:public": "ATLAS_E2E_MODE=public-preview playwright test",
+    "quality:prepare": "node --import tsx scripts/prepare-quality-review.ts",
+    "quality:impact": "node --import tsx scripts/public-launch/change-impact.ts",
+    "security:check": "node scripts/security/check-dependencies.mjs",
+    "quality:semantic-check": "node --import tsx scripts/check-semantic-review.ts",
+    "quality:readers": "node --import tsx scripts/assess-reader-testing.ts",
+    "postinstall": "node scripts/security/picomatch-containment.mjs --apply",
+    "security:containment:apply": "node scripts/security/picomatch-containment.mjs --apply",
+    "security:containment:check": "node scripts/security/picomatch-containment.mjs --check",
+    "predev": "npm run security:containment:check",
+    "precheck": "npm run security:containment:check",
+    "pretest:unit": "npm run security:containment:check",
+    "pretest:coverage": "npm run security:containment:check",
+    "prebuild:review": "npm run security:containment:check",
+    "prebuild:public-preview": "npm run security:containment:check",
+    "prerelease:public": "npm run security:containment:check",
+    "prerelease:legacy": "npm run security:containment:check"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "5.3.0",
     "@fontsource/fraunces": "5.3.0",
     "@fontsource/inter": "5.3.0",
-    "astro": "7.2.8"
+    "astro": "7.4.12"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
     "@axe-core/playwright": "4.12.1",
     "@playwright/test": "1.62.1",
     "@types/node": "24.13.3",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "4.1.12",
     "chrome-launcher": "1.2.1",
     "csv-parse": "7.0.2",
     "lighthouse": "13.4.1",
@@ -136,6 +154,6 @@
     "prettier-plugin-astro": "0.14.1",
     "tsx": "4.23.8",
     "typescript": "5.9.3",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }

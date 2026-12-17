@@ -2,11 +2,19 @@ import { describe, expect, it } from "vitest";
 import selected from "../../docs/reviews/2026-09-21-catalog-200/selected-cases.json";
 import baseline from "../../docs/reviews/2026-09-21-catalog-200/baseline-before-integration.json";
 import repairs from "../../docs/reviews/2026-10-10-source-video-health/source-repairs.json";
+import dateModelChanges from "../../docs/reviews/2026-11-18-site-quality/date-model-changes.json";
+import followUpRefresh from "../../docs/reviews/2026-11-18-recent-updates/changes.json";
+import semanticCorrections from "../../docs/reviews/2026-11-18-followup/content-corrections.json";
+import terminologyCorrections from "../../docs/reviews/2026-11-29-elbow-integration/terminology-corrections.json";
+import bsiTerminology from "../../docs/reviews/2026-11-30-bsi-terminology/terminology-corrections.json";
 import resourceData from "../../src/data/videos/observation-resources.v1.json";
 import catalog200EventData from "../../src/data/videos/event-catalog-200.v1.json";
 import { discoveryFor } from "../../src/lib/videos/discovery";
 import {
   allObservationClips,
+  curryThree,
+  shoulderFifteen,
+  elbowTwenty,
   catalog200,
   catalog200Schema,
 } from "../../src/lib/videos/expansion";
@@ -25,10 +33,21 @@ import {
 } from "../../src/lib/videos/observation-guidance";
 import { nerveInjuryGroup } from "../../src/lib/videos/nerve-categories";
 
+// Two owner-directed wording passes; each slug and kind is corrected once.
+const wordingChanges = [
+  ...terminologyCorrections.changes,
+  ...bsiTerminology.changes,
+];
+const relinkedResources = [
+  ...terminologyCorrections.resourceChanges,
+  ...bsiTerminology.resourceChanges,
+];
+
 // Keep the original review evidence immutable. Apply only the separately
-// documented citation maintenance before comparing every other field exactly.
+// documented citation maintenance and sourced follow-up refresh before
+// comparing every other field exactly. Original review snapshots stay frozen.
 function withRepairedCitations<
-  T extends { sources: Array<{ title: string; url: string }> },
+  T extends { slug: string; sources: Array<{ title: string; url: string }> },
 >(original: T): T {
   const item = structuredClone(original);
   const indexMap = new Map<number, number>();
@@ -65,6 +84,63 @@ function withRepairedCitations<
     }
   };
   remap(item);
+  const kind = "returnText" in item ? "clip" : "event";
+  const refresh = followUpRefresh.changes.find(
+    (change) => change.slug === item.slug && change.kind === kind,
+  );
+  if (refresh) {
+    for (const [key, value] of Object.entries(refresh.before)) {
+      expect(
+        Reflect.get(item, key),
+        `${item.slug}.${key} before refresh`,
+      ).toEqual(value);
+    }
+    for (const [key, value] of Object.entries(refresh.after)) {
+      Reflect.set(item, key, value);
+    }
+    Reflect.set(item, "sources", [...item.sources, ...refresh.appendSources]);
+    if (refresh.appendTimeline.length > 0) {
+      const timeline: unknown = Reflect.get(item, "timeline");
+      if (!Array.isArray(timeline)) {
+        throw new Error(`Missing historical timeline for ${item.slug}`);
+      }
+      Reflect.set(item, "timeline", [...timeline, ...refresh.appendTimeline]);
+    }
+  }
+  const dateChange = dateModelChanges.changes.find(
+    (change) => change.slug === item.slug && change.kind === kind,
+  );
+  if (dateChange) {
+    for (const [key, value] of Object.entries(dateChange.before))
+      expect(Reflect.get(item, key)).toEqual(value);
+    for (const [key, value] of Object.entries(dateChange.after))
+      Reflect.set(item, key, value);
+  }
+  const correction = semanticCorrections.changes.find(
+    (change) => change.slug === item.slug && change.kind === kind,
+  );
+  if (correction) {
+    for (const [key, value] of Object.entries(correction.before))
+      expect(
+        Reflect.get(item, key),
+        `${item.slug}.${key} before semantic correction`,
+      ).toEqual(value);
+    for (const [key, value] of Object.entries(correction.after))
+      Reflect.set(item, key, value);
+  }
+  // Owner-directed wording only; dates, URLs and source bindings stay frozen.
+  const wording = wordingChanges.find(
+    (change) => change.slug === item.slug && change.kind === kind,
+  );
+  if (wording) {
+    for (const [key, value] of Object.entries(wording.before))
+      expect(
+        Reflect.get(item, key),
+        `${item.slug}.${key} before terminology correction`,
+      ).toEqual(value);
+    for (const [key, value] of Object.entries(wording.after))
+      Reflect.set(item, key, value);
+  }
   return item;
 }
 
@@ -72,13 +148,20 @@ describe("catalog 200 sourced expansion", () => {
   it("preserves prior events and admits the selected 42 once", () => {
     expect(catalog200.clips).toEqual(selected.clips.map(withRepairedCitations));
     expect(catalog200.clips).toHaveLength(42);
-    expect(allObservationClips).toHaveLength(193);
-    expect(eventUpdates.entries).toHaveLength(200);
-    expect(publicVideoIds.size).toBe(199);
-    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(193);
+    expect(allObservationClips).toHaveLength(231);
+    expect(eventUpdates.entries).toHaveLength(238);
+    expect(publicVideoIds.size).toBe(237);
+    expect(new Set(allObservationClips.map((c) => c.slug)).size).toBe(231);
     expect(new Set(catalog200.clips.map((c) => c.videoId)).size).toBe(42);
     expect(nerveInjuryGroup(allObservationClips).count).toBe(4);
-    const added = new Set(selected.clips.map((c) => c.slug));
+    const added = new Set(
+      [
+        ...selected.clips,
+        ...curryThree.clips,
+        ...shoulderFifteen.clips,
+        ...elbowTwenty.clips,
+      ].map((c) => c.slug),
+    );
     expect(baseline.clips).toHaveLength(151);
     expect(baseline.eventEntries).toHaveLength(158);
     expect(allObservationClips.filter((c) => !added.has(c.slug))).toEqual(
@@ -101,6 +184,57 @@ describe("catalog 200 sourced expansion", () => {
           expect(entry.sources[i - 1]).toBeDefined();
       expect(observationResourcesFor(clip.slug).length).toBeGreaterThan(0);
       expect(observationCategoryLinks(clip).length).toBe(3);
+    }
+  });
+  it("records actual returns while retaining unknown dates and separate later injuries", () => {
+    const entry = (slug: string) =>
+      eventUpdates.entries.find((item) => item.slug === slug)!;
+    const haliburton = entry("tyrese-haliburton-achilles-rupture-2025");
+    expect(haliburton.returnDate).toBe("2026-10-21");
+    expect(returnDays(haliburton)).toBe(486);
+    expect(haliburton.timeline!.at(-1)!.date).toBe("2026-10-28");
+    expect(haliburton.timeline!.at(-1)!.text).toContain(
+      "不是右阿基里斯腱再次斷裂的證據",
+    );
+    const watkins = entry("juju-watkins-2025-knee");
+    expect(watkins.returnDate).toBe("2026-11-02");
+    expect(returnDays(watkins)).toBe(588);
+    const kim = entry("chloe-kim-2026-shoulder");
+    expect(kim.eventDate).toBeNull();
+    expect(kim.returnDate).toBe("2026-02-11");
+    expect(returnDays(kim)).toBeNull();
+    expect(kim.timeline!.at(-1)!.date).toBe("2026-02-11");
+    const medina = entry("gabriel-medina-2025-pectoral-tendon");
+    expect(medina.returnDate).toBeNull();
+    expect(medina.timeline!.at(-1)!.date).toBe("2026-04");
+    const brignone = entry("federica-brignone-leg-2025");
+    expect(brignone.returnDate).toBe("2026-01-20");
+    expect(brignone.timeline!.at(-1)!.date).toBe("2026-10-21");
+    expect(brignone.returnSummary).toContain("不能代表傷勢已完全恢復");
+    for (const refresh of followUpRefresh.changes.filter(
+      (item) => item.kind === "event",
+    )) {
+      const updated = entry(refresh.slug);
+      const correction = semanticCorrections.changes.find(
+        (change) => change.kind === "event" && change.slug === refresh.slug,
+      );
+      expect(updated.checkedAt).toBe(
+        correction?.after.checkedAt ?? followUpRefresh.checkedAtUTC,
+      );
+      for (const milestone of refresh.appendTimeline) {
+        for (const index of milestone.sourceIndexes) {
+          expect(refresh.appendSources.map((source) => source.url)).toContain(
+            updated.sources[index - 1]!.url,
+          );
+        }
+      }
+      const clip = allObservationClips.find(
+        (item) => item.slug === updated.slug,
+      );
+      if (clip) {
+        expect(clip.returnDate).toBe(updated.returnDate);
+        expect(clip.returnText).toBe(updated.returnSummary);
+      }
     }
   });
   it("provides the sourced mechanism required by every public detail page", () => {
@@ -204,7 +338,10 @@ describe("catalog 200 sourced expansion", () => {
       expect(links.find((l) => l.kind === "sport")!.href).toBe(
         "/sports/" + sport + "/",
       );
-      const expected = selected.resourceEntries[slug];
+      const relinked = relinkedResources.find((change) => change.slug === slug);
+      if (relinked)
+        expect(selected.resourceEntries[slug]).toEqual(relinked.before);
+      const expected = relinked?.after ?? selected.resourceEntries[slug];
       expect((resourceData.entries as Record<string, unknown>)[slug]).toEqual(
         expected,
       );

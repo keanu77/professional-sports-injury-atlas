@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-precheck-only-not-release-evidence",
+  "recordedAt": "2026-11-28T18:53:52Z",
+  "sourceCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+  "catalogDigest": "5e900af931dd2435eb3ae420efe1cce6e19f2ef1fa2dc95d3d937159de961211",
+  "runner": "scripts/public-launch/verify-expansion-playback.mjs, one slug per run",
+  "browser": "Google Chrome, headless, through the Playwright chrome channel",
+  "served": "the committed public preview build, astro preview on a local port; /version.json named sourceCommit",
+  "telemetry": "POST /api/plays intercepted by the runner; no play was recorded",
+  "whyNotReleaseEvidence": "The current-playback registry accepts only an owned HTTPS origin whose /version.json matches the played commit. These local receipts were not copied into the registry and docs/reviews/current-playback.v1.json stays pending.",
+  "newBatchVideos": 15,
+  "newBatchPlayedOnAtLeastOneLocalOrigin": 15,
+  "attempts": [
+    {
+      "path": "/videos/stephen-curry-2025-left-hamstring/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:22.421Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/OYLixb3d7gA?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.023003,
+      "role": "existing-video-control"
+    },
+    {
+      "path": "/videos/fernando-tatis-jr-2021-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:28.549Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/2K1W60MS_eA?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.008572,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/jung-hoo-lee-2024-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:33.200Z",
+      "status": "unverified",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/5PTXP0UdHpQ?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": null,
+      "role": "new-batch",
+      "error": "locator.click: Frame was detached"
+    },
+    {
+      "path": "/videos/ja-morant-2024-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:35.331Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/BVM1vgZE52Y?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.007586,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/jalen-johnson-2025-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:39.971Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DtKN0EP8wRw?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.031086,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/jude-bellingham-2025-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:43.993Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/eT3zsnf2O5U?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.012518,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/tj-dillashaw-2022-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:47.834Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/32_dE_nWRj4?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.014435,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/anthony-volpe-2025-left-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:51.945Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/o5iKyRzpurk?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.005178,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/drew-brees-2005-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:46:56.312Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/hyVA3dDckCY?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.030404,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/kobe-bryant-2015-rotator-cuff/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:00.782Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/5fPZQrZwxOo?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.015601,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/trey-murphy-iii-2025-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:04.709Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/iga4XRyd71Y?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.012296,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/paul-george-2019-shoulders/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:09.570Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ZIZamcQEXRs?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.011943,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/derek-carr-2025-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:14.264Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/KOHoIJ7FPYY?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.014844,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/felix-bautista-2025-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:19.091Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/tU0l8TNwUyQ?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.021804,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/maria-sharapova-2008-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:23.470Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/IPmzvzH2td0?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.018507,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/cam-newton-2019-right-shoulder/",
+      "origin": "http://127.0.0.1:14324",
+      "checkedAt": "2026-11-28T18:47:28.552Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/FBHLxiK3wtM?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.023164,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/jung-hoo-lee-2024-left-shoulder/",
+      "origin": "http://localhost:14324",
+      "checkedAt": "2026-11-28T18:53:13.240Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/5PTXP0UdHpQ?enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.025648,
+      "role": "new-batch"
+    },
+    {
+      "path": "/videos/fernando-tatis-jr-2021-left-shoulder/",
+      "origin": "http://localhost:14324",
+      "checkedAt": "2026-11-28T18:53:17.551Z",
+      "status": "played",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/2K1W60MS_eA?enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A14324",
+      "timeBefore": 0,
+      "timeAfter": 1.01033,
+      "role": "new-batch"
+    }
+  ],
+  "finding": {
+    "path": "/videos/jung-hoo-lee-2024-left-shoulder/",
+    "videoId": "5PTXP0UdHpQ",
+    "observation": "On http://127.0.0.1 the site player removed the iframe after the YouTube IFrame API reported error 150. The same video reached ready and played on http://localhost, and reached ready without error on two domain-style test origins in a bare embed probe.",
+    "interpretation": "The uploader's embed permission appears to reject IP-literal page origins. A hostname origin worked in every probe, but only a run on the owned HTTPS preview can confirm it for the real site.",
+    "probeOrigins": [
+      {
+        "origin": "http://127.0.0.1:14324",
+        "iframeApiEvents": ["ready", "error:150"]
+      },
+      {
+        "origin": "http://localhost:14324",
+        "iframeApiEvents": ["ready"]
+      },
+      {
+        "origin": "http://embed-probe.test",
+        "iframeApiEvents": ["ready"]
+      },
+      {
+        "origin": "https://preview-probe.example",
+        "iframeApiEvents": ["ready"]
+      }
+    ],
+    "controlOnIpOrigin": {
+      "videoId": "32_dE_nWRj4",
+      "origin": "http://127.0.0.1:14324",
+      "iframeApiEvents": ["ready"]
+    }
+  },
+  "doesNotAttest": [
+    "owned-https-playback",
+    "full-video-review",
+    "caption-accuracy",
+    "other-203-videos",
+    "production-deployment"
+  ]
+}

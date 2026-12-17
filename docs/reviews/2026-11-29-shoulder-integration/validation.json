@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T00:25:00Z",
+  "applicationCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+  "baseCommit": "56c6aff",
+  "branch": "content/shoulder-fifteen-20261129",
+  "previousCatalogCount": 203,
+  "addedVideos": 15,
+  "catalogCount": 218,
+  "originalCatalogPreserved": true,
+  "eventContentCheck": "owner-authorized; sources checked by AI assistant; no physician review",
+  "checks": {
+    "typecheck": {
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+      "files": 455,
+      "errors": 0,
+      "warnings": 0,
+      "hints": 17
+    },
+    "unit": {
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+      "files": 126,
+      "passed": 1810,
+      "failed": 0
+    },
+    "content": "passed: 26 cases, 3 overviews, 1 update",
+    "plan": "passed: 45 bound documents",
+    "brand": "passed: all 15 new original covers have provenance",
+    "semanticReceipts": "valid; existing receipts unchanged",
+    "format": "all changed files pass Prettier; 166 previously unformatted tracked files under docs/reviews were not touched",
+    "publicDesktopAndMobileCiList": {
+      "sourceCommit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+      "scope": "the ten spec files named in .github/workflows/ci.yml, chromium and mobile-chromium",
+      "passed": 264,
+      "skippedReviewOnly": 30,
+      "failed": 0,
+      "flaky": 0
+    },
+    "publicDesktopAndMobileAllSpecs": {
+      "scope": "run in a throwaway local copy before the first commit; not repeated at cf60634",
+      "passed": 362,
+      "skipped": 34,
+      "failed": 76,
+      "failedAtBaseCommit": 76,
+      "newFailures": 0,
+      "note": "the 76 failures are identical at the base commit and all sit in spec files outside the CI list, mostly review-mode suites and counts still expecting 193 or 200 videos"
+    },
+    "previewArtifact": {
+      "schemaVersion": 1,
+      "artifactType": "public-ui-preview",
+      "deployable": false,
+      "clinicalApproval": false,
+      "commit": "cf6063468734e81ceb855923c06ca97b76ba5871",
+      "htmlPages": 292,
+      "publicVideoCount": 218,
+      "builtAt": "2026-11-28T23:49:24.705Z"
+    },
+    "furtherReadingLinks": "both sportsmedicine.tw article URLs returned HTTP 200 when checked at the earlier commit; the built pages for the five newly linked events were read and list the dislocation article first",
+    "dependencies": "unchanged package and lock",
+    "environmentAndService": "no new variables, service changes or database migrations",
+    "ownedPreviewPlayback": {
+      "record": "preview-playback.json",
+      "receipt": "playback/receipt.json",
+      "catalogVideos": 218,
+      "pathsWithAcceptedPlayedReceipt": 218,
+      "playedOnSecondAttempt": 5,
+      "registryStatus": "ready since cb578f1"
+    }
+  },
+  "workingTreeNote": "With uncommitted files this repository fails content:check, the public preview build and three follow-up unit tests by design. The figures above were run on the real commit with a clean tree.",
+  "notDone": [
+    "pull request",
+    "caption quality review",
+    "physician medical review",
+    "reader testing and teaching-material review"
+  ],
+  "earlierApplicationCommit": "7ded6541f907881a28da76b4042b79daf454b56d",
+  "changeSinceEarlierCommit": "five dislocation-related labral events now also link the SLAP article (owner instruction 2026-11-29); catalog, videos and event text unchanged",
+  "done": [
+    "push of content/shoulder-fifteen-20261129",
+    "Cloudflare Pages preview deployment (not production)",
+    "real playback of all 218 videos on the owned HTTPS preview",
+    "playback registry bound ready and release inputs bound at cb578f1 on owner authorization",
+    "production deployment 98dd9647 verified live; see docs/reviews/2026-11-29-release"
+  ]
+}

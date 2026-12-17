@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-authorized-source-checked",
+  "reviewedAt": "2026-11-29",
+  "timezone": "Asia/Taipei",
+  "actor": "project-owner-in-this-conversation",
+  "authorizationQuote": "都收，除了徐若熙，改成「骨壓力性損傷（BSI）」",
+  "scope": "the-twenty-prepared-elbow-event-records-and-catalog-integration",
+  "checker": "ai-coding-assistant-source-check",
+  "checkerIsPhysician": false,
+  "checkMethod": "每個事件的診斷、側別與日期逐一對照所列來源頁面；影片只核對公開資料，沒有播放。五支比賽畫面另看過公開的影片縮圖序列前段。",
+  "excludedByOwner": [
+    {
+      "name": "徐若熙",
+      "reason": "專案擁有者於同一對話指示不放；事件與其來源均未收錄。"
+    }
+  ],
+  "checkedEvents": [
+    {
+      "id": "shohei-ohtani-2023-right-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": "2023-08-23",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）撕裂；2023-09-19 接受手術，醫師聲明描述為修補損傷處並加強原位的韌帶，沒有稱為 Tommy John 手術",
+      "sourceAttribution": "MLB.com 報導，引用經紀人 Nez Balelo 與主刀醫師 Neal ElAttrache 的說明。",
+      "returnDate": null,
+      "followUp": "ElAttrache 醫師的聲明預期他在 2024 年開幕可以打擊、2025 年可以投打兼顧；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "MLB.com：大谷接受右肘手術",
+          "url": "https://www.mlb.com/news/shohei-ohtani-surgery-update",
+          "publishedAt": "2023-09-19",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "MLB.com：手術機率高，但不一定是 Tommy John",
+          "url": "https://www.mlb.com/news/shohei-ohtani-surgery-likely-but-may-not-be-tommy-john",
+          "publishedAt": "2023-09-05",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "bryce-harper-2022-right-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）撕裂；2022 年 4 月受傷，5 月接受高濃度血小板血漿（PRP）注射並改任指定打擊，2022-11-23 接受 Tommy John 手術",
+      "sourceAttribution": "MLB.com 報導，以及 ABC7 刊載的美聯社報導。",
+      "returnDate": null,
+      "followUp": "美聯社報導他在術後 160 天回到先發名單，對道奇擔任指定打擊；CBS Philadelphia 的賽前報導指出該場比賽在 2023-05-02。本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "MLB.com：Harper 接受 Tommy John 手術",
+          "url": "https://www.mlb.com/news/bryce-harper-tommy-john-surgery",
+          "publishedAt": "2022-11-24",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "ABC7（美聯社）：Harper 術後 160 天回到費城人",
+          "url": "https://abc7.com/post/bryce-harper-rejoins-phillies-160-days-after-tommy-john-surgery/13205844/",
+          "publishedAt": "2023-05-03",
+          "pageRead": true,
+          "readMethod": "fetch-tool-quoted-summary"
+        },
+        {
+          "title": "CBS Philadelphia：Harper 獲准回歸，預計對道奇擔任指定打擊",
+          "url": "https://www.cbsnews.com/philadelphia/news/bryce-harper-philadelphia-phillies-tommy-john-surgery-return-dodgers/",
+          "publishedAt": "2023-05-02",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "gerrit-cole-2025-right-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘傷勢；2025-03-11 由 Neal ElAttrache 醫師執行 Tommy John 手術，美聯社報導手術同時置入 internal brace",
+      "sourceAttribution": "洋基球團新聞稿，以及 theScore 刊載的美聯社報導。",
+      "returnDate": null,
+      "followUp": "美聯社 2025 年 5 月報導，Cole 沒有預估重返投手丘的日期，並表示一般復健約需 14 個月；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "洋基新聞稿：Gerrit Cole 傷勢更新",
+          "url": "https://www.mlb.com/press-release/press-release-update-on-rhp-gerrit-cole",
+          "publishedAt": "2025-03-10",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "theScore（美聯社）：Cole 的 Tommy John 手術包含 internal brace",
+          "url": "https://www.thescore.com/mlb/news/3281225",
+          "publishedAt": "2025-05-05",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "stephen-strasburg-2010-right-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": "2010-08-21",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘韌帶撕裂，總管形容為明顯撕裂；MLB.com 記載 2010-09-03 接受 Tommy John 手術",
+      "sourceAttribution": "CBS News 刊載的美聯社報導，引用國民總管 Mike Rizzo 說明。",
+      "returnDate": null,
+      "followUp": "MLB.com 記載手術日為 2010-09-03、回到大聯盟為 2011-09-06；本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "CBS News（美聯社）：Strasburg 可能需要 Tommy John 手術",
+          "url": "https://www.cbsnews.com/news/stephen-strasburg-likely-needs-major-surgery/",
+          "publishedAt": "2010-08-27",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "MLB.com：Tommy John 手術後回歸的代表案例",
+          "url": "https://www.mlb.com/news/top-10-tommy-john-surgery-success-stories-c295719048",
+          "publishedAt": null,
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "hyun-jin-ryu-2022-left-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "左肘尺側副韌帶（UCL）損傷，球團描述為長期累積的慢性損傷；CBS Sports 報導球團於 2022-06-18 表示已完成 Tommy John 手術",
+      "sourceAttribution": "MLB.com 與 CBS Sports 報導，引用藍鳥球團說明。",
+      "returnDate": null,
+      "followUp": "Korea Times 報導他於 2023-08-01 對金鶯回歸先發，2023-08-13 對小熊拿下回歸後首勝；本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "MLB.com：柳賢振將接受左肘手術，球季結束",
+          "url": "https://www.mlb.com/news/hyun-jin-ryu-to-have-season-ending-surgery",
+          "publishedAt": "2022-06-15",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Sports：柳賢振完成 Tommy John 手術，預估缺席 12 至 18 個月",
+          "url": "https://www.cbssports.com/mlb/news/blue-jays-lefty-hyun-jin-ryu-undergoes-successful-tommy-john-surgery-will-miss-next-12-18-months/",
+          "publishedAt": "2022-06-18",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "Korea Times：柳賢振拿下本季首勝",
+          "url": "https://www.koreatimes.co.kr/sports/20230814/blue-jays-ryu-hyun-jin-earns-1st-win-of-season",
+          "publishedAt": "2023-08-14",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "kenta-maeda-2021-right-elbow",
+      "theme": "ucl-surgery",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）損傷；2021-09-01 由 Keith Meister 醫師執行 Tommy John 手術，並加上 internal brace",
+      "sourceAttribution": "MLB.com 報導，引用雙城總教練 Rocco Baldelli 與棒球事務總裁 Derek Falvey 說明。",
+      "returnDate": null,
+      "followUp": "球團當時表示 internal brace 可能讓復健時程由一般的 12 至 16 個月縮短為 9 至 12 個月，但無法確定 2022 年能否回歸；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "MLB.com：前田健太 Tommy John 手術後的展望",
+          "url": "https://www.mlb.com/news/kenta-maeda-tommy-john-surgery-impact",
+          "publishedAt": "2021-09-02",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "spencer-strider-2024-right-elbow",
+      "theme": "ucl-internal-brace",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）損傷；2024-04-12 由 Keith Meister 醫師修補並加上 internal brace，本人說明韌帶內長出的骨碎片使韌帶失去穩定",
+      "sourceAttribution": "MLB.com 報導，引用勇士球團公告與 Strider 本人說明。",
+      "returnDate": null,
+      "followUp": "球團公告本季結束、沒有公布回歸時程；MLB.com 報導他可能在隔年球季初期回到投手丘。本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "MLB.com：Strider 接受 UCL 手術，本季結束",
+          "url": "https://www.mlb.com/news/spencer-strider-elbow-injury",
+          "publishedAt": "2024-04-13",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "MLB.com：Strider 說明骨碎片導致這次手術",
+          "url": "https://www.mlb.com/news/spencer-strider-reveals-details-of-elbow-injury",
+          "publishedAt": "2024-04-19",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "trevor-story-2023-right-elbow",
+      "theme": "ucl-internal-brace",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）internal brace 手術，2023-01-09 由 Keith Meister 醫師執行",
+      "sourceAttribution": "MLB.com 報導，引用紅襪球團公告。",
+      "returnDate": null,
+      "followUp": "CBS Sports 報導他缺席球隊開季的 112 場比賽，2023-08-08 自傷兵名單啟用並對皇家出賽；本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "MLB.com：Trevor Story 接受右肘手術",
+          "url": "https://www.mlb.com/news/trevor-story-has-right-elbow-surgery",
+          "publishedAt": "2023-01-11",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Sports：Story 缺席開季 112 場後回到紅襪先發",
+          "url": "https://www.cbssports.com/mlb/news/trevor-story-returns-to-red-sox-lineup-after-missing-teams-first-112-games-with-serious-elbow-injury/",
+          "publishedAt": "2023-08-08",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "masahiro-tanaka-2014-right-elbow",
+      "theme": "ucl-nonoperative",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）部分撕裂；三位醫師都沒有建議當下手術，採高濃度血小板血漿（PRP）注射與復健",
+      "sourceAttribution": "MLB.com 報導，引用洋基總管 Brian Cashman 說明。",
+      "returnDate": null,
+      "followUp": "MLB.com 報導他缺陣約 10 週後，於 2014-09-21 對藍鳥回到大聯盟先發，5 又 1/3 局失 1 分；本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "MLB.com：田中將大 UCL 部分撕裂，建議先復健",
+          "url": "https://www.mlb.com/news/tanaka-has-partial-ucl-tear-rehab-recommended/c-84063568",
+          "publishedAt": "2014-07-11",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "MLB.com：田中將大回歸先發，對藍鳥拿下勝投",
+          "url": "https://www.mlb.com/news/yanks-pitcher-masahiro-tanaka-victorious-in-return-to-hill-against-blue-jays/c-95736908",
+          "publishedAt": "2014-09-21",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "yu-darvish-2025-right-elbow",
+      "theme": "ucl-internal-brace",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）修補並加上 internal brace，同時修補屈肌腱；2025-10-29 由 Keith Meister 醫師執行",
+      "sourceAttribution": "MLB.com 報導，引用達比修有本人聲明。",
+      "returnDate": null,
+      "followUp": "MLB.com 報導預估缺席 12 至 15 個月、2026 球季不會出賽；本筆未核定回場。",
+      "sources": [
+        {
+          "title": "MLB.com：達比修有接受肘部手術，2026 球季缺席",
+          "url": "https://www.mlb.com/news/yu-darvish-elbow-surgery",
+          "publishedAt": "2025-11-04",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "brock-purdy-2023-right-elbow",
+      "theme": "ucl-internal-brace",
+      "eventDate": "2023-01-29",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）撕裂；2023-03-10 由 Keith Meister 醫師執行 internal brace 修補",
+      "sourceAttribution": "CBS San Francisco 報導，引用 49 人球團說明。",
+      "returnDate": null,
+      "followUp": "球團預估術後 3 個月開始投擲訓練，報導提到完整回歸一般約需 6 個月，約當 2023 年例行賽開季；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "CBS San Francisco：Brock Purdy 接受肘部手術",
+          "url": "https://www.cbsnews.com/sanfrancisco/news/49ers-quarterback-brock-purdy-undergoes-elbow-surgery/",
+          "publishedAt": "2023-03-10",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "paul-george-2021-right-elbow",
+      "theme": "ucl-nonoperative",
+      "eventDate": "2021-12-06",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘尺側副韌帶（UCL）撕裂；採休息處理，沒有手術",
+      "sourceAttribution": "NBA.com 刊載的美聯社報導，引用快艇球團公告。",
+      "returnDate": null,
+      "followUp": "ESPN 報導他自 2021-12-22 後沒有出賽，2022-03-29 對爵士回歸並拿下 34 分；本筆未另核定出賽紀錄。",
+      "sources": [
+        {
+          "title": "NBA.com（美聯社）：Paul George 右肘韌帶撕裂，最多缺陣一個月",
+          "url": "https://www.nba.com/news/clippers-paul-george-suffers-right-elbow-injury-will-miss-3-4-weeks",
+          "publishedAt": "2021-12-25",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "ESPN：Paul George 缺陣三個月後回歸",
+          "url": "https://www.espn.com/nba/story/_/id/33623010/sources-la-clippers-paul-george-expected-return-tuesday-three-month-absence",
+          "publishedAt": "2022-03-29",
+          "pageRead": true,
+          "readMethod": "fetch-tool-quoted-summary"
+        }
+      ]
+    },
+    {
+      "id": "rajon-rondo-2011-left-elbow",
+      "theme": "elbow-dislocation",
+      "eventDate": "2011-05-07",
+      "bodyPart": "肘部",
+      "reportedInjury": "左肘關節脫臼；在休息室復位後，同場第四節回到場上",
+      "sourceAttribution": "塞爾提克官網報導，以及 CBS Boston 刊載的美聯社報導。",
+      "returnDate": null,
+      "followUp": "塞爾提克官網報導他被帶回休息室復位後，於同場第四節回到場上；第 4 戰能否出賽在當時未定。本筆未另核定之後的出賽紀錄。",
+      "sources": [
+        {
+          "title": "Celtics 官網：Rondo 肘傷後回歸，塞爾提克第 3 戰擊敗熱火",
+          "url": "https://www.nba.com/celtics/news/sidebar/stringer050811-rondo-elbow-injury.html",
+          "publishedAt": "2011-05-08",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Boston（美聯社）：Rondo 肘關節脫臼後回到場上",
+          "url": "https://www.cbsnews.com/boston/news/rajon-rondo-dislocates-elbow-returns-to-game/",
+          "publishedAt": "2011-05-08",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "andrew-bogut-2010-right-elbow",
+      "theme": "elbow-dislocation",
+      "eventDate": "2010-04-03",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘脫臼、右手骨折與手腕扭傷；2010-04-05 接受右手骨折手術",
+      "sourceAttribution": "ESPN 與 Fox Sports 報導，引用公鹿球團說明。",
+      "returnDate": null,
+      "followUp": "Fox Sports 報導球團表示預計要 6 週後才能開始完整復健，等同本季結束；本筆未核定回場。",
+      "sources": [
+        {
+          "title": "ESPN：Bogut 手部骨折、肘關節脫臼，歸期未定",
+          "url": "https://www.espn.com/nba/news/story?id=5053689",
+          "publishedAt": "2010-04-03",
+          "pageRead": true,
+          "readMethod": "fetch-tool-quoted-summary"
+        },
+        {
+          "title": "Fox Sports：Bogut 接受手術，公鹿繼續拚季後賽",
+          "url": "https://www.foxsports.com/stories/nba/bogut-has-surgery-bucks-push-toward-playoffs",
+          "publishedAt": "2010-04-06",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "hugo-lloris-2019-elbow",
+      "theme": "elbow-dislocation",
+      "eventDate": "2019-10-05",
+      "bodyPart": "肘部",
+      "reportedInjury": "肘關節脫臼合併韌帶損傷；球團表示不需要手術",
+      "sourceAttribution": "熱刺球團公告，以及 Sky Sports 引述的球團後續聲明。",
+      "returnDate": null,
+      "followUp": "球團表示 2019 年底前不會恢復訓練；本筆未核定回場。",
+      "sources": [
+        {
+          "title": "Tottenham Hotspur：Hugo Lloris 傷勢更新",
+          "url": "https://www.tottenhamhotspur.com/news/2019/october/hugo-update/",
+          "publishedAt": "2019-10-05",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "Sky Sports：Lloris 肘關節脫臼，新年前無法復出",
+          "url": "https://www.skysports.com/football/news/11095/11830236/tottenhams-hugo-lloris-ruled-out-until-new-year-with-dislocated-elbow",
+          "publishedAt": "2019-10-07",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "giancarlo-stanton-2025-elbows",
+      "theme": "tendon",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "雙側手肘肌腱傷勢，本人表示兩側都屬嚴重；2025 年春訓期間接受高濃度血小板血漿（PRP）注射",
+      "sourceAttribution": "MLB.com 報導，引用 Stanton 本人與洋基總教練 Aaron Boone 說明。",
+      "returnDate": null,
+      "followUp": "球團表示他將在傷兵名單開季，總管 Brian Cashman 稱手術是最後手段；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "MLB.com：Stanton 說明手肘傷勢與後續",
+          "url": "https://www.mlb.com/news/giancarlo-stanton-elbow-injuries-update",
+          "publishedAt": "2025-03-08",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "MLB.com：Stanton 回到春訓營，將接受第三輪 PRP 注射",
+          "url": "https://www.mlb.com/news/giancarlo-stanton-to-receive-third-injection-for-injured-elbows",
+          "publishedAt": "2025-03-08",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "ben-roethlisberger-2019-right-elbow",
+      "theme": "tendon",
+      "eventDate": "2019-09-15",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘傷勢，2019-09-23 在洛杉磯手術；本人事後表示是五條屈肌腱中有三條撕裂",
+      "sourceAttribution": "鋼人球團聲明與 Sports Illustrated 報導；肌腱細節出自 Roethlisberger 本人在 2020 年 8 月的說明（NFL.com 報導）。",
+      "returnDate": null,
+      "followUp": "球團在術後聲明中表示預期他可以完全恢復，並於 2020 球季回到場上；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "Steelers：Tomlin 對 Roethlisberger 傷勢的聲明",
+          "url": "https://www.steelers.com/news/tomlin-statement-on-roethlisberger",
+          "publishedAt": "2019-09-16",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "Sports Illustrated：Roethlisberger 右肘手術順利完成",
+          "url": "https://www.si.com/nfl/2019/09/24/ben-roethlisberger-surgery-steelers-2020-return",
+          "publishedAt": "2019-09-24",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "NFL.com：Roethlisberger 稱這種肘傷在四分衛中是第一例",
+          "url": "https://www.nfl.com/news/ben-roethlisberger-elbow-injury-first-of-a-kind-for-qb",
+          "publishedAt": "2020-08-04",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "ray-lewis-2012-right-triceps",
+      "theme": "tendon",
+      "eventDate": "2012-10-14",
+      "bodyPart": "上臂與前臂",
+      "reportedInjury": "右肱三頭肌完全撕裂；報導指出手術預定在 2012-10-17 進行",
+      "sourceAttribution": "NFL.com 報導，引用烏鴉總教練 John Harbaugh 說明；側別依 CBS Baltimore 報導。",
+      "returnDate": null,
+      "followUp": "美聯社在 2013-01-05 的賽前報導指出，他缺陣 12 週後預定在隔日對小馬的季後賽出賽；本筆未核定實際出賽紀錄。",
+      "sources": [
+        {
+          "title": "NFL.com：Ray Lewis 肱三頭肌撕裂，本季結束",
+          "url": "https://www.nfl.com/news/ray-lewis-out-for-ravens-season-with-triceps-tear-0ap1000000080820",
+          "publishedAt": "2012-10-15",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Baltimore：Lewis 列入可指定回歸名單",
+          "url": "https://www.cbsnews.com/baltimore/news/ravens-lb-lewis-designated-to-return-suggs-back/",
+          "publishedAt": "2012-10-17",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Baltimore（美聯社）：Lewis 與烏鴉備戰對小馬之戰",
+          "url": "https://www.cbsnews.com/baltimore/news/lewis-ravens-prepare-for-last-ride-vs-colts/",
+          "publishedAt": "2013-01-05",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "neeraj-chopra-2019-right-elbow",
+      "theme": "bone",
+      "eventDate": null,
+      "bodyPart": "肘部",
+      "reportedInjury": "投擲側右肘接受關節鏡手術，取出關節內的骨碎片；由 Dinshaw Pardiwala 醫師在孟買執行",
+      "sourceAttribution": "ESPN 與 Business Standard（ANI 稿）報導，引用 Chopra 本人的公開貼文。",
+      "returnDate": null,
+      "followUp": "ESPN 報導預估恢復需要 3 至 4 個月，本人貼文表示要復健數月後才能恢復投擲；本筆未核定實際回場日。",
+      "sources": [
+        {
+          "title": "ESPN：Chopra 肘部手術後，世錦賽出賽成疑",
+          "url": "https://africa.espn.com/olympics/story/_/id/26662854/neeraj-chopra-doubtful-world-championships-elbow-surgery-putting-qualification-2020-tokyo-olympics-risk",
+          "publishedAt": "2019-05-03",
+          "pageRead": true,
+          "readMethod": "fetch-tool-quoted-summary"
+        },
+        {
+          "title": "Business Standard（ANI）：Neeraj Chopra 接受肘部手術",
+          "url": "https://www.business-standard.com/amp/article/news-ani/neeraj-chopra-undergoes-elbow-surgery-119050300382_1.html",
+          "publishedAt": "2019-05-03",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    },
+    {
+      "id": "joel-zumaya-2010-right-elbow",
+      "theme": "bone",
+      "eventDate": "2010-06-28",
+      "bodyPart": "肘部",
+      "reportedInjury": "右肘鷹嘴突（olecranon）無移位骨折，本季結束",
+      "sourceAttribution": "CBS Detroit 報導，引用老虎球團公告。",
+      "returnDate": null,
+      "followUp": "球團公告本季結束；本筆未核定回場。",
+      "sources": [
+        {
+          "title": "Fox Sports：Zumaya 投球後手肘發出聲響",
+          "url": "https://www.foxsports.com/stories/mlb/zumayas-elbow-goes-pop-after-pitch",
+          "publishedAt": "2010-06-28",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Detroit：Zumaya 鷹嘴突無移位骨折",
+          "url": "https://www.cbsnews.com/detroit/news/joel-zumaya-has-non-displaced-fracture-of-olecranon/",
+          "publishedAt": "2010-06-29",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        },
+        {
+          "title": "CBS Detroit：Zumaya 本季結束",
+          "url": "https://www.cbsnews.com/detroit/news/zumaya-out-for-the-season/",
+          "publishedAt": "2010-06-29",
+          "pageRead": true,
+          "readMethod": "direct-html"
+        }
+      ]
+    }
+  ],
+  "checkedEventContentSha256": "18300b32d84f8b12ca24ad4aa0e18488f48030c9ead07370aefa9aa4c36e4af1",
+  "hashMethod": "sha256 of JSON with sorted keys, no whitespace, UTF-8",
+  "doesNotAttest": [
+    "physician-medical-review",
+    "owner-line-by-line-event-review",
+    "video-full-content-review",
+    "caption-accuracy",
+    "owned-https-playback",
+    "other-learning-drafts",
+    "production-deployment"
+  ]
+}

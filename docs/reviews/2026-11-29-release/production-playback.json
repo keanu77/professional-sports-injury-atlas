@@ -1,0 +1,450 @@
+[
+  {
+    "url": "https://www.youtube.com/watch?v=2K1W60MS_eA",
+    "path": "/videos/fernando-tatis-jr-2021-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:00.458Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/2K1W60MS_eA?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.006425,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已開啟"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5PTXP0UdHpQ",
+    "path": "/videos/jung-hoo-lee-2024-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:05.683Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/5PTXP0UdHpQ?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.01698,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=BVM1vgZE52Y",
+    "path": "/videos/ja-morant-2024-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:10.750Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/BVM1vgZE52Y?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.008671,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=DtKN0EP8wRw",
+    "path": "/videos/jalen-johnson-2025-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:16.037Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/DtKN0EP8wRw?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.008164,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=eT3zsnf2O5U",
+    "path": "/videos/jude-bellingham-2025-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:21.668Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/eT3zsnf2O5U?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.015213,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=32_dE_nWRj4",
+    "path": "/videos/tj-dillashaw-2022-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:26.706Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/32_dE_nWRj4?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.004953,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=o5iKyRzpurk",
+    "path": "/videos/anthony-volpe-2025-left-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:31.832Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/o5iKyRzpurk?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.026395,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hyVA3dDckCY",
+    "path": "/videos/drew-brees-2005-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:37.971Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/hyVA3dDckCY?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.032775,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5fPZQrZwxOo",
+    "path": "/videos/kobe-bryant-2015-rotator-cuff/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:43.378Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/5fPZQrZwxOo?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.018783,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=iga4XRyd71Y",
+    "path": "/videos/trey-murphy-iii-2025-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:48.817Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/iga4XRyd71Y?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.018042,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "這部影片未提供字幕"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ZIZamcQEXRs",
+    "path": "/videos/paul-george-2019-shoulders/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:54.428Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/ZIZamcQEXRs?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.010198,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=KOHoIJ7FPYY",
+    "path": "/videos/derek-carr-2025-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:38:59.807Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/KOHoIJ7FPYY?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.014286,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=tU0l8TNwUyQ",
+    "path": "/videos/felix-bautista-2025-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:39:05.312Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/tU0l8TNwUyQ?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.012025,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已開啟"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=IPmzvzH2td0",
+    "path": "/videos/maria-sharapova-2008-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:39:10.794Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/IPmzvzH2td0?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.010771,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=FBHLxiK3wtM",
+    "path": "/videos/cam-newton-2019-right-shoulder/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:39:16.586Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/FBHLxiK3wtM?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.007597,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OYLixb3d7gA",
+    "path": "/videos/stephen-curry-2025-left-hamstring/",
+    "provider": "youtube",
+    "startSeconds": 0,
+    "origin": "https://injury.sportsmedicine.tw",
+    "sourceCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "sourceDirty": false,
+    "deploymentCommit": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "catalogDigest": "214940eea649dc6c3e74fa79cca3abcfc0558a6f24056c420ece23e6f1440b50",
+    "checkedAt": "2026-11-29T06:39:22.348Z",
+    "status": "played",
+    "telemetry": "POST /api/plays intercepted; media requests unmodified",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/OYLixb3d7gA?enablejsapi=1&origin=https%3A%2F%2Finjury.sportsmedicine.tw",
+    "before": {
+      "time": 0,
+      "paused": true,
+      "readyState": 0
+    },
+    "after": {
+      "time": 1.030103,
+      "paused": false,
+      "readyState": 4
+    },
+    "captionControls": [
+      "字幕/CC 已關閉"
+    ]
+  }
+]

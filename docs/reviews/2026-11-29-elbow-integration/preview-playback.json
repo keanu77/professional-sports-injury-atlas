@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "scope": "owned-https-preview-playback; registry not rebound, production not released",
+  "recordedAt": "2026-11-29T17:45:00Z",
+  "ownerInstructions": [
+    "都收，除了徐若熙，改成「骨壓力性損傷（BSI）」",
+    "commit、推送並部署預覽站"
+  ],
+  "sourceCommit": "53c45b72454b643de608f6deb22348e924c5ac26",
+  "preview": {
+    "project": "sports-injury-atlas",
+    "environment": "Preview",
+    "branch": "preview-elbow-20261129",
+    "deploymentId": "31d86961-02a2-4a07-b7a0-47a6f40fda1a",
+    "deploymentUrl": "https://31d86961.sports-injury-atlas.pages.dev",
+    "aliasUrl": "https://preview-elbow-20261129.sports-injury-atlas.pages.dev",
+    "uploadedAt": "2026-11-29T12:23:43Z",
+    "artifact": "artifacts/public-preview built by npm run build:public-preview at sourceCommit: 312 HTML pages, 238 videos, every page noindex, robots.txt disallows all, playback statistics disabled",
+    "addedToArtifact": "_headers only, written from PUBLIC_HEADERS in src/lib/ui/public-security-policy.ts and byte-identical to the _headers of the earlier shoulder preview, so the preview serves the production Content-Security-Policy",
+    "notInArtifact": "_redirects (removed-video redirects are written only by the release artifact checker)",
+    "versionJson": "53c45b72454b643de608f6deb22348e924c5ac26 on both preview URLs",
+    "responseChecks": "a video page returned 200 with the production Content-Security-Policy and x-robots-tag: noindex; the home page lists 238 distinct videos; the reworded cricket elbow page shows the bone stress injury term",
+    "tool": "wrangler 4.125.0, pages deploy from the repository root so the existing Functions and the preview D1 binding apply",
+    "firstAttempt": "the first deploy command at 2026-11-29T11:13Z stopped before uploading because the stored wrangler login had expired; nothing was deployed. It succeeded after the login refreshed."
+  },
+  "productionUnchanged": {
+    "url": "https://injury.sportsmedicine.tw",
+    "versionJson": "cb578f140570b3057935985c22adfbcf5a7ae0cc",
+    "deploymentId": "98dd9647-98e4-45c6-a251-38e58d747853",
+    "checkedAfterPlayback": true
+  },
+  "playback": {
+    "runner": "scripts/public-launch/verify-expansion-playback.mjs, default worklist (the whole public catalog), then --resume with one slug for each retry",
+    "browser": "Google Chrome, headless, through the Playwright chrome channel",
+    "origin": "https://31d86961.sports-injury-atlas.pages.dev",
+    "startedAt": "2026-11-29T12:24:28.542Z",
+    "finishedAt": "2026-11-29T12:37:50.625Z",
+    "catalogVideos": 238,
+    "attempts": 242,
+    "pathsWithAcceptedPlayedReceipt": 238,
+    "playedOnFirstAttempt": 234,
+    "playedOnSecondAttempt": 4,
+    "newBatchVideos": 20,
+    "newBatchPlayedOnFirstAttempt": 20,
+    "retried": [
+      {
+        "path": "/cases/kyrie-irving-ankle-sprain-2021/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T12:24:34.136Z",
+          "status": "unverified",
+          "error": "locator.getAttribute: Timeout 8000ms exceeded."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T12:37:38.976Z",
+          "status": "played"
+        }
+      },
+      {
+        "path": "/videos/grigor-dimitrov-2025-wimbledon-pectoral/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T12:30:41.455Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T12:37:42.715Z",
+          "status": "played"
+        }
+      },
+      {
+        "path": "/videos/missy-franklin-2016-shoulder/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T12:32:47.710Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T12:37:46.391Z",
+          "status": "played"
+        }
+      },
+      {
+        "path": "/videos/tony-hawk-2022-femur/",
+        "firstAttempt": {
+          "checkedAt": "2026-11-29T12:34:16.734Z",
+          "status": "unverified",
+          "error": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation."
+        },
+        "secondAttempt": {
+          "checkedAt": "2026-11-29T12:37:50.625Z",
+          "status": "played"
+        }
+      }
+    ],
+    "retryNote": "The four retried videos are from earlier batches. Three ended the first attempt with the player frame reloading before progress could be read, the pattern seen in the previous run. The fourth, a core case that requires captions, timed out waiting for the caption control on the first attempt and recorded captions enabled on the second. The same runner played each on the next attempt. Both attempts stay in the receipt; no status was edited by hand.",
+    "selectorRecheck": "a further full --resume run exited 0 without re-running any video and left the receipt file byte-identical",
+    "telemetry": "POST /api/plays intercepted by the runner; the preview build also has playback statistics disabled, so no play was recorded",
+    "captions": "5 of the 238 entries require captions and the runner recorded captions enabled for each; none of the 20 new videos requires captions; caption quality was not reviewed",
+    "whatPlayedMeans": "the embedded player started and its position advanced on this origin; nobody watched the content"
+  },
+  "registryBindingDraft": {
+    "appliedToRegistry": false,
+    "why": "the owner asked for a commit, a push and a preview deployment; production release has not been requested, so docs/reviews/current-playback.v1.json and src/data/public-launch.v1.json still bind the 218-video release cb578f1",
+    "sourceCommit": "53c45b72454b643de608f6deb22348e924c5ac26",
+    "inputTreeDigest": "5c64ffb79f215a36a2a0a8e168f58ca0652831f37fb4b6db189256d002f14029",
+    "catalogDigest": "5db4459950431a4984c46f8cfec88f19968a6ad2dcd890b63070aa4aec64040e",
+    "origin": "https://31d86961.sports-injury-atlas.pages.dev",
+    "receiptFiles": [
+      {
+        "path": "docs/reviews/2026-11-29-elbow-integration/playback/receipt.json",
+        "sha256": "22ae98b2396f27b4faa5d8cf978c4a6ade8f2e953fe08884effa693fffbb18f3"
+      }
+    ],
+    "evidenceWindow": "the release selector rejects receipts older than seven days, so the earliest of these stops counting at 2026-12-06T12:24:28Z"
+  },
+  "doesNotAttest": [
+    "physician-medical-review",
+    "video-full-content-review",
+    "caption-quality",
+    "production-release-approval"
+  ]
+}
