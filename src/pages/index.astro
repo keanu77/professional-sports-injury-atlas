@@ -1,5 +1,7 @@
 ---
 import { Picture } from "astro:assets";
+import nerveSubjects from "../data/videos/sports-nerve-topics.json";
+import { normalizeVideoSearch } from "../lib/videos/search";
 import heroImage from "../assets/hero/a-all-sport-burst-r2.png";
 import VideoDiscovery from "../components/atlas/VideoDiscovery.astro";
 import FollowLinks from "../components/layout/FollowLinks.astro";
@@ -81,7 +83,7 @@ const videoCount = featured.length + clips.length;
               </dd>
             </div>
             <div>
-              <dt>收錄影片</dt>
+              <dt>個案影片</dt>
               <dd>
                 <strong data-atlas-stat="videos">{videoCount}</strong><span
                   >支</span
@@ -103,6 +105,21 @@ const videoCount = featured.length + clips.length;
               isLaunchEnabled() && (
                 <a
                   class="home-video-secondary"
+                  href="/nerve-injuries/#learning-videos"
+                >
+                  神經傷害專題影片（
+                  {nerveSubjects.reduce(
+                    (sum, topic) => sum + topic.videos.length,
+                    0,
+                  )}{" "}
+                  支）
+                </a>
+              )
+            }
+            {
+              isLaunchEnabled() && (
+                <a
+                  class="home-video-secondary"
                   href="/video-types/injury-moment/"
                 >
                   看受傷瞬間 <span aria-hidden="true">↗</span>
@@ -115,6 +132,30 @@ const videoCount = featured.length + clips.length;
     </div>
   </header>
   <VideoDiscovery featured={featured} clips={clips} priorityFirst={false}>
+    {
+      isLaunchEnabled() && (
+        <aside hidden data-nerve-search aria-label="相關神經傷害專題">
+          <strong>相關神經傷害專題</strong>
+          <ul>
+            {nerveSubjects.map((topic) => (
+              <li
+                hidden
+                data-nerve-keywords={normalizeVideoSearch(
+                  [
+                    topic.title,
+                    topic.terms,
+                    topic.note,
+                    ...topic.videos.map((video) => video.label),
+                  ].join(" "),
+                )}
+              >
+                <a href={`/nerve-injuries/#${topic.id}`}>{topic.title}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
     {
       isLaunchEnabled() && (
         <section class="home-categories" data-home-categories>

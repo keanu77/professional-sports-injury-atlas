@@ -7,6 +7,7 @@ import {
 } from "../../src/lib/videos/expansion";
 import * as categories from "../../src/lib/videos/nerve-categories";
 import { videosByBodyPart } from "../../src/lib/videos/body-parts";
+import nerveTopics from "../../src/data/videos/sports-nerve-topics.json";
 
 const source = (path: string) => readFileSync(path, "utf8");
 
@@ -76,12 +77,42 @@ describe("combined nerve navigation", () => {
     expect(home).toMatch(
       /<BodyPartNav\s+parts=\{bodyParts\}\s+nerveCount=\{nerveGroup.count\}/,
     );
-    expect(home).not.toMatch(/nerve-topics|神經傷害專題|videosByNerveCategory/);
+    expect(home).not.toMatch(
+      /<section[^>]*id="nerve-topics"|videosByNerveCategory/,
+    );
+    expect(home).toContain('href="/nerve-injuries/#learning-videos"');
+    expect(home).toContain("data-nerve-keywords");
     expect(home).toContain(
       "const videoCount = featured.length + clips.length;",
     );
     const part = source("src/pages/body-parts/[part].astro");
     expect(part).toContain("nerveCount={nerveCount}");
+  });
+
+  it("keeps source videos unique and links existing athlete cases by their public slugs", () => {
+    const ids = nerveTopics.map((topic) => topic.id);
+    const videos = nerveTopics.flatMap((topic) => topic.videos);
+    const urls = videos.map((video) => video.url);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(
+      videos.every(
+        (video) =>
+          video.kind && video.label && video.url.startsWith("https://"),
+      ),
+    ).toBe(true);
+    const publicCases = allObservationClips.map(
+      (clip) => `/videos/${clip.slug}/`,
+    );
+    const caseLinks = nerveTopics
+      .flatMap((topic) => topic.references)
+      .filter((link) => link.url.startsWith("/"));
+    expect(caseLinks).toHaveLength(5);
+    for (const link of caseLinks) expect(publicCases).toContain(link.url);
+    for (const url of urls)
+      expect(allObservationClips.some((clip) => clip.videoUrl === url)).toBe(
+        false,
+      );
   });
 
   it("gates the combined route while retaining legacy medical subtype routes", () => {

@@ -85,7 +85,7 @@ export function validateCatalogReturn(value: unknown): string | null {
   )
     return null;
   const path = value.split(/[?#]/u, 1)[0]!;
-  if (!CATALOG_RETURN_PATHS.has(path)) return null;
+  if (!CATALOG_RETURN_PATHS.has(path.replace(/^\/en(?=\/)/u, ""))) return null;
   try {
     const url = new URL(value, "https://catalog.invalid");
     if (url.origin !== "https://catalog.invalid" || url.pathname !== path)
@@ -97,13 +97,14 @@ export function validateCatalogReturn(value: unknown): string | null {
 }
 
 const isDetailPath = (path: string): boolean =>
-  /^\/(?:cases|videos)\/[a-z0-9-]+\/$/u.test(path);
+  /^\/(?:en\/)?(?:cases|videos)\/[a-z0-9-]+\/$/u.test(path);
 
 /** Destination binding prevents an unrelated detail visit reusing old filters. */
 export function rememberCatalogReturn(url: URL, detailPath: string): void {
   if (!isDetailPath(detailPath)) return;
   const href = validateCatalogReturn(`${url.pathname}${url.search}`);
-  if (!href) return;
+  if (!href || href.startsWith("/en/") !== detailPath.startsWith("/en/"))
+    return;
   try {
     window.sessionStorage.setItem(
       CATALOG_RETURN_KEY,
@@ -128,7 +129,10 @@ export function readCatalogReturn(detailPath: string): string | null {
       !("href" in saved)
     )
       return null;
-    return validateCatalogReturn(saved.href);
+    const href = validateCatalogReturn(saved.href);
+    return href && href.startsWith("/en/") === detailPath.startsWith("/en/")
+      ? href
+      : null;
   } catch {
     return null;
   }

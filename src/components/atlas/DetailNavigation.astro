@@ -25,6 +25,7 @@ const { title, category } = Astro.props;
   </nav>
 </div>
 <script>
+  import { uiText } from "../../scripts/page-language";
   import { readCatalogReturn } from "../../lib/ui/catalog-return";
   const returnHref = readCatalogReturn(window.location.pathname);
   if (returnHref) {
@@ -32,7 +33,10 @@ const { title, category } = Astro.props;
       "[data-catalog-return]",
     )) {
       link.href = returnHref;
-      link.textContent = "← 回到剛才的影片列表";
+      link.textContent = uiText(
+        "← 回到剛才的影片列表",
+        "← Back to the previous video list",
+      );
     }
   }
 </script>

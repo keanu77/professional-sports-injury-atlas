@@ -1,0 +1,438 @@
+[
+  {
+    "id": "throwing-elbow",
+    "group": "上肢",
+    "title": "投擲肘的尺神經症狀",
+    "terms": "肘隧道症候群 cubital tunnel ulnar nerve baseball 棒球 鉛球",
+    "note": "17 歲投手在投球時右肘內側疼痛、小指和無名指麻木，檢查顯示尺神經在屈肘時不穩定。手術影片示範減壓及轉位。",
+    "videos": [
+      {
+        "label": "高中投手的尺神經減壓與轉位（2024）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11969497/",
+        "kind": "運動員手術"
+      }
+    ],
+    "references": [
+      {
+        "label": "Ryan Crouser 投擲肘訪談",
+        "url": "/videos/ryan-crouser-2024-ulnar-nerve/"
+      },
+      {
+        "label": "Zack Kelly 投球後退場",
+        "url": "/videos/zack-kelly-2023-ulnar-nerve/"
+      }
+    ]
+  },
+  {
+    "id": "handlebar-palsy",
+    "group": "上肢",
+    "title": "自行車把手麻痺與 Guyon 管",
+    "terms": "Guyon’s canal handlebar palsy 尺神經 手腕 單車 公路車",
+    "note": "騎士 Ramsay Rides 回顧長時間室內騎乘後出現的手部症狀。Guyon 管卡壓為本人說法。",
+    "videos": [
+      {
+        "label": "Ramsay Rides 談騎乘後的手部症狀",
+        "url": "https://www.youtube.com/watch?v=-XuYtyVrXXM",
+        "kind": "騎士自述"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "carpal-tunnel",
+    "group": "上肢",
+    "title": "登山車騎士與腕隧道症候群",
+    "terms": "carpal tunnel syndrome CTS 正中神經 自行車",
+    "note": "影片介紹騎士的手部症狀及換車後的經驗。另附愛荷華大學醫院的獨立騎士病例。",
+    "videos": [
+      {
+        "label": "登山車騎士的腕隧道症狀",
+        "url": "https://www.youtube.com/watch?v=HN76WA2eT3E",
+        "kind": "騎乘案例介紹"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：腕隧道症候群患者恢復騎車（2019）",
+        "url": "https://uihc.org/patient-story/after-quick-diagnosis-and-treatment-carpal-tunnel-syndrome-christopher-riding-his"
+      }
+    ]
+  },
+  {
+    "id": "posterior-interosseous",
+    "group": "上肢",
+    "title": "後骨間神經症候群與伸指無力",
+    "terms": "posterior interosseous PIN entrapment tennis 網球",
+    "note": "Betsy Grunch 醫師以病例說明伸指無力。延伸閱讀是另一位網球選手的後骨間神經麻痺病例。",
+    "videos": [
+      {
+        "label": "後骨間神經症候群病例",
+        "url": "https://www.youtube.com/watch?v=-jF0xgu5dA8",
+        "kind": "臨床病例"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：網球選手後骨間神經麻痺（2014）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25104896/"
+      }
+    ]
+  },
+  {
+    "id": "wartenberg",
+    "group": "上肢",
+    "title": "淺橈神經卡壓與 Wartenberg 症候群",
+    "terms": "superficial radial nerve cheiralgia paresthetica",
+    "note": "骨科醫師以遠端前臂的解剖位置解釋淺橈神經卡壓與感覺症狀。",
+    "videos": [
+      {
+        "label": "Nabil Ebraheim 醫師的淺橈神經教學",
+        "url": "https://www.youtube.com/watch?v=0ztSkoDvZQE",
+        "kind": "解剖教學"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "suprascapular",
+    "group": "上肢",
+    "title": "肩胛上神經病變",
+    "terms": "suprascapular neuropathy volleyball 排球 棘下肌",
+    "note": "影片用手術畫面與動畫解釋肩胛上神經減壓。另附一位職業排球選手出現棘下肌萎縮的影像病例。",
+    "videos": [
+      {
+        "label": "肩胛上神經關節鏡減壓",
+        "url": "https://www.youtube.com/watch?v=8WhTCInzuNY",
+        "kind": "手術教學"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：職業排球選手的棘下肌萎縮（2021）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8264810/"
+      }
+    ]
+  },
+  {
+    "id": "quadrilateral-space",
+    "group": "上肢",
+    "title": "排球選手的四邊孔症候群",
+    "terms": "quadrilateral quadrangular space syndrome axillary nerve 腋神經 排球 volleyball",
+    "note": "21 歲排球選手有右肩疼痛、右臂無力及三角肌萎縮。影片呈現術中鬆解壓迫腋神經的纖維帶。",
+    "videos": [
+      {
+        "label": "排球選手的腋神經減壓（2026）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13121903/",
+        "kind": "運動員手術"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "medial-winging",
+    "group": "上肢",
+    "title": "重量訓練後的內側翼狀肩胛",
+    "terms": "long thoracic nerve medial scapular winging 長胸神經 重訓 健身",
+    "note": "過頭重量訓練後發生長胸神經損傷。可觀察患者推牆時肩胛骨內側緣突出的情形，並與下方排球選手副神經麻痺的動作比較。",
+    "videos": [
+      {
+        "label": "推牆時的內側翼狀肩胛",
+        "url": "https://www.youtube.com/watch?v=R5_t7NpcMZ4",
+        "kind": "運動傷後動作"
+      }
+    ],
+    "references": [
+      {
+        "label": "病例原文（2017）",
+        "url": "https://www.degruyterbrill.com/document/doi/10.7556/jaoa.2017.025/html"
+      }
+    ]
+  },
+  {
+    "id": "stinger-and-avulsion",
+    "group": "上肢",
+    "title": "短暫 stinger 與臂神經叢撕脫傷",
+    "terms": "burner brachial plexus cervical nerve root avulsion 頸神經根撕脫 美式足球 橄欖球 DeForest Buckner Rob Horne",
+    "note": "Buckner 談比賽中的短暫 stinger。神經根撕脫的 MRI 教學與 Rob Horne 的重度臂神經叢損傷訪談可分別對照；Horne 受損的個別神經根層級待確認。",
+    "videos": [
+      {
+        "label": "DeForest Buckner 談 stinger",
+        "url": "https://www.youtube.com/watch?v=MJ_aGilGdSo",
+        "kind": "選手訪談"
+      },
+      {
+        "label": "頸神經根撕脫的 MRI 判讀",
+        "url": "https://www.youtube.com/watch?v=dfN61OImUy4",
+        "kind": "影像教學"
+      }
+    ],
+    "references": [
+      {
+        "label": "Rob Horne 臂神經叢撕脫傷訪談",
+        "url": "/videos/rob-horne-2018-brachial-plexus/"
+      }
+    ]
+  },
+  {
+    "id": "foot-drop",
+    "group": "下肢與骨盆",
+    "title": "腓神經損傷與垂足",
+    "terms": "common fibular peroneal nerve palsy foot drop 腓總神經 美式足球 Jaylon Smith",
+    "note": "Jaylon Smith 在 Fiesta Bowl 左膝受傷，球隊記載腓神經損傷後出現垂足並使用支具。",
+    "videos": [],
+    "references": [
+      {
+        "label": "Jaylon Smith 的傷後訪談與復健影片",
+        "url": "/videos/jaylon-smith-2016-peroneal-nerve/"
+      },
+      {
+        "label": "Dallas Cowboys 的垂足紀錄（2018）",
+        "url": "https://www.dallascowboys.com/news/7-expectations-for-jaylon-smith-in-year-2"
+      }
+    ]
+  },
+  {
+    "id": "tarsal-tunnel",
+    "group": "下肢與骨盆",
+    "title": "脛神經與跗骨隧道症候群",
+    "terms": "tibial nerve tarsal tunnel syndrome 跗管",
+    "note": "Stanford 醫師透過美國運動醫學會的病例簡報，介紹跗骨隧道症候群的超音波評估。",
+    "videos": [
+      {
+        "label": "AMSSM 跗骨隧道超音波病例（2023）",
+        "url": "https://www.youtube.com/watch?v=l3Tvhidpq3s",
+        "kind": "運動醫學病例"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "plantar-nerves",
+    "group": "下肢與骨盆",
+    "title": "內、外側足底神經病變",
+    "terms": "medial lateral plantar nerves neuropathy jogger foot 跑者 跑步",
+    "note": "第一支介紹內側足底神經卡壓與肌肉失神經變化。第二支示範如何分別找到內、外側足底神經。",
+    "videos": [
+      {
+        "label": "Jogger’s foot 影像教學",
+        "url": "https://www.youtube.com/watch?v=v2Id4iOP__c",
+        "kind": "影像教學"
+      },
+      {
+        "label": "內、外側足底神經超音波定位",
+        "url": "https://www.youtube.com/watch?v=QaOOo-JX_SI",
+        "kind": "超音波示範"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "baxter",
+    "group": "下肢與骨盆",
+    "title": "Baxter 神經卡壓與足跟痛",
+    "terms": "inferior calcaneal nerve Baxter 下跟骨神經 外側足底神經第一分支",
+    "note": "Rajendra Sahoo 醫師逐步示範下跟骨神經的超音波定位，可與外側足底神經主幹的走向對照。",
+    "videos": [
+      {
+        "label": "Baxter 神經超音波定位（2023）",
+        "url": "https://radedasia.com/ultrasound-ankle-foot-baxters-nerve-inferior-calcaneal-nerve-entrapment-radiology-how-to-find-it-rajendra-sahoo/",
+        "kind": "超音波示範"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "sural",
+    "group": "下肢與骨盆",
+    "title": "跟骨骨折術後的腓腸神經卡壓",
+    "terms": "sural neuropathy nerve heel",
+    "note": "患者超音波顯示腓腸神經與周圍術後疤痕的關係，供足踝受傷後持續疼痛的鑑別教學。",
+    "videos": [
+      {
+        "label": "腓腸神經卡壓的患者超音波（2025）",
+        "url": "https://www.youtube.com/watch?v=hJY45mDTiQc",
+        "kind": "影像病例"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "infrapatellar",
+    "group": "下肢與骨盆",
+    "title": "膝前痛與隱神經髕下分支",
+    "terms": "saphenous neuropathy infrapatellar branch 膝蓋",
+    "note": "運動醫學病例影片以膝痛為起點，討論隱神經髕下分支卡壓。延伸閱讀提供另一例的超音波評估。",
+    "videos": [
+      {
+        "label": "隱神經髕下分支卡壓病例",
+        "url": "https://www.youtube.com/watch?v=W6kt0kGWYEU",
+        "kind": "臨床病例"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：髕下分支卡壓與前膝痛（2025）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12558126/"
+      }
+    ]
+  },
+  {
+    "id": "meralgia",
+    "group": "下肢與骨盆",
+    "title": "股外側皮神經與感覺異常性股痛",
+    "terms": "lateral femoral cutaneous nerve LFCN meralgia paresthetica 棒球 投手",
+    "note": "患者描述大腿前外側麻木，醫師據此說明感覺分布。可搭配另一位棒球投手的病例閱讀。",
+    "videos": [
+      {
+        "label": "大腿前外側麻木患者的臨床表現",
+        "url": "https://www.youtube.com/watch?v=blscaWI00jM",
+        "kind": "臨床病例"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：棒球投手病例（2008）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18509710/"
+      }
+    ]
+  },
+  {
+    "id": "sciatic",
+    "group": "下肢與骨盆",
+    "title": "深臀症候群與腿後肌相關坐骨神經病變",
+    "terms": "sciatic nerve deep gluteal syndrome hamstring 臀深症候群 腿後肌群",
+    "note": "兩支手術影片分別呈現深臀區神經減壓與近端腿後肌腱修補時的神經鬆解。田徑選手 Zoey Clark 自述的 L5/S1 椎間盤症狀供鑑別。",
+    "videos": [
+      {
+        "label": "深臀症候群的內視鏡減壓（2024）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11411350/",
+        "kind": "手術教學"
+      },
+      {
+        "label": "近端腿後肌腱修補與坐骨神經鬆解（2022）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9134099/",
+        "kind": "手術教學"
+      }
+    ],
+    "references": [
+      {
+        "label": "腿後肌慢性撕裂後的神經壓迫病例（2023）",
+        "url": "https://www.mdpi.com/2075-1729/13/8/1762"
+      },
+      {
+        "label": "Zoey Clark 的腰椎相關症狀紀錄片",
+        "url": "/videos/zoey-clark-2023-disc-nerve/"
+      }
+    ]
+  },
+  {
+    "id": "pudendal",
+    "group": "下肢與骨盆",
+    "title": "自行車騎乘與陰部神經痛",
+    "terms": "pudendal neuropathy cycling cyclist saddle 鐵人三項 單車",
+    "note": "骨盆健康物理治療師說明騎乘時坐墊壓力與陰部神經的關係。另有鐵人三項選手的病例可供對照。",
+    "videos": [
+      {
+        "label": "自行車騎士的陰部神經痛（2022）",
+        "url": "https://www.youtube.com/watch?v=cyAyTI0QiFg",
+        "kind": "運動傷害教學"
+      }
+    ],
+    "references": [
+      {
+        "label": "鐵人三項選手病例（2010）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21120020/"
+      }
+    ]
+  },
+  {
+    "id": "accessory",
+    "group": "鑑別診斷與分級",
+    "title": "排球傷後的副神經麻痺",
+    "terms": "spinal accessory nerve lateral scapular winging 外側翼狀肩胛 volleyball",
+    "note": "19 歲排球選手右肩無力。可觀察抬臂時肩胛與軀幹如何代償。原始病例診斷為副神經麻痺，神經是否完全斷裂待確認。",
+    "videos": [
+      {
+        "label": "排球選手的肩胛動作（2022）",
+        "url": "https://www.youtube.com/watch?v=4dmIjm8x_4s",
+        "kind": "運動傷後動作"
+      }
+    ],
+    "references": [
+      {
+        "label": "病例原文（2022）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9142255/"
+      }
+    ]
+  },
+  {
+    "id": "morton",
+    "group": "鑑別診斷與分級",
+    "title": "趾間神經與 Morton 神經瘤",
+    "terms": "interdigital nerve Morton neuroma Mulder 前足",
+    "note": "動態超音波顯示擠壓前足時病灶的位置變化，可用來辨認 Mulder 徵象。",
+    "videos": [
+      {
+        "label": "Morton 神經瘤的動態超音波",
+        "url": "https://www.youtube.com/watch?v=pPKMCsWF-l0",
+        "kind": "超音波示範"
+      }
+    ],
+    "references": []
+  },
+  {
+    "id": "superficial-fibular",
+    "group": "鑑別診斷與分級",
+    "title": "淺腓神經的外傷性神經瘤",
+    "terms": "superficial fibular peroneal nerve traumatic neuroma 棒球",
+    "note": "華盛頓大學影片取自足部手術後患者，呈現淺腓神經與腓腸神經瘤轉位。另附 16 歲棒球選手筋膜切開術後發生淺腓神經瘤的影像病例。",
+    "videos": [
+      {
+        "label": "淺腓神經與腓腸神經瘤轉位術",
+        "url": "https://www.youtube.com/watch?v=0IPusDW-9do",
+        "kind": "手術病例"
+      }
+    ],
+    "references": [
+      {
+        "label": "另例：棒球選手術後神經瘤（2023）",
+        "url": "https://www.mdpi.com/1648-9144/59/3/466"
+      }
+    ]
+  },
+  {
+    "id": "deep-fibular",
+    "group": "鑑別診斷與分級",
+    "title": "深腓神經的超音波外觀",
+    "terms": "deep fibular peroneal nerve 無症狀 增厚",
+    "note": "影片示範前踝掃描。另附無症狀受試者足背神經增厚的研究圖像，供判讀運動員超音波時參考。",
+    "videos": [
+      {
+        "label": "前踝深腓神經定位（2024）",
+        "url": "https://www.youtube.com/watch?v=nSaEZ7ofXiY",
+        "kind": "超音波示範"
+      }
+    ],
+    "references": [
+      {
+        "label": "無症狀受試者的足背神經影像研究（2026）",
+        "url": "https://www.mdpi.com/2075-4418/16/2/303"
+      }
+    ]
+  },
+  {
+    "id": "trauma-grades",
+    "group": "鑑別診斷與分級",
+    "title": "外傷性周邊神經損傷分級",
+    "terms": "Seddon Sunderland neurapraxia axonotmesis neurotmesis 神經失用 軸突斷傷 神經斷傷",
+    "note": "手外科教學比較 Seddon 三類與 Sunderland I 至 V 級的組織損傷範圍。個別運動員的分級需要臨床或檢查資料支持。",
+    "videos": [
+      {
+        "label": "Seddon 與 Sunderland 分類",
+        "url": "https://www.youtube.com/watch?v=iYf7u4NCfes",
+        "kind": "分級教學"
+      }
+    ],
+    "references": []
+  }
+]

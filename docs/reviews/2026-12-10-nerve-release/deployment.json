@@ -1,0 +1,16 @@
+{
+  "commit": "df939c1b09e24290b15e39c348f206fa0f608a8e",
+  "origin": "https://injury.sportsmedicine.tw",
+  "deployment": "https://f9a1b484.sports-injury-atlas.pages.dev",
+  "htmlPages": 311,
+  "verifiedPlayback": 204,
+  "pendingPositions": 34,
+  "securityAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  }
+}

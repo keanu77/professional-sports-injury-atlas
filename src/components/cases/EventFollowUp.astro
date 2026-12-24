@@ -7,10 +7,18 @@ import {
 } from "../../lib/videos/event-updates";
 import { externalUrlPresentationFor } from "../../lib/rights/nba-link-policy";
 import ReportSourceRefs from "./ReportSourceRefs.astro";
+import archive from "../../data/videos/return-reports-20261103.json";
+
+interface ReturnReport {
+  summary: string;
+  sources: { title: string; url: string; date: string }[];
+}
+const reports: Record<string, ReturnReport> = archive;
 interface Props {
   update: EventUpdate;
 }
 const { update } = Astro.props;
+const report = reports[update.slug];
 const days = returnDays(update);
 const milestone = classifyReturnMilestone(update);
 const multipleInjuries = milestone === "跨兩次傷害後出賽";
@@ -22,6 +30,50 @@ const multipleInjuries = milestone === "跨兩次傷害後出賽";
   data-actual-return
 >
   <h2>傷勢與後續</h2>
+  {
+    report && (
+      <section
+        class="return-report"
+        data-return-report={update.slug}
+        aria-labelledby={`return-report-${update.slug}`}
+      >
+        <h3 id={`return-report-${update.slug}`}>回歸與賽後表現</h3>
+        <p class="event-note">
+          消息截至 <time datetime="2026-11-03">2026 年 11 月 3 日</time>
+        </p>
+        <p>{report.summary}</p>
+        {report.sources.length > 0 && (
+          <details>
+            <summary>查看賽事紀錄與報導（{report.sources.length}）</summary>
+            <ul>
+              {report.sources.map((source) => (
+                <li>
+                  {externalUrlPresentationFor(source.url) ===
+                  "clickable-link" ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.title}
+                    </a>
+                  ) : (
+                    <>
+                      {source.title}
+                      <span class="citation-url">{source.url}</span>
+                    </>
+                  )}
+                  {" · "}
+                  {source.date}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
+    )
+  }
+  <h3>原事件紀錄</h3>
   <p class="event-note" data-event-as-of>
     資訊截至 <time datetime={update.checkedAt}>{update.checkedAt}</time
     >；內容整理日不等於影片播放查核日。
@@ -176,6 +228,13 @@ const multipleInjuries = milestone === "跨兩次傷害後出賽";
   }
   p {
     margin: 0.65rem 0;
+  }
+  .return-report {
+    border-block-end: 1px solid var(--hairline);
+    padding-block-end: 0.75rem;
+  }
+  .return-report h3 {
+    margin-block-start: 0;
   }
   .return-days strong {
     color: var(--color-brand-primary-hover);

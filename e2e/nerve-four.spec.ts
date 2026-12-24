@@ -138,6 +138,7 @@ test("one nerve entry opens all four cases and preserves anatomical navigation",
   }
   for (const part of anatomicalLinks) {
     await page.goto(part.href!);
+    await page.getByText("切換部位", { exact: true }).click();
     await expect(
       nav.getByRole("link", { name: "神經損傷 4 支影片" }),
     ).toBeVisible();

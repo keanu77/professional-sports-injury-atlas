@@ -1,3 +1,4 @@
+import { syncLanguageSwitch, uiText } from "./page-language";
 /**
  * Client-side site chrome: manual theme toggle, font-scale controls, the
  * mobile navigation disclosure (aria-expanded, Escape close with focus
@@ -86,11 +87,14 @@ function initFontScaleControls(root: Document): void {
     if (status !== null) {
       const limit =
         scale >= MAX_FONT_SCALE
-          ? "，已達最大字級"
+          ? uiText("，已達最大字級", ", maximum size")
           : scale <= MIN_FONT_SCALE
-            ? "，已達最小字級"
+            ? uiText("，已達最小字級", ", minimum size")
             : "";
-      status.textContent = `目前字級 ${Number((scale * 100).toFixed(1))}%${limit}。`;
+      status.textContent = uiText(
+        `目前字級 ${Number((scale * 100).toFixed(1))}%${limit}。`,
+        `Text size: ${Number((scale * 100).toFixed(1))}%${limit}.`,
+      );
     }
   };
   syncControls(currentScale());
@@ -205,6 +209,9 @@ function initStickyHeader(root: Document): void {
 
 /** Wires theme, type scale, navigation, sticky chrome, and skip-link behavior. */
 export function initSiteChrome(root: Document = document): void {
+  syncLanguageSwitch();
+  window.addEventListener("popstate", syncLanguageSwitch);
+  window.addEventListener("hashchange", syncLanguageSwitch);
   initThemeToggle(root);
   initFontScaleControls(root);
   initMobileNav(root);

@@ -1,3 +1,4 @@
+import { isEnglishPage, uiText } from "./page-language";
 /** Click-to-load playback with local covers, retryable errors and announced status. */
 
 import {
@@ -74,13 +75,18 @@ function setupEmbed(root: HTMLElement): void {
     facade.hidden = false;
     if (failureNote !== null) failureNote.hidden = false;
     if (status !== null)
-      status.textContent =
-        "播放器載入或播放失敗。可重新載入，或使用下方原始影片連結。";
+      status.textContent = uiText(
+        "播放器載入或播放失敗。可重新載入，或使用下方原始影片連結。",
+        "The video could not play. Reload the player or use the original video link below.",
+      );
     button.setAttribute(
       "aria-label",
       root.dataset.videoProvider === "mlb"
-        ? "重新開啟 MLB 官方影片播放器框架"
-        : "重新載入 YouTube 播放器",
+        ? uiText(
+            "重新開啟 MLB 官方影片播放器框架",
+            "Reopen the official MLB player",
+          )
+        : uiText("重新載入 YouTube 播放器", "Reload the YouTube player"),
     );
     if (restoreFocus) button.focus();
   };
@@ -116,20 +122,26 @@ function setupEmbed(root: HTMLElement): void {
     if (status !== null)
       status.textContent =
         provider === "mlb"
-          ? "正在開啟 MLB 官方影片播放器框架…"
-          : "正在載入 YouTube 播放器…";
+          ? uiText(
+              "正在開啟 MLB 官方影片播放器框架…",
+              "Opening the official MLB player…",
+            )
+          : uiText("正在載入 YouTube 播放器…", "Loading the YouTube player…");
     if (failureNote !== null) failureNote.hidden = true;
 
     const iframe = document.createElement("iframe");
     activeIframe = iframe;
     const start = Number(root.dataset.videoStart ?? 0);
-    if (provider === "youtube" && Number.isSafeInteger(start) && start > 0) {
+    if (provider === "youtube") {
       const url = new URL(embedSrc);
-      url.searchParams.set("start", String(start));
+      if (Number.isSafeInteger(start) && start > 0)
+        url.searchParams.set("start", String(start));
+      if (isEnglishPage()) url.searchParams.set("hl", "en");
       embedSrc = url.href;
     }
     iframe.src = embedSrc;
-    iframe.title = root.dataset.videoTitle ?? "案例影片播放器";
+    iframe.title =
+      root.dataset.videoTitle ?? uiText("案例影片播放器", "Case video player");
     iframe.loading = "lazy";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "encrypted-media; picture-in-picture; fullscreen";
@@ -146,8 +158,10 @@ function setupEmbed(root: HTMLElement): void {
       controller.state = "requested";
       root.dataset.videoState = "requested";
       if (status !== null)
-        status.textContent =
-          "已開啟 MLB 官方影片播放器框架；若無法播放，請使用下方原始影片連結。";
+        status.textContent = uiText(
+          "已開啟 MLB 官方影片播放器框架；若無法播放，請使用下方原始影片連結。",
+          "The MLB player is open. If playback is unavailable, use the original video link below.",
+        );
       return;
     }
 
@@ -169,7 +183,11 @@ function setupEmbed(root: HTMLElement): void {
         if (activeIframe !== iframe) return;
         controller.state = "ready";
         root.dataset.videoState = "ready";
-        if (status !== null) status.textContent = "播放器已載入，可開始播放。";
+        if (status !== null)
+          status.textContent = uiText(
+            "播放器已載入，可開始播放。",
+            "The video is ready to play.",
+          );
       })
       .catch(() => {
         fail(iframe);

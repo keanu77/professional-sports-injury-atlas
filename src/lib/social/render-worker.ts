@@ -5,6 +5,7 @@ import sharp from "sharp";
 import type { OverlayOptions } from "sharp";
 
 interface CardText {
+  language?: "en" | "zh-Hant";
   title: string;
   subtitle: string;
   category: string;
@@ -65,12 +66,28 @@ async function renderTextCard(
     .png()
     .toBuffer();
   const overlays = await Promise.all([
-    textLayer("運動傷害影片圖鑑", 46, 50, 35, "#c1dce8"),
+    textLayer(
+      input.language === "en"
+        ? "Sports Injury Video Atlas"
+        : "運動傷害影片圖鑑",
+      46,
+      50,
+      35,
+      "#c1dce8",
+    ),
     textLayer(input.label, 132, 38, 25, "#89bed3"),
     textLayer(input.title, 188, 154, 66, "#ffffff"),
     textLayer(input.subtitle, 365, 92, 36, "#e0eaf0"),
     textLayer(input.category, 494, 44, 27, "#c1dce8"),
-    textLayer("影片觀察・公開回場紀錄", 569, 30, 20, "#89bed3"),
+    textLayer(
+      input.language === "en"
+        ? "Video analysis and return-to-sport records"
+        : "影片觀察・公開回場紀錄",
+      569,
+      30,
+      20,
+      "#89bed3",
+    ),
   ]);
   return sharp({
     create: {

@@ -11,6 +11,9 @@ describe("Decision 39 public sitemap", () => {
     "404",
     "videos/example",
     "review/component-lab",
+    "review-candidates/example",
+    "en/review-candidates/example",
+    "en/404",
     "case-index/acl/1.json",
     "robots.txt",
   ];
@@ -21,6 +24,17 @@ describe("Decision 39 public sitemap", () => {
       "/about/",
       "/videos/example/",
     ]);
+  });
+
+  it("includes reciprocal language links for every paired URL", () => {
+    const sitemap = renderPublicSitemap(["/", "/en/"], "https://example.com");
+    expect(
+      sitemap.match(/hreflang="en" href="https:\/\/example.com\/en\/"/g),
+    ).toHaveLength(2);
+    expect(
+      sitemap.match(/hreflang="zh-Hant" href="https:\/\/example.com\/"/g),
+    ).toHaveLength(2);
+    expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(2);
   });
 
   it("renders stable canonical URLs as XML", () => {

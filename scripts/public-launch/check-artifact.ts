@@ -328,10 +328,26 @@ const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
-assert.equal(
-  sitemapLocations.length,
-  htmlFiles.length - 1,
-  "Sitemap must include every public HTML page except 404",
+const expectedSitemapLocations = htmlFiles
+  .filter((path) => !path.endsWith("/404.html"))
+  .map(
+    (path) =>
+      new URL(
+        path.slice("dist".length).replace(/index\.html$/, ""),
+        publicDomain.origin,
+      ).href,
+  )
+  .sort();
+assert.deepEqual(
+  [...sitemapLocations].sort(),
+  expectedSitemapLocations,
+  "Sitemap must include every indexable page in both languages",
+);
+const sourcePages = htmlFiles.filter((path) => !path.startsWith("dist/en/"));
+assert.deepEqual(
+  htmlFiles.filter((path) => path.startsWith("dist/en/")).sort(),
+  sourcePages.map((path) => path.replace("dist/", "dist/en/")).sort(),
+  "Every public page must have exactly one English counterpart",
 );
 assert.ok(
   sitemapLocations.every(
@@ -367,7 +383,14 @@ assert.deepEqual(
   { schemaVersion: 1, commit },
   "Public version marker must identify the exact build commit",
 );
+const partialPlayback = process.env.ATLAS_PLAYBACK_EXCEPTION
+  ? (await import("./current-playback")).loadCurrentPlaybackRegistry(process.cwd(), {
+        inventory: (await import("../lib/public-video-inventory")).loadPublicVideoInventory(),
+        now: new Date(),
+      })
+  : null;
 const receipt = {
+  ...(partialPlayback ? { playback: { verified: partialPlayback.proofsByPath.size, deferred: partialPlayback.deferredPaths } } : {}),
   schemaVersion: 1,
   decision: "decision-21",
   mode: "public",

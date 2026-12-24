@@ -17,6 +17,7 @@ export type ContributionErrors = Partial<
 /** Client guidance only; server validation and quota remain authoritative. */
 export function contributionErrors(
   fields: ContributionFields,
+  uiText: (chinese: string, english: string) => string = (chinese) => chinese,
 ): ContributionErrors {
   const errors: ContributionErrors = {};
   const sourceUrls = fields.sources.trim()
@@ -27,21 +28,37 @@ export function contributionErrors(
         .map(publicContributionUrl)
     : [];
   if (fields.url.trim() && !publicContributionUrl(fields.url))
-    errors.url = "請填寫有效的公開網址。";
+    errors.url = uiText("請填寫有效的公開網址。", "Enter a valid public URL.");
   if (sourceUrls.length > 3 || sourceUrls.some((value) => !value))
-    errors.sources = "參考來源請填寫有效的公開網址，每行一個，最多 3 個。";
+    errors.sources = uiText(
+      "參考來源請填寫有效的公開網址，每行一個，最多 3 個。",
+      "Add up to three valid public reference URLs, one per line.",
+    );
   if (fields.type === "correction") {
-    if (!fields.url.trim()) errors.url = "請提供需要修正的頁面網址。";
+    if (!fields.url.trim())
+      errors.url = uiText(
+        "請提供需要修正的頁面網址。",
+        "Enter the URL of the page to correct.",
+      );
     if (fields.note.trim().length < 5)
-      errors.note = "請提供至少 5 個字的修正說明。";
+      errors.note = uiText(
+        "請提供至少 5 個字的修正說明。",
+        "Describe the correction in at least five characters.",
+      );
   } else if (
     fields.type === "reference" &&
     !fields.url.trim() &&
     !sourceUrls.length
   ) {
-    errors.url = "請提供至少一個文獻連結，可使用 DOI、PubMed 或學會教材網址。";
+    errors.url = uiText(
+      "請提供至少一個文獻連結，可使用 DOI、PubMed 或學會教材網址。",
+      "Add at least one reference link, such as a DOI, PubMed record or professional society resource.",
+    );
   } else if (!fields.url.trim() && !fields.note.trim() && !sourceUrls.length) {
-    errors.note = CONTRIBUTION_CONTENT_REQUIRED;
+    errors.note = uiText(
+      CONTRIBUTION_CONTENT_REQUIRED,
+      "Add a public video URL, a note or a valid reference link.",
+    );
   }
   return errors;
 }

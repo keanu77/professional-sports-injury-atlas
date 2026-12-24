@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BodyPartNav from "../../components/atlas/BodyPartNav.astro";
 import ObservationCard from "../../components/atlas/ObservationCard.astro";
+import NerveVideoLibrary from "../../components/atlas/NerveVideoLibrary.astro";
 import MedicalNotice from "../../components/notices/MedicalNotice.astro";
 import { observationClips } from "../../lib/videos/expansion";
 import { nerveInjuryGroup } from "../../lib/videos/nerve-categories";
@@ -34,7 +35,10 @@ const { group, bodyParts } = Astro.props;
   <a href="/#body-parts">← 全部影片</a>
   <header class="nerve-heading">
     <h1>神經損傷案例影片</h1>
-    <p>{group.count} 支影片 · 傷勢依公開來源，不能由影片自行診斷。</p>
+    <p>
+      {group.count} 支選手個案影片 · <a href="#learning-videos"
+        >看運動相關神經傷害專題影片</a>
+    </p>
     <p>
       此處將周邊神經與臂神經叢損傷案例放在一起，方便瀏覽；兩者的解剖範圍與傷勢並不相同。
       各案例保留原本分類，並區分受傷畫面與本人訪談。
@@ -50,6 +54,7 @@ const { group, bodyParts } = Astro.props;
       ))
     }
   </ol>
+  <NerveVideoLibrary />
   <MedicalNotice variant="compact" />
 </BaseLayout>
 <style>
