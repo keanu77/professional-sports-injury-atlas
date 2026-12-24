@@ -35,3 +35,7 @@
 ## 驗證
 
 見 [validation.json](validation.json)。
+
+## 2026-12-25 發布前修正一處措辭
+
+發布前重讀兩篇來源（兩個網址都回 200，引文都在頁面文字中）。時間軸第三點原本寫「接受美聯社訪問時表示這條腿永遠不會回到 100%」，但美聯社 2025-10-24 的報導只寫他在賽季開幕前夕這樣說（"Kilde said on the eve of Sunday's season opener of the men's World Cup season"），沒有寫是接受美聯社訪問。改為「美聯社報導他在世界盃賽季開幕前夕表示這條腿永遠不會回到 100%」，英文對照與 [content-corrections.json](content-corrections.json) 的修改後文字一併更新。查核日因為這次重讀來源而由 2026-12-11 改為 2026-12-24（資料檔的日期以 UTC 為準）。其餘欄位沒有變動。這是 AI 助理所做的來源措辭核對，不是醫師審閱。
