@@ -1,4 +1,4 @@
-# HANDOFF - 2026-12-24 01:01 Asia/Taipei
+# HANDOFF - 2026-12-24 08:24 Asia/Taipei
 
 本檔是交接入口；`.Codex/HANDOFF.md` 指向本檔。上一版全文在 `git show 8f72053:.claude/HANDOFF.md`。
 
@@ -27,8 +27,8 @@ export PATH="/Users/ethanstudio/.local/share/mise/installs/node/24.14.0/bin:$PAT
 git status -sb
 ```
 
-- 遠端 `main` = `82a97f3`：2026-12-17T18:37Z 以 merge commit 合併 PR #17（手肘分支 `content/elbow-twenty-20261129` 的 `8f72053`），檔案樹與 `8f72053` 相同。
-- PR #18 <https://github.com/keanu77/professional-sports-injury-atlas/pull/18>：`fix/deps-vite-20261218` → `main`，未合併。內容是 Vite 釘版 8.3.6 → 8.3.8 與這份交接檔。
+- 寫這份交接檔時遠端 `main` = `82a97f3`：2026-12-17T18:37Z 以 merge commit 合併 PR #17（手肘分支 `content/elbow-twenty-20261129` 的 `8f72053`），檔案樹與 `8f72053` 相同。
+- PR #18 <https://github.com/keanu77/professional-sports-injury-atlas/pull/18>：`fix/deps-vite-20261218` → `main`。內容是讓依賴稽核通過的三項升級（Vite 8.3.8、parse5 8.1.1、domutils 4.1.2）與這份交接檔。擁有者在 2026-12-24 同意「CI 過就合併」。這份交接檔寫於合併之前，合併結果以 `gh pr view 18` 為準。
 - 工作樹目前在本機分支 `content/return-reports-20261103`（沒有上游），停在 `8f72053`，沒有 PR #18 的變更。PR #18 是在暫存複本做的，沒有動這個工作樹。
 - 正式站 <https://injury.sportsmedicine.tw/>：2026-12-24 的 `/version.json` = `5db20b4405537655dd95e5beec6498910275203b`，由其他工作階段在 2026-12-10 發布。2026-12-02 之後這個工作階段沒有部署任何東西。
 - 原 checkout `/Users/ethanstudio/Documents/Vibe coding/professional-sports injury` 停在 `feat/repo-launch-20261020`，有既有未提交檔案，保持原樣，不 reset、不 clean。
@@ -43,15 +43,16 @@ git status -sb
 - [x] 擁有者回覆「1.合併 。 2.刪除」。
 - [x] 合併 PR #17（`gh pr merge 17 --merge`，merge commit `82a97f3`）。合併前確認 Cloudflare Pages 專案沒有接 Git、工作流程沒有部署步驟，合併不會動到正式站。用 merge commit 是因為上表四個分支都疊在這個 PR 的 commit 上。
 - [x] 刪除這個工作階段建立的四個預覽部署：`98bc09ae`（`90fc2e8`）、`a67696b1`（`543c7e2`）、`31d86961`（`53c45b7`）、`0f2f369f`（`cf60634`）。刪除後部署網址與分支別名都回 404，正式站版本不變。其他工作階段的預覽部署沒有動。
-- [x] 合併後 `main` 的 `review` 檢查失敗，原因是 Vite 新公布的重大公告（見 Blocker 13）。擁有者選「推送並開 PR」，開了 PR #18。
+- [x] 合併後 `main` 的 `review` 檢查失敗，原因是 Vite 新公布的重大公告（見 Blocker 13）。擁有者選「推送並開 PR」，開了 PR #18（`a8b1431`）。
+- [x] PR #18 開出後又有三筆高風險公告（parse5、domutils、連帶的 css-select）。擁有者選「加進去，CI 過就合併」，升級加進 PR #18（`71eb345`）。
 
 ## 當前狀態
 
 - 未 commit 變更：無。
-- PR #18 的應用 commit `a8b1431`：
-  - GitHub CI 兩個工作（`review`、`public-ui`）都通過（run 50504866794）。之後只有這份交接檔的 commit，最新結果以 `gh pr checks 18` 為準。
-  - 本機在 `82a97f3` 分出的暫存複本驗證：CI `review` 工作的步驟（瀏覽器安裝以外）全部通過，依賴稽核高風險 0、重大 0，型別檢查 0 錯誤，單元測試 128 檔 1,843 項。
-  - `build:public-preview` 312 頁。與 Vite 8.3.6 在 `82a97f3` 建出的成品逐檔比對：946 個檔案中 944 個位元組相同，另外 2 個（`version.json`、`PREVIEW_ONLY.json`）只差 commit 編號。
+- PR #18 的應用 commit：`a8b1431`（Vite）與 `71eb345`（parse5、domutils）。
+  - `a8b1431` 在 2026-12-19 的 GitHub CI 兩個工作都通過；2026-12-23 重跑時 `review` 被新公告擋下，才有第二個 commit。最新結果以 `gh pr checks 18` 為準。
+  - `71eb345` 在暫存複本驗證：依賴稽核高風險 0、重大 0；CI `review` 工作的步驟（瀏覽器安裝以外）全部通過，型別檢查 0 錯誤，單元測試 128 檔 1,843 項；直接執行 svgo 並啟用用到選擇器的外掛可以運作。
+  - `build:public-preview` 312 頁。升級前後的成品逐檔比對：946 個檔案中 944 個位元組相同，另外 2 個（`version.json`、`PREVIEW_ONLY.json`）只差 commit 編號。Vite 那一步在 2026-12-18 比對過，結果相同。
 - 正式站抽查（2026-12-18）：手肘 20 頁與 Woods、Judge 共 22 頁都回 200；六個改過用詞的事件頁都顯示「骨壓力性損傷（BSI）」，沒有舊用詞。
 
 ## 下一個 Session 的前 3 步
@@ -65,8 +66,8 @@ git status -sb
    gh pr checks 18
    ```
 
-2. **PR #18 等擁有者說合併**。在它合併之前，`main` 的必要檢查 `review` 對任何 PR 都會失敗。合併用 `gh pr merge 18 --merge --match-head-commit <完整 SHA>`，合併後看 `gh run list --branch main` 的 CI 結果。
-3. **請擁有者決定要不要讓 `main` 跟上正式站**。做法是對 `feat/english-atlas-20261210`（或再多一個 commit 的 `content/kilde-nerve-20261211`）開 PR。這些分支要先併入 `main` 才有 CI 修正與 Vite 8.3.8；2026-12-18 用 `git merge-tree` 試算，英文版分支與 `82a97f3` 可以無衝突合併。併入會改到 `package.json` 與鎖定檔，屬於發布輸入，下次發布前要照 Blocker 3 重綁。
+2. **確認 PR #18 的結果**：`gh pr view 18`。已合併就看 `gh run list --branch main` 那次 CI；還沒合併就看 `gh pr checks 18` 卡在哪一步。在它合併之前，`main` 的必要檢查 `review` 對任何 PR 都會失敗。如果又是新公告，做法見 Blocker 13。
+3. **請擁有者決定要不要讓 `main` 跟上正式站**。做法是對 `feat/english-atlas-20261210`（或再多一個 commit 的 `content/kilde-nerve-20261211`）開 PR。這些分支要先併入 `main` 才有 CI 修正與依賴升級；2026-12-18 用 `git merge-tree` 試算，英文版分支與 `82a97f3` 可以無衝突合併。併入會改到 `package.json` 與鎖定檔，屬於發布輸入，下次發布前要照 Blocker 3 重綁。
 
 ## 已知 Blocker / Bug
 
@@ -92,9 +93,10 @@ git status -sb
     - Playwright 在 PR 事件會執行 `git fetch origin <base> --depth=1`，把完整歷史變成淺層複本，建置時的 Decision 18 收據來源檢查因此失敗（`decision18-batch-commit-path-outside-allowlist`，約兩千個路徑）。只在「GitHub 的 PR 加上由 Playwright 啟動建置」時發生，本機與容器都重現不出來。修正是 `playwright.config.ts` 的 `captureGitInfo: { commit: false, diff: false }`。
     - Playwright 會吃掉伺服器啟動失敗時的最後幾行輸出。要看真正的錯誤，把建置輸出導到 repo 以外的檔案再上傳為 CI 產物。
     - Lighthouse 步驟用 chrome-launcher 啟動 Playwright 下載的 Chromium，Ubuntu 24.04 會擋它的沙箱。CI 在該步驟前加了 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`。
-13. **依賴稽核會被新公布的公告擋下，與分支內容無關**。CI 的 `review` 與排程工作 `dependency-security.yml` 都會因此變紅。
+13. **依賴稽核會被新公布的公告擋下，與分支內容無關**。CI 的 `review` 與排程工作 `dependency-security.yml` 都會因此變紅。兩週內發生三次；`scripts/security/check-dependencies.mjs` 沒有例外機制，開發依賴也算。開 PR 或合併前先跑一次 `npm run security:check`。
     - 2026-12-11 是 `ws`（GHSA-37g9-w4hg-h9qr，已隨 PR #17 修正）。
     - 2026-12-17 是 Vite 8.3.0 到 8.3.6（GHSA-p4f5-76q4-ffq7，重大，開發伺服器可從網路連到時可被遠端執行程式）。`package.json` 的 `overrides` 把 Vite 釘在 8.3.6，所以要改釘版，不是只更新鎖定檔；PR #18 改為 8.3.8。正式站是靜態檔案，不受影響。
+    - 2026-12-19 之後是 parse5 7.0.0 到 8.1.0（GHSA-wp8c-jm64-5g84）與 domutils 4.0.2 以下（GHSA-42h4-gpjh-8xhf、GHSA-67qx-9g9r-35qr），都是高風險，都只在建置與檢查腳本使用。PR #18 把 parse5 升到 8.1.1（大版本，程式不用改），並用 `overrides` 把 domutils 強制到 4.1.2。domutils 只經由 astro → svgo → css-select 6.0.0 進來，而 css-select 宣告的範圍是 `^3.2.2`，所以這個釘版超出它的範圍；日後 svgo 或 css-select 出新版時要回頭檢查能不能拿掉。
     - 稽核還剩 5 筆中風險（`css-what`、`css-select`、`svgo`、`astro`、`semver`），不在擋下的門檻內，沒有處理。`semver` 有不破壞相容的修正版 7.8.6。
 14. **`wrangler pages deployment delete` 在非互動環境不加 `--force` 不會刪除**：確認提示會自動回答 no，結束代碼仍是 0。`--force` 同時允許刪除還掛著別名的部署，所以執行前先用 `wrangler pages deployment list --json` 核對每個 ID 的環境、分支與來源 commit。清單一次只列 25 筆。
 15. **暫存區（`/private/tmp` 底下）的檔案放幾天會被系統清掉**，目錄還在但檔案不見，暫存複本會變成「不是 git 儲存庫」。2026-12-24 因此重做了一個還沒推送的 commit。跨日的工作先推送，或把複本放在暫存區以外。
