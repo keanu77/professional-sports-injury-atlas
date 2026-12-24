@@ -12,6 +12,11 @@ const origin = `http://127.0.0.1:${port}`;
 // against the exact static output, never a dev server.
 export default defineConfig({
   testDir: "e2e",
+  // On pull requests Playwright would run `git fetch --depth=1` for the base
+  // commit to describe the change. That turns the checkout shallow, and the
+  // build's provenance checks then read the base commit as the one that
+  // introduced every file. Nothing here uses that report metadata.
+  captureGitInfo: { commit: false, diff: false },
   reporter: process.env.CI
     ? [["list"], ["json", { outputFile: "test-results/e2e-results.json" }]]
     : "list",

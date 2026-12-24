@@ -60,6 +60,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Test actual public catalog UI with mocked external services
         run: npm run test:e2e:public -- --project=chromium --project=mobile-chromium e2e/catalog-200.spec.ts e2e/catalog-ux.spec.ts e2e/video-types.spec.ts e2e/contributions.spec.ts e2e/video-player.spec.ts e2e/discovery-quality.spec.ts e2e/learning-quality.spec.ts e2e/curry-three.spec.ts e2e/shoulder-fifteen.spec.ts e2e/elbow-twenty.spec.ts e2e/bsi-terminology.spec.ts e2e/video-search.spec.ts
+      - name: Let the downloaded Chromium use its sandbox on Ubuntu 24.04
+        # Ubuntu 24.04 denies unprivileged user namespaces to browsers outside
+        # the system paths, so Chromium launched without Playwright exits at start.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Measure public preview performance and accessibility
         run: ATLAS_LIGHTHOUSE_MODE=public-preview npm run test:lighthouse
       - name: Preserve mode, commit and tested/skipped evidence
