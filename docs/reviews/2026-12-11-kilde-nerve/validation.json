@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-11",
+  "timezone": "Asia/Taipei",
+  "baseCommit": "5db20b4405537655dd95e5beec6498910275203b",
+  "baseNote": "feat/english-atlas-20261210, the commit live on injury.sportsmedicine.tw on 2026-12-11 (/version.json).",
+  "node": "v24.14.0",
+  "results": [
+    {
+      "command": "npm run content:check",
+      "result": "passed"
+    },
+    {
+      "command": "npx vitest run",
+      "result": "passed",
+      "detail": "130 files, 1849 tests (catalog-200 replays content-corrections.json)"
+    },
+    {
+      "command": "npm run check",
+      "result": "passed",
+      "detail": "467 files, 0 errors, 0 warnings"
+    },
+    {
+      "command": "npx prettier --check <changed files>",
+      "result": "passed",
+      "detail": "npm run format:check reports 181 older files that were already unformatted at the base commit; none of them changed here"
+    },
+    {
+      "command": "ATLAS_BUILD_MODE=public ATLAS_PUBLIC_LAUNCH=decision-21 astro build",
+      "result": "passed",
+      "detail": "311 pages; English phrases complete (the English build throws on any untranslated phrase)"
+    },
+    {
+      "command": "built page check",
+      "result": "passed",
+      "detail": "/videos/aleksander-kilde-2024-shoulder/ and /en/videos/aleksander-kilde-2024-shoulder/ show the injury sentence, the two timeline points, the revised limitation, sources 5 and 6 with their links, and the compilation date 2026-12-11"
+    },
+    {
+      "command": "npm run release:public",
+      "result": "stopped as designed",
+      "detail": "Current playback input-tree digest mismatch: a production release needs new playback evidence bound to this commit, collected on a preview deployment"
+    }
+  ],
+  "notDone": [
+    "preview deployment",
+    "playback evidence and binding",
+    "production deployment",
+    "push"
+  ]
+}

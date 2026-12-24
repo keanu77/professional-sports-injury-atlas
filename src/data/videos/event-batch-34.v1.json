@@ -1262,7 +1262,7 @@
     {
       "slug": "aleksander-kilde-2024-shoulder",
       "eventDate": "2024-01-13",
-      "injury": "挪威滑雪協會及隊醫公告肩關節脫臼與小腿割傷；傷勢使當季提前結束。",
+      "injury": "挪威滑雪協會及隊醫公告肩關節脫臼與小腿割傷；傷勢使當季提前結束。美聯社報導當天在伯恩緊急手術，處理右小腿嚴重割傷與神經損傷。",
       "returnDate": "2025-11-27",
       "context": "回場採 FIS 確認的世界盃正式比賽，早於此的復健、訓練不列入。重新出賽不等於已回到受傷前表現。",
       "videoUrl": "https://www.youtube.com/watch?v=D0VibSVWwBA",
@@ -1286,6 +1286,16 @@
           "title": "AAOS：肩關節脫臼與穩定結構",
           "url": "https://www.orthoinfo.org/diseases--conditions/dislocated-shoulder/",
           "publishedAt": null
+        },
+        {
+          "title": "美聯社：Kilde 小腿割傷合併神經損傷，伯恩緊急手術",
+          "url": "https://www.clickorlando.com/sports/2024/01/18/downhill-racer-aleksander-aamodt-kilde-to-have-2nd-operation-after-high-speed-crash-at-wengen/",
+          "publishedAt": "2024-01-18"
+        },
+        {
+          "title": "美聯社：Kilde 復出前談腿部恢復",
+          "url": "https://sports.yahoo.com/article/norwegian-skier-kilde-says-leg-193133475.html",
+          "publishedAt": "2025-10-24"
         }
       ],
       "returnSummary": "2025-11-27 在 Copper Mountain 超級大迴轉重返世界盃。",
@@ -1304,15 +1314,27 @@
           "text": "摔倒撞擊或手臂受到牽拉，都可能使肩關節離開正常位置。小腿割傷則是另一種直接外傷，不能從肩部機轉推定其深度與傷口範圍。",
           "sourceIndexes": [4, 1]
         },
-        "limitation": "未公開的肩部韌帶、神經或小腿組織細節不予增加。回到訓練與世界盃正式出賽分開。"
+        "limitation": "美聯社報導小腿割傷合併神經損傷，但沒有寫明是哪一條神經或損傷程度；未公開的細節不予增加。回到訓練與世界盃正式出賽分開。"
       },
-      "checkedAt": "2026-09-12",
+      "checkedAt": "2026-12-11",
       "timeline": [
         {
           "date": "2024-01-13",
           "title": "Wengen 摔倒受傷",
           "text": "隊醫確認肩關節脫臼及小腿割傷，當季提前結束。",
           "sourceIndexes": [1]
+        },
+        {
+          "date": "2024-01-13",
+          "title": "伯恩緊急手術",
+          "text": "美聯社報導當天在伯恩緊急手術，處理右小腿嚴重割傷與神經損傷。",
+          "sourceIndexes": [5]
+        },
+        {
+          "date": "2025-10-24",
+          "title": "復出前談腿部",
+          "text": "接受美聯社訪問時表示這條腿永遠不會回到 100%；報導也提到腿部神經需要很長時間恢復。",
+          "sourceIndexes": [6]
         },
         {
           "date": "2025-11-27",
