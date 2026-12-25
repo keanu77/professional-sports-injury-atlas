@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-25T01:50:00Z",
+  "node": "v24.14.0",
+  "sources": {
+    "checkedAt": "2026-12-24",
+    "result": "Both Associated Press reports returned 200 and contain the quoted sentences in the visible page text.",
+    "urls": [
+      "https://www.clickorlando.com/sports/2024/01/18/downhill-racer-aleksander-aamodt-kilde-to-have-2nd-operation-after-high-speed-crash-at-wengen/",
+      "https://sports.yahoo.com/article/norwegian-skier-kilde-says-leg-193133475.html"
+    ]
+  },
+  "candidateChecks": {
+    "commit": "b88c6ce0fbb7f367e86b8d26b1903d86260a9ae1",
+    "results": [
+      {
+        "command": "npm run security:check",
+        "result": "passed",
+        "detail": "high 0, critical 0, moderate 5"
+      },
+      {
+        "command": "npm run plan:verify / content:check / quality:semantic-check",
+        "result": "passed"
+      },
+      {
+        "command": "npm run check",
+        "result": "passed",
+        "detail": "0 errors, 17 hints"
+      },
+      {
+        "command": "npm run test:unit",
+        "result": "passed",
+        "detail": "130 files, 1,849 tests"
+      },
+      {
+        "command": "npm run build:review / brand:verify / verify:review-artifact",
+        "result": "passed"
+      },
+      {
+        "command": "npm run build:public-preview",
+        "result": "passed",
+        "detail": "312 pages built; compared with a preview build of the production commit 5db20b4, 16 of 1,497 files differ: the two Kilde pages, 12 listing pages carrying this event's card, version.json and PREVIEW_ONLY.json"
+      },
+      {
+        "command": "GitHub checks on pull request 20",
+        "result": "passed",
+        "detail": "run 51688891146: review and public-ui"
+      }
+    ]
+  },
+  "preview": {
+    "deploymentId": "38d3ee2d-fa41-4b96-bbb2-29d6e1ef7fcc",
+    "deploymentUrl": "https://38d3ee2d.sports-injury-atlas.pages.dev",
+    "aliasUrl": "https://preview-kilde-20261225.sports-injury-atlas.pages.dev",
+    "uploadedAt": "2026-12-24T23:48:20Z",
+    "tool": "wrangler 4.177.0, pages deploy from the repository root",
+    "addedToArtifact": "_headers only, written from PUBLIC_HEADERS; sha256 d848d943a6589609be3fd26e8bea01c1611228d766a4e8335924d4ecf1b8ee9d, the same bytes as on the 2026-12-01 previews",
+    "responseChecks": "version.json names b88c6ce on both URLs; the Kilde page returns 200 with the production Content-Security-Policy and x-robots-tag: noindex; the Chinese and English Kilde pages show the nerve sentence, the reworded attribution and the check date 2026-12-24 and no longer show the old attribution"
+  },
+  "playback": {
+    "runner": "scripts/public-launch/verify-expansion-playback.mjs at b88c6ce, whole catalog, then --resume with one slug for each of the three paths outside the known list",
+    "browser": "Google Chrome 159, headless, through the Playwright chrome channel",
+    "startedAt": "2026-12-24T23:48:49.451Z",
+    "finishedAt": "2026-12-25T00:14:54.046Z",
+    "attempts": 241,
+    "publicPaths": 238,
+    "pathsWithAcceptedPlayedReceipt": 203,
+    "playedOnFirstAttempt": 201,
+    "playedAfterRetry": [
+      "/cases/lamelo-ball-ankle-sprain-2023/",
+      "/videos/rajon-rondo-2011-left-elbow/"
+    ],
+    "requiredCaptionsPassed": 5,
+    "pendingPaths": 35,
+    "pendingDetail": "pending.json",
+    "telemetry": "POST /api/plays intercepted in every attempt; no play statistics were recorded"
+  },
+  "releaseCheck": {
+    "commit": "ff6113119010e987e2e4be9f870fbf1dfc66a3d4",
+    "withoutException": "stopped: Current playback registry is pending",
+    "withSpentException": "stopped with ATLAS_PLAYBACK_EXCEPTION=2026-12-10-nerve-release: expired, consumed, or for a different catalog",
+    "withThisException": "passed: playback 35 deferred by owner; 203 verified",
+    "clockLimits": "the loader rejects a clock one hour before the decision and one 24 hours and one minute after it",
+    "otherChecks": "npm run test:unit 130 files, 1,849 tests; npm run check 0 errors; GitHub run 51703057631: review and public-ui passed",
+    "releaseCommand": "ATLAS_PLAYBACK_EXCEPTION=2026-12-25-kilde-release npm run release:public, 2026-12-25T01:37:46Z to 01:39:32Z, exit 0",
+    "artifact": "622 HTML pages, 7 cases, 35,700 local links, 1,497 files; receipt sha256 f7a3707e5c65c4bcded2b98d0c76e15e63ae89d716c1d11c4cd8402da4090fb0"
+  },
+  "beforeDeployment": {
+    "comparedWith": "https://5d6fcf37.sports-injury-atlas.pages.dev (production deployment of 5db20b4)",
+    "filesCompared": 1495,
+    "identical": 1371,
+    "differOnlyInBuildDateOrCommitId": 109,
+    "differInContent": [
+      "videos/aleksander-kilde-2024-shoulder/index.html",
+      "en/videos/aleksander-kilde-2024-shoulder/index.html",
+      "index.html",
+      "en/index.html",
+      "body-parts/shoulder/index.html",
+      "en/body-parts/shoulder/index.html",
+      "situations/fall/index.html",
+      "en/situations/fall/index.html",
+      "sports/alpine-skiing/index.html",
+      "en/sports/alpine-skiing/index.html",
+      "video-types/immediate-aftermath/index.html",
+      "en/video-types/immediate-aftermath/index.html",
+      "video-types/injury-moment/index.html",
+      "en/video-types/injury-moment/index.html"
+    ],
+    "notCompared": "_headers and _redirects are not served as files; _routes.json is the Functions routing file and returns 404 as an asset"
+  },
+  "afterDeployment": {
+    "checkedAt": "2026-12-25T01:46:13Z",
+    "versionJson": "ff6113119010e987e2e4be9f870fbf1dfc66a3d4 on https://injury.sportsmedicine.tw and on the deployment URL",
+    "artifactComparison": "1,494 of 1,495 served files are byte-identical to dist on the deployment URL; _routes.json is not served as an asset",
+    "kildePages": "the Chinese and English pages return 200 on the custom domain, show the nerve sentence, the reworded attribution, sources 5 and 6 and the check date 2026-12-24, show none of the replaced sentences and carry no noindex",
+    "otherResponses": "/, /en/, /api/popular, /robots.txt, /sitemap.xml and three other video pages return 200; the sitemap lists 620 URLs; robots.txt allows indexing",
+    "playback": "the Kilde video played on the custom domain in desktop Chrome with POST /api/plays intercepted: position 2.3 s, 7.3 s and 15.3 s at three readings"
+  },
+  "notCovered": [
+    "The 35 pending paths have no accepted playback for this release. They behave the same on the previous production deployment.",
+    "The iPhone-emulation attempts are not evidence either way: the emulated frame rendered the player at one third of its size.",
+    "No physician review of the Kilde text; nobody watched the video.",
+    "The four agent: meta tags Cloudflare adds on the custom domain were not re-examined."
+  ]
+}

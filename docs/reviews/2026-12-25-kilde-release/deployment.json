@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "ownerAuthorizationQuote": "1,2,3都做",
+  "ownerAuthorizationContext": "Reply to three numbered follow-ups. Item 2 read: decide whether the Kilde commit goes live; content/kilde-nerve-20261211 is one commit ahead of production and has not been deployed.",
+  "playbackExceptionQuote": "這次例外發布（建議）",
+  "playbackExceptionFile": "authorization.json",
+  "playbackExceptionId": "2026-12-25-kilde-release",
+  "releasePath": "ATLAS_PLAYBACK_EXCEPTION=2026-12-25-kilde-release npm run release:public, then wrangler pages deploy dist --project-name=sports-injury-atlas --branch=main",
+  "deployedCommit": "ff6113119010e987e2e4be9f870fbf1dfc66a3d4",
+  "applicationCommit": "b88c6ce0fbb7f367e86b8d26b1903d86260a9ae1",
+  "releaseCheckCommit": "5aa8dac12abe09bca2fc650a5d2d2776d86641ef",
+  "uploadedAt": "2026-12-25T01:44:52Z",
+  "project": "sports-injury-atlas",
+  "environment": "production",
+  "deploymentId": "3a8bd8f2-57f9-4388-9af4-4468d924164a",
+  "deploymentUrl": "https://3a8bd8f2.sports-injury-atlas.pages.dev",
+  "productionUrl": "https://injury.sportsmedicine.tw",
+  "artifactReceiptSha256": "f7a3707e5c65c4bcded2b98d0c76e15e63ae89d716c1d11c4cd8402da4090fb0",
+  "previousDeploymentId": "5d6fcf37-3a09-4a2b-8fa8-66e5ea74502d",
+  "previousCommit": "5db20b4405537655dd95e5beec6498910275203b",
+  "rollbackTarget": "previous production deployment 5d6fcf37-3a09-4a2b-8fa8-66e5ea74502d",
+  "dependencyAuditPassed": true,
+  "securityAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 0,
+    "critical": 0,
+    "total": 5
+  },
+  "verifiedPlayback": 203,
+  "pendingPositions": 35,
+  "clinicalApprovalChanges": false,
+  "liveVerification": "passed",
+  "verifiedAt": "2026-12-25T01:46:13Z",
+  "liveCommit": "ff6113119010e987e2e4be9f870fbf1dfc66a3d4",
+  "verificationFile": "verification.json",
+  "publicVideoCount": 238,
+  "htmlPages": 622,
+  "previewDeploymentsStillOnline": [
+    "38d3ee2d-fa41-4b96-bbb2-29d6e1ef7fcc (preview-kilde-20261225, b88c6ce)"
+  ]
+}
