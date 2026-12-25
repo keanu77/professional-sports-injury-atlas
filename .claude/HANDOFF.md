@@ -1,11 +1,12 @@
-# HANDOFF - 2026-12-25 09:50 Asia/Taipei
+# HANDOFF - 2026-12-25 20:20 Asia/Taipei
 
-本檔是交接入口；`.Codex/HANDOFF.md` 指向本檔。上一版全文在 `git show a343218:.claude/HANDOFF.md`。
+本檔是交接入口；`.Codex/HANDOFF.md` 指向本檔。上一版全文在 `git show 25023d6:.claude/HANDOFF.md`。
 
 ## 先讀這段
 
-- **`main` 已經跟上正式站**。回場報告、神經傷害影片、英文版三條線在 2026-12-25 經 PR #19 進 `main`；Kilde 修正與這份交接檔在 PR #20。
-- **正式站是 `ff61131`**（2026-12-25T01:44Z 部署），內容是 `main` 加上 Kilde 2024 案例的修正。
+- **`main` 已經跟上正式站**。回場報告、神經傷害影片、英文版三條線在 2026-12-25 經 PR #19 進 `main`；Kilde 修正與發布紀錄經 PR #20 進 `main`（`25023d6`）。目前沒有開著的 PR。
+- **正式站是 `ff61131`**（2026-12-25T01:44Z 部署）。`main` 與它相比只多了部署紀錄與交接檔，網站內容相同。
+- **這個工作樹比 `origin/main` 多一個本機 commit**，只改了這份交接檔，還沒有推送（推送與開 PR 要先問擁有者）。處理方式見「下一個 Session 的前 3 步」第 1 步。
 - **實播登錄檔是 `pending`**。這次發布用了擁有者同意的單次例外，例外已失效。下一次發布一定會再被實播檢查擋下，原因見 Blocker 1 與 2，先讀再動手。
 - 每次 commit 與 push 之前先跑 `git status -sb` 確認分支。push 時寫明來源與目的，例如 `git push origin "${SHA}:refs/heads/<分支>"`；zsh 下變數後面接冒號要加大括號。
 - 不要在共用工作樹任意切換分支、reset 或 clean；另一個工作階段可能還會回來。
@@ -17,11 +18,11 @@ cd "/Users/ethanstudio/Documents/Vibe coding/professional-sports injury/output/s
 export PATH="/Users/ethanstudio/.local/share/mise/installs/node/24.14.0/bin:$PATH"
 git status -sb && git fetch origin && git log -3 --oneline origin/main
 curl -fsS https://injury.sportsmedicine.tw/version.json
-gh pr view 20 --json state,mergedAt
+git log --oneline origin/main..HEAD
 ```
 
-- 工作樹的本機分支叫 `content/return-reports-20261103`（沒有上游，名稱是歷史遺留），內容用 `git merge --ff-only origin/main` 跟著 `main` 走。2026-12-25 已快轉到 `8f61ec2` 並重裝依賴；落後時先快轉再 `npm ci`。
-- 這份交接檔寫於 PR #20 合併之前。PR #20 <https://github.com/keanu77/professional-sports-injury-atlas/pull/20>：`content/kilde-nerve-release-20261225` → `main`，發布版本 `ff61131` 的 CI 兩個工作都通過。合併結果以 `gh pr view 20` 為準。
+- 工作樹的本機分支叫 `content/return-reports-20261103`（沒有上游，名稱是歷史遺留），內容用 `git merge --ff-only origin/main` 跟著 `main` 走。2026-12-25 已快轉到 `25023d6`，依賴已是最新；落後時先快轉，鎖定檔有變再 `npm ci`。
+- PR #20 <https://github.com/keanu77/professional-sports-injury-atlas/pull/20> 在 2026-12-25T12:10Z 以 merge commit 合併，`main` = `25023d6`，檔案樹與 PR 的最後一個 commit `cf19f84` 相同。合併後 `main` 的 CI（run 51782957277）`review` 與 `public-ui` 都通過。
 - 原 checkout `/Users/ethanstudio/Documents/Vibe coding/professional-sports injury` 停在 `feat/repo-launch-20261020`，有既有未提交檔案，保持原樣，不 reset、不 clean。
 
 ## 進度
@@ -35,18 +36,20 @@ gh pr view 20 --json state,mergedAt
 - [x] PR #19（`sync/english-atlas-main-20261225`）以 merge commit 合併，`main` = `8f61ec2`，合併後 `main` 的 CI 通過。合併結果與正式站當時的版本 `5db20b4` 相比只差 6 個檔案（依賴版本、CI 設定、交接檔）；預覽成品 1,497 個檔案中 1,495 個逐檔相同，另 2 個只差 commit 編號。
 - [x] Kilde 修正：把 `3904aae` 併到新的 `main` 上（`285bd3b`），發布前重讀兩篇美聯社來源，修正一處歸屬措辭並更新查核日（`b88c6ce`）。
 - [x] 預覽部署、238 支實播、擁有者同意單次例外、發布檢查、部署正式站、線上驗證。全部紀錄在 `docs/reviews/2026-12-25-kilde-release/`。
-- [x] 共用工作樹快轉到 `main` 並重裝依賴，依賴稽核與單元測試（130 檔 1,849 項）通過。
+- [x] PR #20 合併（`25023d6`）。
+- [x] 共用工作樹快轉到 `25023d6` 並重裝依賴，依賴稽核、內容檢查與單元測試（130 檔 1,849 項）通過。
+- [x] 每日排程的依賴稽核在 2026-12-25 恢復通過（先前因修正前的 `main` 連續失敗）。
 
 ## 當前狀態
 
-- 未 commit 變更：無。
+- 未 commit 變更：無。本機分支比 `origin/main` 多一個只改 `.claude/HANDOFF.md` 的 commit，未推送。
 - 線上驗證（2026-12-25T01:46Z）：`version.json` 是 `ff61131`；部署網址上 1,494 個檔案與成品逐檔相同；Kilde 中英文頁顯示新內容、沒有舊句子；Kilde 影片在正式站實播通過（播放統計請求已攔截）；sitemap 620 個網址。
 - 還在線上的預覽部署：`38d3ee2d-fa41-4b96-bbb2-29d6e1ef7fcc`（`preview-kilde-20261225`，`b88c6ce`）。刪除要先問擁有者。
-- 遠端還留著已併入 `main` 的分支（`content/return-reports-20261103-release`、`content/sports-nerve-videos-20261210`、`feat/english-atlas-20261210`、`content/kilde-nerve-20261211`、`sync/english-atlas-main-20261225`），以及六個 10 到 11 月的舊分支（沒有檢查內容是否還需要）。刪除要先問擁有者。
+- 遠端還留著已併入 `main` 的分支（`content/return-reports-20261103-release`、`content/sports-nerve-videos-20261210`、`feat/english-atlas-20261210`、`content/kilde-nerve-20261211`、`sync/english-atlas-main-20261225`、`content/kilde-nerve-release-20261225`），以及六個 10 到 11 月的舊分支（沒有檢查內容是否還需要）。刪除要先問擁有者。
 
 ## 下一個 Session 的前 3 步
 
-1. **確認狀態**：跑「接手位置」那段指令。PR #20 若還沒合併，看 `gh pr checks 20` 卡在哪裡；`main` 若因新公告變紅，做法見 Blocker 7。
+1. **確認狀態並處理本機的交接檔 commit**：跑「接手位置」那段指令。`git log --oneline origin/main..HEAD` 應該只列出一個改交接檔的 commit。問擁有者要不要把它開 PR 併進 `main`；同意就從它開分支、推送、開 PR、等 CI 再合併。在它進 `main` 之前，`origin/main` 若有新 commit，`git merge --ff-only origin/main` 會失敗，改用 `git merge origin/main`。`main` 若因新公告變紅，做法見 Blocker 7。
 2. **確認 Zack Kelly 的 MLB 播放器是否恢復**：
 
    ```sh
