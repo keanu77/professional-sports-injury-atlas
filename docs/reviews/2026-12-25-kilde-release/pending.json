@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-25",
+  "origin": "https://38d3ee2d.sports-injury-atlas.pages.dev",
+  "sourceCommit": "b88c6ce0fbb7f367e86b8d26b1903d86260a9ae1",
+  "runner": "scripts/public-launch/verify-expansion-playback.mjs (committed version, desktop Chrome headless)",
+  "groups": {
+    "youtubeStartTime": "34 YouTube videos that open at a start time. After the play button is pressed the player reports playing, but the position stays at 0 and no media loads. The same 34 paths were accepted as a desktop limitation for the 2026-12-10 English release.",
+    "mlbEmbed": "1 MLB video (Zack Kelly). The provider's embed page requests https://statics.streamable.com/lib/hls.min.js, which returns 403, so its player script stops with 'Hls is not defined' and the play control does nothing. The same happens when the embed is opened on its own, outside this site."
+  },
+  "alsoOnProduction": "Checked on https://injury.sportsmedicine.tw on 2026-12-25 with play statistics intercepted: John Tavares (one of the 34) stalls the same way and the Zack Kelly player does not start; the Kilde video plays.",
+  "items": [
+    {
+      "path": "/videos/zverev-roland-garros-2022/",
+      "provider": "youtube",
+      "startSeconds": 1340,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:49:22.841Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/john-tavares-2021-concussion/",
+      "provider": "youtube",
+      "startSeconds": 92,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:50:37.818Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/steve-smith-2019-concussion/",
+      "provider": "youtube",
+      "startSeconds": 150,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:51:04.604Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/george-north-2015-concussion/",
+      "provider": "youtube",
+      "startSeconds": 119,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:51:25.303Z",
+      "lastError": "frame.waitForFunction: Timeout 20000ms exceeded.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/dominic-thiem-2021-wrist/",
+      "provider": "youtube",
+      "startSeconds": 172,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:54:00.793Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/mikaela-shiffrin-2024-abdomen/",
+      "provider": "youtube",
+      "startSeconds": 100,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:55:48.757Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/connor-bedard-jaw-2024/",
+      "provider": "youtube",
+      "startSeconds": 100,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:57:08.901Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/grigor-dimitrov-2025-wimbledon-pectoral/",
+      "provider": "youtube",
+      "startSeconds": 310,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:57:49.161Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/pv-sindhu-2023-french-open-knee/",
+      "provider": "youtube",
+      "startSeconds": 1970,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:58:16.476Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/wout-van-aert-2024-vuelta-knee/",
+      "provider": "youtube",
+      "startSeconds": 179,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:58:49.892Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/trinity-rodman-2024-back/",
+      "provider": "youtube",
+      "startSeconds": 98,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-24T23:59:36.608Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/adam-fantilli-2024-calf/",
+      "provider": "youtube",
+      "startSeconds": 102,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:00:08.589Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/tua-tagovailoa-2024-concussion/",
+      "provider": "youtube",
+      "startSeconds": 120,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:00:32.348Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/jaylon-smith-2016-peroneal-nerve/",
+      "provider": "youtube",
+      "startSeconds": 60,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:01:06.253Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/zack-kelly-2023-ulnar-nerve/",
+      "provider": "mlb",
+      "startSeconds": 0,
+      "attempts": 2,
+      "lastCheckedAt": "2026-12-25T00:14:31.018Z",
+      "lastError": "frame.waitForFunction: Timeout 20000ms exceeded.",
+      "group": "mlbEmbed"
+    },
+    {
+      "path": "/videos/nathan-florence-2023-t12-fracture/",
+      "provider": "youtube",
+      "startSeconds": 450,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:01:57.124Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/billy-kemper-2020-pelvis-knee/",
+      "provider": "youtube",
+      "startSeconds": 740,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:02:17.496Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/missy-franklin-2016-shoulder/",
+      "provider": "youtube",
+      "startSeconds": 130,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:02:37.947Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/jj-watt-2019-pectoral/",
+      "provider": "youtube",
+      "startSeconds": 100,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:03:01.797Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/zoey-clark-2023-disc-nerve/",
+      "provider": "youtube",
+      "startSeconds": 95,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:03:22.516Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/adam-peaty-2022-foot/",
+      "provider": "youtube",
+      "startSeconds": 690,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:03:45.820Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/paula-badosa-2023-spinal-stress-fracture/",
+      "provider": "youtube",
+      "startSeconds": 250,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:04:16.549Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/jake-wightman-2023-foot/",
+      "provider": "youtube",
+      "startSeconds": 330,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:04:39.627Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/molly-seidel-2024-patella/",
+      "provider": "youtube",
+      "startSeconds": 285,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:05:02.770Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/jamahal-hill-2021-elbow/",
+      "provider": "youtube",
+      "startSeconds": 63,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:05:23.090Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/antonio-rodrigo-nogueira-2011-arm/",
+      "provider": "youtube",
+      "startSeconds": 120,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:05:44.053Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/tim-sylvia-2004-arm/",
+      "provider": "youtube",
+      "startSeconds": 530,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:06:04.529Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/ronaldo-jacare-souza-2021-humerus/",
+      "provider": "youtube",
+      "startSeconds": 125,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:06:24.961Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/tom-aspinall-2022-knee/",
+      "provider": "youtube",
+      "startSeconds": 925,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:06:45.424Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/sky-brown-2024-shoulder/",
+      "provider": "youtube",
+      "startSeconds": 90,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:07:17.624Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/tony-hawk-2022-femur/",
+      "provider": "youtube",
+      "startSeconds": 250,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:07:38.894Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/helen-maroulis-2018-concussion/",
+      "provider": "youtube",
+      "startSeconds": 145,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:07:59.337Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/tiger-woods-2008-tibial-stress-fractures/",
+      "provider": "youtube",
+      "startSeconds": 1620,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:08:19.796Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/annemiek-van-vleuten-2022-elbow/",
+      "provider": "youtube",
+      "startSeconds": 273,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:08:43.408Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    },
+    {
+      "path": "/videos/connor-fields-2021-brain-hemorrhage/",
+      "provider": "youtube",
+      "startSeconds": 1475,
+      "attempts": 1,
+      "lastCheckedAt": "2026-12-25T00:09:10.816Z",
+      "lastError": "frame.waitForFunction: Execution context was destroyed, most likely because of a navigation.",
+      "group": "youtubeStartTime"
+    }
+  ]
+}
