@@ -28,6 +28,32 @@ import {
 
 export const CURRENT_PLAYBACK_REGISTRY =
   "docs/reviews/current-playback.v1.json";
+/**
+ * Owner-approved exceptions, each for a single release. An exception is pinned
+ * to the exact decision file, to the preview origin that was played and to the
+ * catalog. It is valid for 24 hours after the owner's decision and is spent as
+ * soon as the deployment record of that release exists.
+ */
+const PLAYBACK_EXCEPTIONS = new Map([
+  [
+    "2026-12-10-nerve-release",
+    {
+      directory: "docs/reviews/2026-12-10-nerve-release",
+      authorizationSha256:
+        "cfcf0f581496f91b226a45c92ed868bccee047d90c50cd6d4d714ea69b479bf1",
+      origin: "https://ef7e4a61.sports-injury-atlas.pages.dev",
+    },
+  ],
+  [
+    "2026-12-25-kilde-release",
+    {
+      directory: "docs/reviews/2026-12-25-kilde-release",
+      authorizationSha256:
+        "46f42381d646c73c81ab771442215c80003181fe2e4827a4feb3f7de09926379",
+      origin: "https://38d3ee2d.sports-injury-atlas.pages.dev",
+    },
+  ],
+]);
 const sha = z.string().regex(/^[a-f0-9]{40}$/);
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
 const registrySchema = z.strictObject({
@@ -180,15 +206,19 @@ export function loadCurrentPlaybackRegistry(
   );
   let deferredPaths: string[] = [];
   let evidenceCommit = registry.sourceCommit;
-  if (registry.status === "pending" && process.env.ATLAS_PLAYBACK_EXCEPTION === "2026-12-10-nerve-release") {
-    const bytes = readPlaybackEvidenceFile(root, "docs/reviews/2026-12-10-nerve-release/authorization.json", 65536);
-    if (sha256Hex(bytes) !== "cfcf0f581496f91b226a45c92ed868bccee047d90c50cd6d4d714ea69b479bf1")
+  const exception =
+    registry.status === "pending"
+      ? PLAYBACK_EXCEPTIONS.get(process.env.ATLAS_PLAYBACK_EXCEPTION ?? "")
+      : undefined;
+  if (exception) {
+    const bytes = readPlaybackEvidenceFile(root, `${exception.directory}/authorization.json`, 65536);
+    if (sha256Hex(bytes) !== exception.authorizationSha256)
       throw new Error("Playback exception scope changed");
     const decision = JSON.parse(bytes.toString("utf8"));
     const age = options.now.getTime() - Date.parse(decision.authorizedAt);
     if (!(age >= 0 && age < 86400000) || decision.catalogDigest !== registry.catalogDigest ||
-        registry.origin !== "https://ef7e4a61.sports-injury-atlas.pages.dev" ||
-        existsSync(join(root,"docs/reviews/2026-12-10-nerve-release/deployment.json")))
+        registry.origin !== exception.origin ||
+        existsSync(join(root, exception.directory, "deployment.json")))
       throw new Error("Playback exception is expired, consumed, or for a different catalog");
     execFileSync("git", ["merge-base","--is-ancestor",decision.sourceCommit,"HEAD"], {cwd:root});
     const changes = execFileSync("git", ["diff","--name-only",decision.sourceCommit,"HEAD"], {cwd:root,encoding:"utf8"})
