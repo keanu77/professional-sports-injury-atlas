@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-11",
+  "timezone": "Asia/Taipei",
+  "actor": "project-owner-in-this-conversation",
+  "authorizationQuote": "Kilde 案例頁目前只寫肩關節脫位和小腿割傷，沒寫神經損傷，跟投影片不完全一致。要補",
+  "authorizationContext": "The owner's lecture deck (Seeing the Nerve, Final_53, slide 36) links to this case page and states the calf nerve damage. The assistant pointed out that the page did not mention it; the owner replied with the quote above.",
+  "scope": "one-event-fact-addition",
+  "slug": "aleksander-kilde-2024-shoulder",
+  "changedFields": [
+    "injury",
+    "sources[5]",
+    "sources[6]",
+    "mechanism.limitation",
+    "checkedAt",
+    "timeline[2]",
+    "timeline[3]"
+  ],
+  "unchanged": "eventDate, returnDate, context, videoUrl, sources[1-4], mechanism.title, mechanism.summary, mechanism.steps, mechanism.explanation, timeline[1] and timeline[4], the clip record in batch-34.v1.json, video-content-types tags and segments, the return report.",
+  "sourceWordingChecked": [
+    {
+      "url": "https://www.clickorlando.com/sports/2024/01/18/downhill-racer-aleksander-aamodt-kilde-to-have-2nd-operation-after-high-speed-crash-at-wengen/",
+      "publisher": "Associated Press (syndicated by WKMG ClickOrlando)",
+      "publishedAt": "2024-01-18",
+      "quote": "The first surgery Saturday in the Swiss capital Bern was urgent to repair a severe cut and nerve damage in his right calf.",
+      "readMethod": "direct-html",
+      "sha256": "65e26472174416189216755e64d3ee973dc945dcb00e6c0d33db931256b43e28"
+    },
+    {
+      "url": "https://sports.yahoo.com/article/norwegian-skier-kilde-says-leg-193133475.html",
+      "publisher": "Associated Press (Eric Willemsen, syndicated by Yahoo Sports)",
+      "publishedAt": "2025-10-24",
+      "quote": "\"The leg will never be 100 percent, no,\" Kilde said on the eve of Sunday's season opener of the men's World Cup season.",
+      "secondQuote": "While \"nerves take a long time to heal\" in his leg, the shoulder has been causing him the most problems since.",
+      "readMethod": "direct-html",
+      "sha256": "1abf7bf689d44dff591b65d40f8edd788ba14c26f7f5f1b3ccd8853c6a731a40"
+    }
+  ],
+  "notStated": [
+    "Which nerve was injured: no source names it.",
+    "What caused the cut (for example a ski edge): no primary source found.",
+    "The side of the shoulder: AP (2024-01-18) says right; a later ESPN report says left. The page keeps the side-free wording it already had.",
+    "A web summary said he could not lift his toes; its source was not found, so it is not used."
+  ]
+}

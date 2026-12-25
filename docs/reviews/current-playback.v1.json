@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "status": "ready",
-  "sourceCommit": "147bb0d61b0e87245bbe5f3bb0456c1112221d83",
-  "inputTreeDigest": "bf836735b9b470d2c68059fcbaf05c8c9c00767b6b2b1691ef803c0c8b3dea6c",
-  "catalogDigest": "864c20185d3e77b437b0d8d80a08db4d85f45dd4b4c120d0f9683059f1189804",
-  "origin": "https://78286c66.sports-injury-atlas.pages.dev",
+  "status": "pending",
+  "sourceCommit": "5aa8dac12abe09bca2fc650a5d2d2776d86641ef",
+  "inputTreeDigest": "e6ab82ec599143765f19d3c9189da6f6bcc416f1dc2d952d91ba89b06d5ad5b7",
+  "catalogDigest": "0e6e22d73208dfebfcbb4b4cc8cb22a8b8ab23fc3ae8a0197621df6a7994599c",
+  "origin": "https://38d3ee2d.sports-injury-atlas.pages.dev",
   "receiptFiles": [
     {
-      "path": "docs/reviews/2026-12-10-english-release/playback-zh.json",
-      "sha256": "f8e1ebb751812ddbeb5f1a3a2d6095780fb6ac0d547ba256d9a16c8e43abd6ab"
+      "path": "docs/reviews/2026-12-25-kilde-release/playback.json",
+      "sha256": "ebbdacb96c638708c11f4c346945e616b6a89608c4a01f0fc797c45ffff0d4d0"
     }
   ],
-  "note": "本次英文版發布接受 34 支影片的桌機站內指定時間點播放限制。中英文各 204 支桌機實播通過，34 支在 Chrome 的 iPhone 13 模擬環境實播通過；這 34 支的桌機 YouTube 原始頁皆已驗證。"
+  "note": "本次 Kilde 案例修正發布依擁有者 2026-12-25 的單次例外進行，狀態維持 pending。203 支在預覽站桌機實播通過；35 支沒有通過紀錄（34 支 YouTube 指定時間點播放、1 支 MLB 嵌入播放器），名單與原因見 docs/reviews/2026-12-25-kilde-release/。實播的應用程式版本是 b88c6ce，本檔的 sourceCommit 是只多了發布檢查程式修改的版本。下一次發布需要新的實播紀錄，這次例外不能重用。"
 }
