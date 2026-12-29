@@ -81,12 +81,7 @@ function setupEmbed(root: HTMLElement): void {
       );
     button.setAttribute(
       "aria-label",
-      root.dataset.videoProvider === "mlb"
-        ? uiText(
-            "重新開啟 MLB 官方影片播放器框架",
-            "Reopen the official MLB player",
-          )
-        : uiText("重新載入 YouTube 播放器", "Reload the YouTube player"),
+      uiText("重新載入 YouTube 播放器", "Reload the YouTube player"),
     );
     if (restoreFocus) button.focus();
   };
@@ -102,7 +97,7 @@ function setupEmbed(root: HTMLElement): void {
     const provider = root.dataset.videoProvider ?? "youtube";
     let embedSrc: string;
     try {
-      if (provider === "mlb") {
+      if (provider !== "youtube") {
         const embed = observationEmbedFor("mlb", root.dataset.videoKey ?? "");
         if (embed === null) return;
         embedSrc = embed.src;
@@ -120,13 +115,10 @@ function setupEmbed(root: HTMLElement): void {
     controller.state = "loading";
     root.dataset.videoState = "loading";
     if (status !== null)
-      status.textContent =
-        provider === "mlb"
-          ? uiText(
-              "正在開啟 MLB 官方影片播放器框架…",
-              "Opening the official MLB player…",
-            )
-          : uiText("正在載入 YouTube 播放器…", "Loading the YouTube player…");
+      status.textContent = uiText(
+        "正在載入 YouTube 播放器…",
+        "Loading the YouTube player…",
+      );
     if (failureNote !== null) failureNote.hidden = true;
 
     const iframe = document.createElement("iframe");
@@ -147,23 +139,10 @@ function setupEmbed(root: HTMLElement): void {
     iframe.allow = "encrypted-media; picture-in-picture; fullscreen";
     iframe.allowFullscreen = true;
     iframe.className = "case-video-frame";
-    if (provider === "mlb")
-      iframe.addEventListener("error", () => fail(iframe), { once: true });
 
     facade.hidden = true;
     stage.prepend(iframe);
     iframe.focus();
-
-    if (provider === "mlb") {
-      controller.state = "requested";
-      root.dataset.videoState = "requested";
-      if (status !== null)
-        status.textContent = uiText(
-          "已開啟 MLB 官方影片播放器框架；若無法播放，請使用下方原始影片連結。",
-          "The MLB player is open. If playback is unavailable, use the original video link below.",
-        );
-      return;
-    }
 
     loadIframeApi()
       .then((namespace) => {

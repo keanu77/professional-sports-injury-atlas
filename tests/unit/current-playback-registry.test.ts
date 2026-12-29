@@ -238,6 +238,65 @@ describe("current playback release registry", () => {
       loadCurrentPlaybackRegistry(f.root, { inventory: more, now }),
     ).toThrow("/videos/second/");
   });
+  it("exempts only governed external-link-only MLB pages while enforcing all YouTube pages and rejecting unapproved MLB URLs", () => {
+    const f = fixture();
+    const mlbEntry: PublicInventoryEntry = {
+      slug: "zack-kelly-2023-ulnar-nerve",
+      path: "/videos/zack-kelly-2023-ulnar-nerve/",
+      provider: "mlb",
+      videoUrl:
+        "https://www.mlb.com/redsox/video/zack-kelly-leaves-with-injury",
+      startSeconds: 0,
+      durationSeconds: 44,
+      captionRequired: false,
+      sourceUrls: [],
+      references: [],
+    };
+    const withMlb = [...inventory, mlbEntry];
+    f.registry.catalogDigest = publicInventoryDigest(withMlb);
+    f.write(
+      receiptPath,
+      JSON.stringify([
+        { ...f.receipt, catalogDigest: f.registry.catalogDigest },
+      ]),
+    );
+    f.registry.receiptFiles[0]!.sha256 = sha256Hex(
+      readFileSync(join(f.root, receiptPath)),
+    );
+    f.save();
+    const loaded = loadCurrentPlaybackRegistry(f.root, {
+      inventory: withMlb,
+      now,
+    });
+    expect(loaded?.proofsByPath.size).toBe(1);
+    expect(loaded?.externalLinkOnlyPaths).toEqual([
+      "/videos/zack-kelly-2023-ulnar-nerve/",
+    ]);
+
+    const unapprovedMlb = [
+      ...inventory,
+      {
+        ...mlbEntry,
+        slug: "unapproved-mlb",
+        path: "/videos/unapproved-mlb/",
+        videoUrl: "https://www.mlb.com/redsox/video/unapproved-clip",
+      },
+    ];
+    f.registry.catalogDigest = publicInventoryDigest(unapprovedMlb);
+    f.write(
+      receiptPath,
+      JSON.stringify([
+        { ...f.receipt, catalogDigest: f.registry.catalogDigest },
+      ]),
+    );
+    f.registry.receiptFiles[0]!.sha256 = sha256Hex(
+      readFileSync(join(f.root, receiptPath)),
+    );
+    f.save();
+    expect(() =>
+      loadCurrentPlaybackRegistry(f.root, { inventory: unapprovedMlb, now }),
+    ).toThrow("/videos/unapproved-mlb/");
+  });
   it("rejects traversal, duplicate files and symlink files/directories", () => {
     const f = fixture();
     f.registry.receiptFiles[0]!.path = "docs/reviews/../outside.json";

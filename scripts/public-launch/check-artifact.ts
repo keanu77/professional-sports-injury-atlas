@@ -310,13 +310,16 @@ for (const item of [
     `Missing sourced event report: ${item.slug}`,
   );
   if ("provider" in item && item.provider === "mlb") {
+    const normalizedHtml = html.replace(/\s+/g, " ");
     assert.ok(
-      html.includes('data-video-provider="mlb"') &&
-        html.includes('data-video-key="zack-kelly-leaves-with-injury"') &&
-        html.includes("播放器尚未載入，不會在此時連線至第三方影音服務。") &&
-        html.includes("點擊後才會連線至 Streamable") &&
-        !html.includes("streamable.com/m/"),
-      `MLB facade must require consent and must not expose an eager embed: ${item.slug}`,
+      html.includes('data-video-external=""') &&
+        html.includes('data-video-provider="mlb"') &&
+        html.includes(`href="${item.videoUrl}"`) &&
+        normalizedHtml.includes("前往 MLB 官網觀看") &&
+        !html.includes("data-video-embed") &&
+        !html.includes("data-video-load") &&
+        !html.includes("streamable.com"),
+      `MLB page must link directly to MLB.com without an in-site embed: ${item.slug}`,
     );
   }
 }
@@ -384,13 +387,25 @@ assert.deepEqual(
   "Public version marker must identify the exact build commit",
 );
 const partialPlayback = process.env.ATLAS_PLAYBACK_EXCEPTION
-  ? (await import("./current-playback")).loadCurrentPlaybackRegistry(process.cwd(), {
-        inventory: (await import("../lib/public-video-inventory")).loadPublicVideoInventory(),
+  ? (await import("./current-playback")).loadCurrentPlaybackRegistry(
+      process.cwd(),
+      {
+        inventory: (
+          await import("../lib/public-video-inventory")
+        ).loadPublicVideoInventory(),
         now: new Date(),
-      })
+      },
+    )
   : null;
 const receipt = {
-  ...(partialPlayback ? { playback: { verified: partialPlayback.proofsByPath.size, deferred: partialPlayback.deferredPaths } } : {}),
+  ...(partialPlayback
+    ? {
+        playback: {
+          verified: partialPlayback.proofsByPath.size,
+          deferred: partialPlayback.deferredPaths,
+        },
+      }
+    : {}),
   schemaVersion: 1,
   decision: "decision-21",
   mode: "public",

@@ -17,6 +17,10 @@ import {
   type CurrentPlaybackReceipt,
 } from "../../src/lib/video/playback-evidence";
 import {
+  observationCanonicalUrlFor,
+  requiresObservationInSitePlayback,
+} from "../../src/lib/videos/observation-provider";
+import {
   publicInventoryDigest,
   type PublicInventoryEntry,
 } from "../../src/lib/videos/public-inventory";
@@ -178,6 +182,17 @@ export interface LoadedCurrentPlayback {
   receiptCount: number;
   proofsByPath: Map<string, CurrentPlaybackReceipt>;
   deferredPaths: string[];
+  externalLinkOnlyPaths: string[];
+}
+
+function isGovernedExternalLinkOnly(entry: PublicInventoryEntry): boolean {
+  if (entry.provider === "youtube") return false;
+  const videoId =
+    new URL(entry.videoUrl).pathname.split("/").filter(Boolean).at(-1) ?? "";
+  return (
+    observationCanonicalUrlFor(entry.provider, videoId) === entry.videoUrl &&
+    !requiresObservationInSitePlayback(entry.provider, videoId)
+  );
 }
 
 /** Null means absent registry only. Pending/invalid/incomplete never fall back. */
@@ -211,19 +226,47 @@ export function loadCurrentPlaybackRegistry(
       ? PLAYBACK_EXCEPTIONS.get(process.env.ATLAS_PLAYBACK_EXCEPTION ?? "")
       : undefined;
   if (exception) {
-    const bytes = readPlaybackEvidenceFile(root, `${exception.directory}/authorization.json`, 65536);
+    const bytes = readPlaybackEvidenceFile(
+      root,
+      `${exception.directory}/authorization.json`,
+      65536,
+    );
     if (sha256Hex(bytes) !== exception.authorizationSha256)
       throw new Error("Playback exception scope changed");
     const decision = JSON.parse(bytes.toString("utf8"));
     const age = options.now.getTime() - Date.parse(decision.authorizedAt);
-    if (!(age >= 0 && age < 86400000) || decision.catalogDigest !== registry.catalogDigest ||
-        registry.origin !== exception.origin ||
-        existsSync(join(root, exception.directory, "deployment.json")))
-      throw new Error("Playback exception is expired, consumed, or for a different catalog");
-    execFileSync("git", ["merge-base","--is-ancestor",decision.sourceCommit,"HEAD"], {cwd:root});
-    const changes = execFileSync("git", ["diff","--name-only",decision.sourceCommit,"HEAD"], {cwd:root,encoding:"utf8"})
-      .trim().split("\n").filter(isReleaseInputPath);
-    if (changes.some(path => !["scripts/public-launch/current-playback.ts","scripts/public-launch/check-release.ts","scripts/public-launch/check-artifact.ts"].includes(path)))
+    if (
+      !(age >= 0 && age < 86400000) ||
+      decision.catalogDigest !== registry.catalogDigest ||
+      registry.origin !== exception.origin ||
+      existsSync(join(root, exception.directory, "deployment.json"))
+    )
+      throw new Error(
+        "Playback exception is expired, consumed, or for a different catalog",
+      );
+    execFileSync(
+      "git",
+      ["merge-base", "--is-ancestor", decision.sourceCommit, "HEAD"],
+      { cwd: root },
+    );
+    const changes = execFileSync(
+      "git",
+      ["diff", "--name-only", decision.sourceCommit, "HEAD"],
+      { cwd: root, encoding: "utf8" },
+    )
+      .trim()
+      .split("\n")
+      .filter(isReleaseInputPath);
+    if (
+      changes.some(
+        (path) =>
+          ![
+            "scripts/public-launch/current-playback.ts",
+            "scripts/public-launch/check-release.ts",
+            "scripts/public-launch/check-artifact.ts",
+          ].includes(path),
+      )
+    )
       throw new Error("Application differs from playback exception candidate");
     evidenceCommit = decision.sourceCommit;
     deferredPaths = decision.pending;
@@ -269,7 +312,12 @@ export function loadCurrentPlaybackRegistry(
     );
   }
   const proofsByPath = new Map<string, CurrentPlaybackReceipt>();
+  const externalLinkOnlyPaths: string[] = [];
   for (const entry of options.inventory) {
+    if (isGovernedExternalLinkOnly(entry)) {
+      externalLinkOnlyPaths.push(entry.path);
+      continue;
+    }
     const result = selectCurrentPlaybackEvidence(
       receipts,
       {
@@ -283,23 +331,37 @@ export function loadCurrentPlaybackRegistry(
       },
       options.now,
     );
-    if (!result.receipt && deferredPaths.includes(entry.path) &&
-        result.reasons.every(reason => ["latest-attempt-not-played","missing-playback-progress"].includes(reason))) continue;
+    if (
+      !result.receipt &&
+      deferredPaths.includes(entry.path) &&
+      result.reasons.every((reason) =>
+        ["latest-attempt-not-played", "missing-playback-progress"].includes(
+          reason,
+        ),
+      )
+    )
+      continue;
     if (!result.receipt)
       throw new Error(
         `Current playback rejected for ${entry.path}: ${result.reasons.join(", ")}`,
       );
     proofsByPath.set(entry.path, result.receipt);
   }
+  const externalSet = new Set(externalLinkOnlyPaths);
+  const deferredPlayable = deferredPaths.filter(
+    (path) => !externalSet.has(path),
+  );
   if (
     !options.inventory.length ||
-    proofsByPath.size + deferredPaths.length !== options.inventory.length
+    proofsByPath.size + deferredPlayable.length + externalSet.size !==
+      options.inventory.length
   )
     throw new Error("Current playback must cover every unique public path");
   return {
     registry,
     sourceCommit: registry.sourceCommit,
     deferredPaths,
+    externalLinkOnlyPaths,
     receiptCount: receipts.length,
     proofsByPath,
   };

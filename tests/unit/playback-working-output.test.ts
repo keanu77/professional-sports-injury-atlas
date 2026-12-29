@@ -188,4 +188,64 @@ describe("playback working receipts and resume", () => {
       ).reasons,
     ).toContain("latest-attempt-not-played");
   });
+
+  it("skips browser playback for governed external-link-only MLB entries without failing", async () => {
+    const f = fixture();
+    vi.resetModules();
+    const browser = { newPage: vi.fn(), close: vi.fn() };
+    vi.doMock("@playwright/test", () => ({
+      chromium: { launch: vi.fn().mockResolvedValue(browser) },
+    }));
+    vi.doMock("node:child_process", () => ({
+      execFileSync: (_command: string, args: string[]) => f.git(...args),
+    }));
+    const mlbInventory = [
+      {
+        slug: "zack-kelly-2023-ulnar-nerve",
+        path: "/videos/zack-kelly-2023-ulnar-nerve/",
+        videoUrl:
+          "https://www.mlb.com/redsox/video/zack-kelly-leaves-with-injury",
+        provider: "mlb",
+        startSeconds: 0,
+        captionRequired: false,
+      },
+    ];
+    vi.doMock("tsx/esm/api", () => ({
+      tsImport: async (specifier: string) => {
+        if (specifier.endsWith("public-video-inventory.ts"))
+          return { loadPublicVideoInventory: () => mlbInventory };
+        if (specifier.endsWith("public-inventory.ts"))
+          return { publicInventoryDigest: () => catalogDigest };
+        if (specifier.endsWith("observation-provider.ts"))
+          return { observationEmbedFor: () => null };
+        if (specifier.endsWith("current-playback.ts"))
+          return { assertPlaybackSourceInputsUnchanged: () => undefined };
+        if (specifier.endsWith("playback-evidence.ts"))
+          return { ownedPlaybackOrigin, selectCurrentPlaybackEvidence };
+        throw new Error(`Unexpected import: ${specifier}`);
+      },
+    }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ commit: f.sourceCommit }),
+      }),
+    );
+    f.save([]);
+    process.argv = [
+      process.execPath,
+      "verify-expansion-playback.mjs",
+      origin,
+      f.output,
+      "zack-kelly-2023-ulnar-nerve",
+    ];
+    process.exitCode = undefined;
+    const modulePath =
+      "../../scripts/public-launch/verify-expansion-playback.mjs";
+    await import(modulePath);
+    expect(browser.newPage).not.toHaveBeenCalled();
+    expect(process.exitCode).toBeUndefined();
+    expect(JSON.parse(readFileSync(f.output, "utf8"))).toEqual([]);
+  });
 });

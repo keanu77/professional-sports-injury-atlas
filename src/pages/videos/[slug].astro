@@ -136,105 +136,122 @@ const contents = [
           { "clip-layout-expanded": eventUpdate?.mechanism },
         ]}
       >
-        <section
-          class="clip-player"
-          id="clip-video"
-          aria-label={`${clip.name}影片`}
-          data-video-embed
-          data-video-scope={clip.slug}
-          data-video-provider={provider}
-          data-video-id={provider === "youtube" ? clip.videoId : undefined}
-          data-video-key={provider === "mlb" ? clip.videoId : undefined}
-          data-video-start={clip.startSeconds}
-          data-video-title={`${clip.name}：${clip.event}`}
-        >
-          <div data-video-stage>
-            <div class="clip-facade" data-video-facade>
-              {
-                provider === "youtube" ? (
-                  <VideoThumbnail videoId={clip.videoId} priority />
-                ) : (
-                  <div class="provider-facade" data-observation-provider="mlb">
-                    <span>MLB 官方影片</span>
-                    <strong>
-                      {clip.name}：{clip.event}
-                    </strong>
-                    <p>播放器尚未載入，不會在此時連線至第三方影音服務。</p>
-                  </div>
-                )
-              }
-              <button
-                type="button"
-                data-video-load
-                hidden
-                aria-describedby={`video-status-${clip.slug}`}
-              >
-                <span aria-hidden="true">▶</span> 載入 {
-                  provider === "mlb" ? "MLB 官方影片" : "YouTube 播放器"
-                }
-                <small
-                  >點擊後才會連線至 {
-                    provider === "mlb" ? "Streamable" : "YouTube"
-                  }</small
-                >
-              </button>
-            </div>
-            <p data-video-failure hidden>
-              播放器載入失敗，請使用下方原始影片連結。
-            </p>
-          </div>
-          <p
-            id={`video-status-${clip.slug}`}
-            class="video-status"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            data-video-status
-          >
-          </p>
-          <p class="clip-source">
-            <a href={watchUrl.href} target="_blank" rel="noopener noreferrer"
-              >{clip.publisher} · 觀看原始影片 ↗</a
+        {
+          provider === "mlb" ? (
+            <section
+              class="clip-player"
+              id="clip-video"
+              aria-label={`${clip.name}影片`}
+              data-video-external=""
+              data-video-provider="mlb"
             >
-          </p>
-          <p class="clip-meta">
-            影片全長 {formatDurationLabel(clip.durationSeconds)} ·
-            {
-              clip.startSeconds > 0
-                ? `從 ${formatDurationLabel(clip.startSeconds)} 附近開始 · `
-                : ""
-            }{
-              clip.captionStatus === "available"
-                ? "字幕可由播放器開啟"
-                : clip.captionStatus === "unavailable"
-                  ? "原始影片未提供字幕"
-                  : "字幕請以播放器提供為準"
-            }
-          </p>
-          {
-            clip.durationSeconds >= 300 && (
-              <aside
-                class="watch-guide"
-                aria-label="長影片觀看提示"
-                data-watch-guide
-              >
-                <p>
-                  {hasMarkedSegments
-                    ? "本頁已標記部分片段，可依主題選擇起點。"
-                    : "這是較長的影片，目前尚未整理核心片段時間碼。預設播放起點不代表建議教學段落。"}
-                </p>
+              <div class="clip-facade" data-video-external-card>
+                <div class="provider-facade" data-observation-provider="mlb">
+                  <span>MLB 官方影片</span>
+                  <strong>
+                    {clip.name}：{clip.event}
+                  </strong>
+                  <p>本頁不載入站內播放器，請前往 MLB 官網觀看原始片段。</p>
+                </div>
                 <a
-                  href={
-                    hasMarkedSegments ? "#clip-segments" : "#clip-highlights"
-                  }
+                  class="clip-external-link"
+                  data-video-source-link
+                  href={watchUrl.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {hasMarkedSegments ? "選擇已標記片段" : "先讀影片文字重點"}
+                  <span>
+                    前往 MLB 官網觀看 <span aria-hidden="true">↗</span>
+                  </span>
+                  <small>開啟 MLB 官方影片頁（新分頁）</small>
                 </a>
-                <a href="#clip-follow-up">查看傷勢與後續來源</a>
-              </aside>
-            )
-          }
-        </section>
+              </div>
+              <p class="clip-meta">
+                影片全長 {formatDurationLabel(clip.durationSeconds)} · 字幕請以
+                MLB 官網提供為準
+              </p>
+            </section>
+          ) : (
+            <section
+              class="clip-player"
+              id="clip-video"
+              aria-label={`${clip.name}影片`}
+              data-video-embed
+              data-video-scope={clip.slug}
+              data-video-provider={provider}
+              data-video-id={clip.videoId}
+              data-video-start={clip.startSeconds}
+              data-video-title={`${clip.name}：${clip.event}`}
+            >
+              <div data-video-stage>
+                <div class="clip-facade" data-video-facade>
+                  <VideoThumbnail videoId={clip.videoId} priority />
+                  <button
+                    type="button"
+                    data-video-load
+                    hidden
+                    aria-describedby={`video-status-${clip.slug}`}
+                  >
+                    <span aria-hidden="true">▶</span> 載入 YouTube 播放器
+                    <small>點擊後才會連線至 YouTube</small>
+                  </button>
+                </div>
+                <p data-video-failure hidden>
+                  播放器載入失敗，請使用下方原始影片連結。
+                </p>
+              </div>
+              <p
+                id={`video-status-${clip.slug}`}
+                class="video-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-video-status
+              ></p>
+              <p class="clip-source">
+                <a
+                  href={watchUrl.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {clip.publisher} · 觀看原始影片 ↗
+                </a>
+              </p>
+              <p class="clip-meta">
+                影片全長 {formatDurationLabel(clip.durationSeconds)} ·
+                {clip.startSeconds > 0
+                  ? `從 ${formatDurationLabel(clip.startSeconds)} 附近開始 · `
+                  : ""}
+                {clip.captionStatus === "available"
+                  ? "字幕可由播放器開啟"
+                  : clip.captionStatus === "unavailable"
+                    ? "原始影片未提供字幕"
+                    : "字幕請以播放器提供為準"}
+              </p>
+              {clip.durationSeconds >= 300 && (
+                <aside
+                  class="watch-guide"
+                  aria-label="長影片觀看提示"
+                  data-watch-guide
+                >
+                  <p>
+                    {hasMarkedSegments
+                      ? "本頁已標記部分片段，可依主題選擇起點。"
+                      : "這是較長的影片，目前尚未整理核心片段時間碼。預設播放起點不代表建議教學段落。"}
+                  </p>
+                  <a
+                    href={
+                      hasMarkedSegments ? "#clip-segments" : "#clip-highlights"
+                    }
+                  >
+                    {hasMarkedSegments ? "選擇已標記片段" : "先讀影片文字重點"}
+                  </a>
+                  <a href="#clip-follow-up">查看傷勢與後續來源</a>
+                </aside>
+              )}
+            </section>
+          )
+        }
         <div class="clip-notes">
           <section
             id="clip-highlights"
@@ -646,6 +663,31 @@ const contents = [
     font-size: 0.75rem;
     margin-top: 0.25rem;
   }
+  .clip-external-link {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.75rem;
+    font: 600 1rem var(--font-body);
+    padding: 1rem;
+    border: 0;
+    border-radius: 24px;
+    background: var(--color-brand-primary);
+    color: var(--color-on-brand);
+    text-align: center;
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .clip-external-link:hover {
+    text-decoration: underline;
+  }
+  .clip-external-link:focus-visible {
+    outline: 3px solid var(--color-on-brand);
+    outline-offset: -4px;
+  }
+  .clip-external-link small {
+    font-weight: 400;
+  }
 
   .clip-meta {
     color: var(--color-ink-muted);
@@ -738,7 +780,8 @@ const contents = [
     .clip-player {
       padding: 0.5rem;
     }
-    .clip-facade button {
+    .clip-facade button,
+    .clip-external-link {
       font-size: 0.85rem;
     }
   }

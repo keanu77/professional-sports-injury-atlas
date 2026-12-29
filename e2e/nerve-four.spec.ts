@@ -149,32 +149,38 @@ test("one nerve entry opens all four cases and preserves anatomical navigation",
   }
 });
 
-test("Kelly loads only the allowlisted iframe after consent, without YouTube telemetry", async ({
+test("Kelly links directly to MLB.com in both languages without an in-site player or third-party requests", async ({
   page,
 }) => {
   const unexpected: string[] = [];
   page.on("request", (request) => {
-    if (/youtube|ytimg|\/api\/.*play/.test(request.url()))
+    if (/youtube|ytimg|streamable|\/api\/.*play/.test(request.url()))
       unexpected.push(request.url());
   });
-  // This verifies our integration only, NOT remote playback or embed availability.
-  await page.route("https://streamable.com/**", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/html",
-      body: "<!doctype html><title>Embed integration fixture</title>",
-    }),
-  );
   await page.goto("/videos/zack-kelly-2023-ulnar-nerve/");
   await expect(page.locator("iframe")).toHaveCount(0);
-  await page.getByRole("button", { name: /載入 MLB 官方影片/ }).click();
-  await expect(page.locator("iframe")).toHaveAttribute(
-    "src",
-    "https://streamable.com/m/zack-kelly-leaves-with-injury?partnerId=web_video-playback-page_video-share",
-  );
-  await expect(page.locator(".clip-source a")).toHaveAttribute(
+  await expect(page.locator("[data-video-embed]")).toHaveCount(0);
+  await expect(page.locator("[data-video-load]")).toHaveCount(0);
+  await expect(page.locator("[data-video-external]")).toHaveCount(1);
+  const zhLink = page.getByRole("link", { name: /前往 MLB 官網觀看/ });
+  await expect(zhLink).toBeVisible();
+  await expect(zhLink).toHaveAttribute(
     "href",
     "https://www.mlb.com/redsox/video/zack-kelly-leaves-with-injury",
   );
+  await expectNoAxeViolations(page);
+
+  await page.goto("/en/videos/zack-kelly-2023-ulnar-nerve/");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator("[data-video-embed]")).toHaveCount(0);
+  await expect(page.locator("[data-video-load]")).toHaveCount(0);
+  await expect(page.locator("[data-video-external]")).toHaveCount(1);
+  const enLink = page.getByRole("link", { name: /Watch on MLB\.com/ });
+  await expect(enLink).toBeVisible();
+  await expect(enLink).toHaveAttribute(
+    "href",
+    "https://www.mlb.com/redsox/video/zack-kelly-leaves-with-injury",
+  );
+  await expectNoAxeViolations(page);
   expect(unexpected).toEqual([]);
 });
