@@ -23,6 +23,9 @@ artifacts/public-preview/
 artifacts/lighthouse-public-preview.json
 artifacts/public-preview-test-results/
 artifacts/public-video-inventory.v1.json
+artifacts/public-video-health.v2.json
+artifacts/public-video-health-ledger.v1.json
+artifacts/previous-health-ledger.zip
 artifacts/playback-inventory.v1.json
 artifacts/playback-current.json
 

@@ -143,6 +143,22 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   for (const item of items) {
     if (completed.has(item.path)) continue;
+    if (
+      item.provider === "mlb" &&
+      observationEmbedFor(
+        "mlb",
+        new URL(item.videoUrl).pathname.split("/").filter(Boolean).at(-1) ?? "",
+      ) === null
+    ) {
+      completed.set(item.path, {
+        path: item.path,
+        status: "external-link-only",
+      });
+      console.log(
+        JSON.stringify({ path: item.path, status: "external-link-only" }),
+      );
+      continue;
+    }
     const page = await browser.newPage({ locale: "zh-TW" });
     const result = {
       url: item.videoUrl,
@@ -276,7 +292,9 @@ try {
 if (
   completed.size !== items.length ||
   [...completed.values()].some(
-    (receipt) => receipt.status !== "played" || receipt.error,
+    (receipt) =>
+      !["played", "external-link-only"].includes(receipt.status) ||
+      receipt.error,
   )
 )
   process.exitCode = 1;

@@ -1,9 +1,6 @@
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import { parseYouTubeVideoId } from "./youtube";
-import {
-  observationCanonicalUrlFor,
-  observationEmbedFor,
-} from "../videos/observation-provider";
+import { observationCanonicalUrlFor } from "../videos/observation-provider";
 
 export const HEALTH_USER_AGENT =
   "SportsInjuryAtlasHealth/1.0 (+https://github.com/keanu77/professional-sports-injury-atlas)";
@@ -236,6 +233,80 @@ export function healthExitCode(artifact: PublicVideoHealthArtifact): number {
       : 0;
 }
 
+export interface HealthLedgerSummaryInput {
+  continuity: string;
+  changes: readonly unknown[];
+  entries: ReadonlyArray<{
+    active: boolean;
+    status: string;
+    owner: string | null;
+  }>;
+}
+
+export function renderHealthStepSummary(
+  artifact: PublicVideoHealthArtifact,
+  ledger: HealthLedgerSummaryInput,
+): string {
+  const { summary, provenance } = artifact;
+  const lines = [
+    `## Public source/video health: ${artifact.overallStatus}`,
+    "",
+  ];
+  if (artifact.overallStatus === "degraded") {
+    const details: string[] = [];
+    if (summary.indeterminateSources > 0) {
+      const blockedReasons = Object.fromEntries(
+        Object.entries(summary.sourceReasons).filter(
+          ([reason]) =>
+            !["ok", "not-found", "gone", "invalid-url"].includes(reason),
+        ),
+      );
+      details.push(
+        `${summary.indeterminateSources} external source URL(s) blocked or rate-limited automated probes (${JSON.stringify(blockedReasons)})`,
+      );
+    }
+    if (summary.indeterminateMetadata > 0) {
+      details.push(
+        `${summary.indeterminateMetadata} video metadata check(s) returned indeterminate responses`,
+      );
+    }
+    if (summary.embedChecksIndeterminate > 0) {
+      details.push(
+        `${summary.embedChecksIndeterminate} YouTube Data API embed check(s) returned indeterminate responses`,
+      );
+    }
+    if (summary.embedChecksSkipped > 0) {
+      details.push(
+        `YOUTUBE_API_KEY is not configured (${summary.embedChecksSkipped} YouTube Data API embed check(s) skipped)`,
+      );
+    }
+    if (artifact.videos.some((v) => v.embedMarkup.status === "absent")) {
+      details.push(
+        "one or more YouTube oEmbed responses omitted iframe markup",
+      );
+    }
+    lines.push(
+      "> [!WARNING]",
+      `> Automated verification was incomplete (${details.join("; ")}). No confirmed broken source URL (HTTP 404/410) or non-embeddable video was detected; review the uploaded \`public-video-health\` artifact if manual follow-up is needed.`,
+      "",
+    );
+  }
+  lines.push(
+    `- Sources: ${summary.sourceUrls}; unavailable: ${summary.unavailableSources}; indeterminate: ${summary.indeterminateSources}.`,
+    `- Source reasons: ${JSON.stringify(summary.sourceReasons)}.`,
+    `- Metadata unavailable/indeterminate: ${summary.unavailableMetadata}/${summary.indeterminateMetadata}.`,
+    `- Public oEmbed markup present: ${summary.embedMarkupPresent}/${summary.videos}.`,
+    `- API embed checks completed/skipped/indeterminate: ${summary.embedChecksCompleted}/${summary.embedChecksSkipped}/${summary.embedChecksIndeterminate}.`,
+    `- Checkout/deployment: ${provenance.sourceCommit}/${provenance.deploymentCommit ?? "unknown"}; ${provenance.deploymentMatch}; dirty: ${provenance.sourceDirty}.`,
+    `- Catalog: ${provenance.catalogDigest}; ledger continuity: ${ledger.continuity}; changed records: ${ledger.changes.length}.`,
+    `- Open ledger records: ${ledger.entries.filter((entry) => entry.active && entry.status !== "available").length}; unassigned: ${ledger.entries.filter((entry) => entry.active && entry.status !== "available" && entry.owner === null).length}.`,
+    "- Playback was not tested. Metadata, iframe markup and API flags do not prove playback in a viewer's browser or region.",
+    "- Exit codes: 0 = complete checks; 1 = confirmed failure (fails workflow); 2 = incomplete verification such as external anti-bot blocks or missing YOUTUBE_API_KEY (reported as workflow warning).",
+    "",
+  );
+  return lines.join("\n");
+}
+
 export async function monitorPublicVideos(
   inputs: readonly PublicVideoHealthInput[],
   options: HealthMonitorOptions = {},
@@ -443,8 +514,7 @@ export async function monitorPublicVideos(
       if (
         !videoId ||
         (provider === "mlb" &&
-          (observationEmbedFor("mlb", videoId) === null ||
-            observationCanonicalUrlFor("mlb", videoId) !== item.videoUrl))
+          observationCanonicalUrlFor("mlb", videoId) !== item.videoUrl)
       )
         throw new Error(`Invalid governed video URL: ${item.slug}`);
       const [metadata, embedCapability] = await Promise.all([
@@ -515,7 +585,9 @@ export async function monitorPublicVideos(
       (v) => v.embedCapability.status === "indeterminate",
     ).length,
     embedChecksSkipped: videos.filter(
-      (v) => v.embedCapability.status === "not-checked",
+      (v) =>
+        v.embedCapability.status === "not-checked" &&
+        v.embedCapability.basis !== "non-youtube-provider",
     ).length,
   };
   return {

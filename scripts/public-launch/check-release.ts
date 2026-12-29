@@ -26,6 +26,7 @@ import { sha256Hex } from "../../src/lib/contracts/canonical";
 import { inputTreeDigest } from "./input-tree";
 import { loadCurrentPlaybackRegistry } from "./current-playback";
 import { loadPublicVideoInventory } from "../lib/public-video-inventory";
+import { requiresObservationInSitePlayback } from "../../src/lib/videos/observation-provider";
 import { loadReleaseAuthorization } from "./release-authorization";
 
 assert.notEqual(
@@ -228,6 +229,12 @@ if (!currentPlayback && !authorization) {
     ? JSON.parse(readFileSync(catalog200ProofPath, "utf8"))
     : [];
   for (const item of [...expansion.cases, ...allObservationClips]) {
+    if (
+      "provider" in item &&
+      item.provider === "mlb" &&
+      !requiresObservationInSitePlayback(item.provider, item.videoId)
+    )
+      continue;
     const proof = [
       ...additional,
       ...additionsProof,

@@ -1,11 +1,9 @@
 export type ObservationProvider = "youtube" | "mlb";
 
-const MLB_EMBEDS = {
+const MLB_SOURCES = {
   "zack-kelly-leaves-with-injury": {
     canonicalUrl:
       "https://www.mlb.com/redsox/video/zack-kelly-leaves-with-injury",
-    embedUrl:
-      "https://streamable.com/m/zack-kelly-leaves-with-injury?partnerId=web_video-playback-page_video-share",
   },
 } as const;
 
@@ -15,22 +13,30 @@ export function observationProviderFor(
   return provider ?? "youtube";
 }
 
-/** Returns an embed only for explicitly reviewed non-YouTube footage. */
+/** Approved MLB entries link directly to MLB.com and do not load an in-site embed. */
 export function observationEmbedFor(
-  provider: ObservationProvider | undefined,
-  videoId: string,
+  _provider: ObservationProvider | undefined,
+  _videoId: string,
 ): { provider: "mlb"; src: string } | null {
-  if (provider !== "mlb" || !Object.hasOwn(MLB_EMBEDS, videoId)) return null;
-  return {
-    provider: "mlb",
-    src: MLB_EMBEDS[videoId as keyof typeof MLB_EMBEDS].embedUrl,
-  };
+  return null;
 }
 
 export function observationCanonicalUrlFor(
   provider: ObservationProvider | undefined,
   videoId: string,
 ): string | null {
-  if (provider !== "mlb" || !Object.hasOwn(MLB_EMBEDS, videoId)) return null;
-  return MLB_EMBEDS[videoId as keyof typeof MLB_EMBEDS].canonicalUrl;
+  if (provider !== "mlb" || !Object.hasOwn(MLB_SOURCES, videoId)) return null;
+  return MLB_SOURCES[videoId as keyof typeof MLB_SOURCES].canonicalUrl;
+}
+
+/** Only governed external-link-only MLB entries are exempt from in-site playback. */
+export function requiresObservationInSitePlayback(
+  provider: ObservationProvider | undefined,
+  videoId?: string,
+): boolean {
+  const resolved = observationProviderFor(provider);
+  if (resolved === "youtube") return true;
+  if (!videoId || observationCanonicalUrlFor(resolved, videoId) === null)
+    return true;
+  return observationEmbedFor(resolved, videoId) !== null;
 }
