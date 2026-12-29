@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-12-29",
+  "baselineCommit": "a4eff29411fd8fd6279bb970dad65516d1956d2b",
+  "scope": "專案擁有者於 2026-12-29 同意更換以下 8 筆網址。來源標題、日期、傷勢、時間軸及醫療文字均未變更。",
+  "verification": "Codex 使用 Google Chrome 逐一開啟原網址與新網址，依查核表比對新網址的文章標題、日期及正文。HTTP 狀態為本次瀏覽器查核結果，暫時性錯誤重試後記錄最終狀態。",
+  "repairedUrls": [
+    {
+      "oldUrl": "https://worldathletics.org/news/news/maurie-plant-meet-melbourne-mile-jake-wightman",
+      "newUrl": "https://www.worldathletics.org/en/competitions/world-athletics-continental-tour/news/maurie-plant-meet-melbourne-mile-jake-wightman",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "World Athletics 於 2023-12-09 刊出的墨爾本英里賽預告已移至洲際巡迴賽專區，文中提及 Jake Wightman 因足部傷勢缺席布達佩斯世錦賽。"
+    },
+    {
+      "oldUrl": "https://worldathletics.org/news/feature/all-eyes-will-be-on-karsten-warholm-in-mens-400m-hurdles-at-wch-oregon22",
+      "newUrl": "https://web.archive.org/web/20220720204540/https://worldathletics.org/news/feature/all-eyes-will-be-on-karsten-warholm-in-mens-400m-hurdles-at-wch-oregon22",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "World Athletics 於 2022-07-12 刊出的 Oregon22 男子 400 公尺跨欄前瞻存檔，提及 Karsten Warholm 在 Rabat 第一道欄後停賽及備戰世錦賽。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.com/news/news/update-jonas-vingegaard/",
+      "newUrl": "https://web.archive.org/web/20260906213748/https://www.teamvismaleaseabike.com/news/news/update-jonas-vingegaard/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-04-05 的 Jonas Vingegaard 公告存檔，保留鎖骨及肋骨骨折、肺挫傷與氣胸的更新。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.com/race-report/news/van-aert-third-in-tough-opening-stage-tour-de-france/",
+      "newUrl": "https://web.archive.org/web/20260419090833/https://www.teamvismaleaseabike.com/race-report/news/van-aert-third-in-tough-opening-stage-tour-de-france/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-06-29 的環法第一站賽報存檔，記載 Jonas Vingegaard 隨主集團完賽，正文未列個人名次。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.nl/nieuws/nieuws/update-wout-van-aert-2/",
+      "newUrl": "https://web.archive.org/web/20241214205439/https://www.teamvismaleaseabike.nl/nieuws/nieuws/update-wout-van-aert-2/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-03-28 的 Wout van Aert 荷蘭文公告存檔，提及手術、胸骨、鎖骨與肋骨骨折及缺席春季古典賽。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.com/race-report/news/van-aert-experiences-succesful-comeback-in-tour-of-norway-strong-performance-lemmen/",
+      "newUrl": "https://web.archive.org/web/20260418034614/https://www.teamvismaleaseabike.com/race-report/news/van-aert-experiences-succesful-comeback-in-tour-of-norway-strong-performance-lemmen/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-05-23 的環挪威第一站賽報存檔，明載 Wout van Aert 在 Dwars door Vlaanderen 摔車後首次出賽。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.com/race-report/news/no-major-role-for-team-visma-lease-a-bike-in-seventeenth-vuelta-stage/",
+      "newUrl": "https://web.archive.org/web/20260418041710/https://www.teamvismaleaseabike.com/race-report/news/no-major-role-for-team-visma-lease-a-bike-in-seventeenth-vuelta-stage/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-09-04 的環西第 17 站賽報存檔，提及 Wout van Aert 退賽、膝部深層傷口與未見骨折。"
+    },
+    {
+      "oldUrl": "https://www.teamvismaleaseabike.com/news/news/wout-van-aert-will-not-race-any-more-this-season/",
+      "newUrl": "https://web.archive.org/web/20260618082525/https://www.teamvismaleaseabike.com/news/news/wout-van-aert-will-not-race-any-more-this-season/",
+      "oldHttpStatus": 404,
+      "newHttpStatus": 200,
+      "action": "replace",
+      "evidence": "車隊 2024-09-05 的 Wout van Aert 公告存檔，提及靜脈抗生素治療及當季不再出賽。"
+    }
+  ],
+  "retainedUrls": [
+    {
+      "url": "https://worldathletics.org/competitions/world-athletics-championships/london-2017-7093740/news/feature/usain-bolt-world-champs-london-2017",
+      "httpStatus": 404,
+      "action": "retain",
+      "evidence": "專案擁有者決定保留原網址，仍納入每週健康檢查。"
+    },
+    {
+      "url": "https://worldathletics.org/news/feature/usain-bolt-world-champs-london-2017",
+      "httpStatus": 404,
+      "action": "retain",
+      "evidence": "專案擁有者決定保留原網址，仍納入每週健康檢查。"
+    },
+    {
+      "url": "https://worldathletics.org/news/news/liu-xiang-retires",
+      "httpStatus": 404,
+      "action": "retain",
+      "evidence": "專案擁有者決定保留原網址，仍納入每週健康檢查。"
+    },
+    {
+      "url": "https://worldathletics.org/news/news/karsten-warholm-400m-hurdles-norway-oregon",
+      "httpStatus": 404,
+      "action": "retain",
+      "evidence": "專案擁有者決定保留原網址，仍納入每週健康檢查。"
+    },
+    {
+      "url": "https://www.sixnationsrugby.com/en/m6n/news/when-serin-replaced-dupont-96-years-ago-france-rugby",
+      "httpStatus": 404,
+      "action": "retain",
+      "evidence": "專案擁有者決定保留原網址，仍納入每週健康檢查。"
+    }
+  ],
+  "unresolvedUrls": []
+}

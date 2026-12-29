@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import selected from "../../docs/reviews/2026-09-21-catalog-200/selected-cases.json";
 import baseline from "../../docs/reviews/2026-09-21-catalog-200/baseline-before-integration.json";
 import repairs from "../../docs/reviews/2026-10-10-source-video-health/source-repairs.json";
+import archivedRepairs from "../../docs/reviews/2026-12-29-archived-source-links/source-repairs.json";
 import dateModelChanges from "../../docs/reviews/2026-11-18-site-quality/date-model-changes.json";
 import followUpRefresh from "../../docs/reviews/2026-11-18-recent-updates/changes.json";
 import semanticCorrections from "../../docs/reviews/2026-11-18-followup/content-corrections.json";
@@ -45,6 +46,9 @@ const relinkedResources = [
 ];
 // Later owner-directed fact additions, each with its own review record.
 const laterCorrections = [...kildeNerve.changes];
+const archivedUrls = new Map(
+  archivedRepairs.repairedUrls.map(({ oldUrl, newUrl }) => [oldUrl, newUrl]),
+);
 
 // Keep the original review evidence immutable. Apply only the separately
 // documented citation maintenance and sourced follow-up refresh before
@@ -87,6 +91,11 @@ function withRepairedCitations<
     }
   };
   remap(item);
+  // These replacements preserve source positions and all other fields.
+  for (const source of item.sources) {
+    const replacement = archivedUrls.get(source.url);
+    if (replacement) source.url = replacement;
+  }
   const kind = "returnText" in item ? "clip" : "event";
   const refresh = followUpRefresh.changes.find(
     (change) => change.slug === item.slug && change.kind === kind,
@@ -159,6 +168,28 @@ function withRepairedCitations<
 }
 
 describe("catalog 200 sourced expansion", () => {
+  it("applies each archived repair once per catalog at the original source index", () => {
+    expect(archivedRepairs.repairedUrls).toHaveLength(8);
+    expect(archivedUrls.size).toBe(8);
+    for (const originals of [
+      [...baseline.clips, ...selected.clips],
+      [...baseline.eventEntries, ...selected.eventEntries],
+    ]) {
+      const used: string[] = [];
+      for (const original of originals) {
+        const repaired = withRepairedCitations(original);
+        original.sources.forEach(({ url }, index) => {
+          const replacement = archivedUrls.get(url);
+          if (replacement === undefined) return;
+          expect(replacement).not.toBe(url);
+          expect(repaired.sources[index]?.url, url).toBe(replacement);
+          used.push(url);
+        });
+      }
+      expect(used.sort()).toEqual([...archivedUrls.keys()].sort());
+    }
+  });
+
   it("preserves prior events and admits the selected 42 once", () => {
     expect(catalog200.clips).toEqual(selected.clips.map(withRepairedCitations));
     expect(catalog200.clips).toHaveLength(42);
