@@ -61,7 +61,23 @@ jobs:
       - name: Check public video and source health
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: npm run video:health
+        run: |
+          set +e
+          npm run video:health
+          status=$?
+          set -e
+          case "$status" in
+            0)
+              exit 0
+              ;;
+            2)
+              echo "::warning title=Public video health incomplete verification::No confirmed broken video or source URL was detected, but automated verification was incomplete (external anti-bot/rate-limit/timeout responses or unconfigured YOUTUBE_API_KEY). Review the job summary and public-video-health artifact."
+              exit 0
+              ;;
+            *)
+              exit "$status"
+              ;;
+          esac
       - name: Upload redacted health artifact
         if: always()
         uses: actions/upload-artifact@v4

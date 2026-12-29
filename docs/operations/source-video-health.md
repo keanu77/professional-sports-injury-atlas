@@ -43,12 +43,16 @@ requests include body consumption within an eight-second deadline. Only
 network, timeout and server errors receive one retry. Bodies are bounded to
 64 KiB; oversized JSON is indeterminate.
 
-Exit codes remain nonzero for incomplete or failed checks:
+Exit codes remain nonzero in the CLI for incomplete or failed checks:
 
 - `0`: implemented checks completed without detected issues.
-- `1`: confirmed source/metadata failure or API reports not embeddable.
-- `2`: incomplete verification, including access restrictions, unavailable
-  API authorization or unsupported provider checks.
+- `1`: confirmed source/metadata failure or API reports not embeddable (fails
+  the GitHub Actions workflow).
+- `2`: incomplete verification, such as external publisher access restrictions
+  or unavailable `YOUTUBE_API_KEY` authorization (recorded as a warning in the
+  GitHub Actions job summary without failing the workflow; non-YouTube
+  providers without an embed API do not trigger exit `2`). Any other unexpected
+  nonzero exit code fails the workflow.
 
 When both confirmed and indeterminate issues exist, exit `1` takes precedence;
 the artifact still contains all indeterminate results. An exit `0` does not

@@ -11,6 +11,7 @@ import { canonicalJson } from "../src/lib/contracts/canonical";
 import {
   healthExitCode,
   monitorPublicVideos,
+  renderHealthStepSummary,
 } from "../src/lib/video/health-monitor";
 import { publicInventoryDigest } from "../src/lib/videos/public-inventory";
 import { loadPublicVideoInventory } from "./lib/public-video-inventory";
@@ -127,21 +128,7 @@ console.log(
 if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(
     process.env.GITHUB_STEP_SUMMARY,
-    [
-      `## Public source/video health: ${artifact.overallStatus}`,
-      "",
-      `- Sources: ${artifact.summary.sourceUrls}; unavailable: ${artifact.summary.unavailableSources}; indeterminate: ${artifact.summary.indeterminateSources}.`,
-      `- Source reasons: ${JSON.stringify(artifact.summary.sourceReasons)}.`,
-      `- Metadata unavailable/indeterminate: ${artifact.summary.unavailableMetadata}/${artifact.summary.indeterminateMetadata}.`,
-      `- Public oEmbed markup present: ${artifact.summary.embedMarkupPresent}/${artifact.summary.videos}.`,
-      `- API embed checks completed/skipped/indeterminate: ${artifact.summary.embedChecksCompleted}/${artifact.summary.embedChecksSkipped}/${artifact.summary.embedChecksIndeterminate}.`,
-      `- Checkout/deployment: ${sourceCommit}/${deploymentCommit ?? "unknown"}; ${artifact.provenance.deploymentMatch}; dirty: ${sourceDirty}.`,
-      `- Catalog: ${catalogDigest}; ledger continuity: ${ledger.continuity}; changed records: ${ledger.changes.length}.`,
-      `- Open ledger records: ${ledger.entries.filter((entry) => entry.active && entry.status !== "available").length}; unassigned: ${ledger.entries.filter((entry) => entry.active && entry.status !== "available" && entry.owner === null).length}.`,
-      "- Playback was not tested. Metadata, iframe markup and API flags do not prove playback in a viewer's browser or region.",
-      "- Exit codes: 0 = complete checks; 1 = confirmed failure; 2 = incomplete verification (including missing API authorization).",
-      "",
-    ].join("\n"),
+    renderHealthStepSummary(artifact, ledger),
   );
 }
 process.exitCode = healthExitCode(artifact);
